@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost Calculator — House Construction Cost Lahore | BuildMart</title>
+<meta name="description" content="Ghar banane ki cost ka andaza — covered area likhein, cement, sarya, bricks, sand aur bajri ka estimate payein.">
+<link rel="canonical" href="https://buildmartlahore.company/cost-calculator.html">
+<meta property="og:title" content="Cost Calculator — House Construction Cost Lahore | BuildMart">
+<meta property="og:description" content="Ghar banane ki cost ka andaza — covered area likhein, cement, sarya, bricks, sand aur bajri ka estimate payein.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://buildmartlahore.company/cost-calculator.html">
+<meta property="og:image" content="https://buildmartlahore.company/assets/hero-1.jpg">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/assets/logo.webp">
+</head>
+<body>
+<header id="siteHeader" class="site-header solid">
+  <div class="header-inner">
+    <a class="brand" href="/"><img src="/assets/logo.webp" alt="BuildMart — building material Lahore" class="brand-logo"><span class="brand-name">BuildMart</span></a>
+    <nav class="main-nav" aria-label="Main menu"><a href="/" class="">Home</a><a href="/shop.html" class="">Shop</a><a href="/rates.html" class="">Rates</a><a href="/cost-calculator.html" class="active">Cost Calculator</a><a href="/blog/" class="">Blog</a></nav>
+    <button class="cart-btn" type="button" data-open-cart aria-label="Open cart">Cart<span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+<div class="page-head"><div class="wrap"><div class="breadcrumb"><a href="/">Home</a> &rsaquo; Cost Calculator</div><h1>Cost Calculator</h1><p>Covered area likhein — cement, sarya, bricks, sand aur bajri ka andaza lagayein.</p></div></div>
+<section class="section"><div class="wrap">
+  <div class="calc-grid">
+    <div class="calc-box">
+      <form class="form" id="calcForm">
+        <label for="calcArea">Covered area</label>
+        <input id="calcArea" type="number" min="1" step="any" placeholder="Misal: 5" required>
+        <label for="calcUnit">Unit</label>
+        <select id="calcUnit">
+          <option value="marla">Marla</option>
+          <option value="sqft">Square feet</option>
+        </select>
+        <button class="btn btn-blue" type="submit" style="width:100%;margin-top:18px">Estimate lagayein</button>
+      </form>
+      <p class="muted small" style="margin-top:14px">Thumb rules (grey structure): cement 0.35 bag / sq ft, sarya 3.2 kg / sq ft, bricks 35 pcs / sq ft, sand 1.5 cft / sq ft, bajri 1.8 cft / sq ft. 1 trolley = 100 cft. 1 marla = 272.25 sq ft.</p>
+    </div>
+    <div class="calc-result" id="calcOut">
+      <h2 style="margin-bottom:8px">Aap ka estimate</h2>
+      <p class="muted">Area likh kar "Estimate lagayein" dabayein — yahan material aur total aa jayega.</p>
+    </div>
+  </div>
+  <script type="application/json" id="calcRates">{"cement": {"name": "Maple Leaf OPC", "price": 1560}, "sarya": {"name": "Sarya Grade 60 \u2014 1/2 inch", "price": 262}, "bricks": {"name": "Bricks A-Class", "price": 22500}, "sand": {"name": "Sand (Ret) Ravi", "price": 20000}, "bajri": {"name": "Bajri / Crush 1/2 inch", "price": 32000}}</script>
+  <div class="rate-note"><b>Rates updated 30 Nov 2026 (Lahore).</b> Ye market rates hain — cement aur sarya ke rates haftay mein kai baar badal sakte hain. Har order se pehle rate WhatsApp par reconfirm hota hai.</div>
+</div></section><div class="drawer-overlay" id="drawerOverlay" data-close-cart></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+  <header><h3>Your Cart</h3><button class="close-x" type="button" data-close-cart aria-label="Close cart">&times;</button></header>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="row"><span>Total</span><b id="cartTotal">Rs 0</b></div>
+    <a class="btn btn-blue" href="/cart.html" style="width:100%">Checkout — WhatsApp par order karein</a>
+    <p class="small muted" style="margin-top:8px">Rates updated 30 Nov 2026 — order se pehle rate WhatsApp par reconfirm hoga.</p>
+  </div>
+</aside>
+<nav class="bottom-nav" aria-label="Mobile menu"><div class="bn-inner">
+  <a href="/">Home</a>
+  <a href="/shop.html">Shop</a>
+  <a href="/rates.html">Rates</a>
+  <a href="/cost-calculator.html" class="active">Calculator</a>
+  <a href="/cart.html" class="bn-cart">Cart <span class="cart-count">0</span></a>
+</div></nav>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>BuildMart</h4>
+        <p style="font-size:14.5px">Lahore mein building material — cement, sarya, eent, bajri, sand, paint, tiles aur sanitary. Aaj ke rates, site par delivery.</p>
+        <p style="font-size:14.5px;margin-top:10px">Rates updated 30 Nov 2026 — har order se pehle rate WhatsApp par reconfirm hota hai.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul><li><a href="/cement/">Cement</a></li><li><a href="/sarya/">Sarya (Steel)</a></li><li><a href="/bricks/">Eent (Bricks)</a></li><li><a href="/bajri-sand/">Bajri &amp; Sand</a></li><li><a href="/paint/">Paints</a></li><li><a href="/tiles/">Tiles &amp; Marble</a></li><li><a href="/blocks/">Blocks &amp; More</a></li><li><a href="/gates-grills/">Gates &amp; Grills</a></li><li><a href="/sanitary/">Sanitary</a></li></ul>
+      </div>
+      <div>
+        <h4>Helpful Links</h4>
+        <ul>
+          <li><a href="/rates.html">Today's Rates</a></li>
+          <li><a href="/cost-calculator.html">Cost Calculator</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/delivery.html">Delivery Info</a></li>
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>WhatsApp: <a href="https://wa.me/923047133516" target="_blank" rel="noopener">0304 7133516</a></li>
+          <li>Email: <a href="mailto:soultech.aggency@gmail.com">soultech.aggency@gmail.com</a></li>
+          <li>Lahore, Pakistan</li>
+          <li>Delivery: Lahore aur nearby areas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">&copy; 2026 BuildMart — buildmartlahore.company &middot; Rates updated 30 Nov 2026 &middot; Market rates, WhatsApp par reconfirm karein.</div>
+  </div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

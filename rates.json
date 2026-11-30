@@ -1,0 +1,425 @@
+{
+  "rates_date": "30 Nov 2026",
+  "city": "Lahore",
+  "currency": "Rs",
+  "whatsapp": "923047133516",
+  "categories": [
+    {
+      "slug": "cement",
+      "name": "Cement",
+      "unit_note": "50 kg bag",
+      "products": [
+        {
+          "slug": "maple-leaf-opc-50kg",
+          "name": "Maple Leaf OPC",
+          "brand": "Maple Leaf",
+          "pack": "50 kg bag",
+          "price": 1560,
+          "unit": "bag"
+        },
+        {
+          "slug": "dg-khan-opc-50kg",
+          "name": "DG Khan OPC",
+          "brand": "DG Khan",
+          "pack": "50 kg bag",
+          "price": 1540,
+          "unit": "bag"
+        },
+        {
+          "slug": "bestway-opc-53-50kg",
+          "name": "Bestway OPC 53 Grade",
+          "brand": "Bestway",
+          "pack": "50 kg bag",
+          "price": 1530,
+          "unit": "bag"
+        },
+        {
+          "slug": "lucky-opc-50kg",
+          "name": "Lucky OPC",
+          "brand": "Lucky",
+          "pack": "50 kg bag",
+          "price": 1590,
+          "unit": "bag"
+        },
+        {
+          "slug": "fauji-opc-50kg",
+          "name": "Fauji OPC",
+          "brand": "Fauji",
+          "pack": "50 kg bag",
+          "price": 1550,
+          "unit": "bag"
+        },
+        {
+          "slug": "maple-leaf-src-50kg",
+          "name": "Maple Leaf SRC (Sulphate Resistant)",
+          "brand": "Maple Leaf",
+          "pack": "50 kg bag",
+          "price": 1650,
+          "unit": "bag"
+        }
+      ]
+    },
+    {
+      "slug": "sarya",
+      "name": "Sarya (Steel)",
+      "unit_note": "Grade 60, per ton",
+      "products": [
+        {
+          "slug": "sarya-grade60-3-8-inch",
+          "name": "Sarya Grade 60 \u2014 3/8 inch (10 mm)",
+          "brand": "Grade 60",
+          "pack": "per ton",
+          "price": 263000,
+          "unit": "ton",
+          "per_kg": 263
+        },
+        {
+          "slug": "sarya-grade60-1-2-inch",
+          "name": "Sarya Grade 60 \u2014 1/2 inch (12 mm)",
+          "brand": "Grade 60",
+          "pack": "per ton",
+          "price": 262000,
+          "unit": "ton",
+          "per_kg": 262
+        },
+        {
+          "slug": "sarya-grade60-5-8-inch",
+          "name": "Sarya Grade 60 \u2014 5/8 inch (16 mm)",
+          "brand": "Grade 60",
+          "pack": "per ton",
+          "price": 260000,
+          "unit": "ton",
+          "per_kg": 260
+        }
+      ]
+    },
+    {
+      "slug": "bricks",
+      "name": "Eent (Bricks)",
+      "unit_note": "per 1000 pcs",
+      "products": [
+        {
+          "slug": "bricks-a-class",
+          "name": "Bricks A-Class (Awwal)",
+          "brand": "Kiln-fired",
+          "pack": "per 1000 pcs",
+          "price": 22500,
+          "unit": "1000 pcs"
+        },
+        {
+          "slug": "bricks-b-class",
+          "name": "Bricks B-Class",
+          "brand": "Kiln-fired",
+          "pack": "per 1000 pcs",
+          "price": 20500,
+          "unit": "1000 pcs"
+        },
+        {
+          "slug": "bricks-sum-sara",
+          "name": "Bricks Sum Sara",
+          "brand": "Kiln-fired",
+          "pack": "per 1000 pcs",
+          "price": 21000,
+          "unit": "1000 pcs"
+        },
+        {
+          "slug": "bricks-machine",
+          "name": "Bricks Machine Pressed",
+          "brand": "Machine pressed",
+          "pack": "per 1000 pcs",
+          "price": 25000,
+          "unit": "1000 pcs"
+        }
+      ]
+    },
+    {
+      "slug": "bajri-sand",
+      "name": "Bajri & Sand",
+      "unit_note": "per trolley",
+      "products": [
+        {
+          "slug": "bajri-half-inch",
+          "name": "Bajri / Crush 1/2 inch",
+          "brand": "Sargodha / Margalla",
+          "pack": "per trolley",
+          "price": 32000,
+          "unit": "trolley"
+        },
+        {
+          "slug": "bajri-three-quarter-inch",
+          "name": "Bajri / Crush 3/4 inch",
+          "brand": "Sargodha / Margalla",
+          "pack": "per trolley",
+          "price": 30000,
+          "unit": "trolley"
+        },
+        {
+          "slug": "sand-ravi",
+          "name": "Sand (Ret) Ravi",
+          "brand": "Ravi",
+          "pack": "per trolley",
+          "price": 20000,
+          "unit": "trolley"
+        },
+        {
+          "slug": "sand-chenab",
+          "name": "Sand (Ret) Chenab",
+          "brand": "Chenab",
+          "pack": "per trolley",
+          "price": 23000,
+          "unit": "trolley"
+        }
+      ]
+    },
+    {
+      "slug": "paint",
+      "name": "Paints",
+      "unit_note": "gallon (4L) / drummy (16L)",
+      "products": [
+        {
+          "slug": "berger-robbialac-plastic-emulsion",
+          "name": "Berger Robbialac Plastic Emulsion",
+          "brand": "Berger",
+          "pack": "Gallon 4L / Drummy 16L",
+          "price": 4840,
+          "unit": "gallon",
+          "price2": 18910,
+          "unit2": "drummy 16L"
+        },
+        {
+          "slug": "berger-elegance-matt-emulsion",
+          "name": "Berger Elegance Matt Emulsion",
+          "brand": "Berger",
+          "pack": "Gallon 4L / Drummy 16L",
+          "price": 6190,
+          "unit": "gallon",
+          "price2": 24320,
+          "unit2": "drummy 16L"
+        },
+        {
+          "slug": "berger-weathercoat-exterior",
+          "name": "Berger Weathercoat (Exterior)",
+          "brand": "Berger",
+          "pack": "Gallon 4L / Drummy 16L",
+          "price": 6640,
+          "unit": "gallon",
+          "price2": 26240,
+          "unit2": "drummy 16L"
+        },
+        {
+          "slug": "berger-top-super-emulsion",
+          "name": "Berger Top Super Emulsion (Economy)",
+          "brand": "Berger",
+          "pack": "Gallon 4L / Drummy 16L",
+          "price": 2060,
+          "unit": "gallon",
+          "price2": 7960,
+          "unit2": "drummy 16L"
+        },
+        {
+          "slug": "berger-vip-super-gloss-enamel",
+          "name": "Berger VIP Super Gloss Enamel",
+          "brand": "Berger",
+          "pack": "Gallon 4L / Drummy 16L",
+          "price": 4740,
+          "unit": "gallon",
+          "price2": 18730,
+          "unit2": "drummy 16L"
+        },
+        {
+          "slug": "dulux-promise-interior-16l",
+          "name": "Dulux Promise Interior",
+          "brand": "Dulux",
+          "pack": "Drummy 16L",
+          "price": 16330,
+          "unit": "drummy 16L"
+        },
+        {
+          "slug": "dulux-weathershield-16l",
+          "name": "Dulux Weathershield (Exterior)",
+          "brand": "Dulux",
+          "pack": "Drummy 16L",
+          "price": 19500,
+          "price_max": 22500,
+          "unit": "drummy 16L"
+        },
+        {
+          "slug": "diamond-ace-plastic-emulsion",
+          "name": "Diamond Ace Plastic Emulsion",
+          "brand": "Diamond",
+          "pack": "Gallon 4L / Drummy 16L",
+          "price": 4470,
+          "unit": "gallon",
+          "price2": 17560,
+          "unit2": "drummy 16L"
+        },
+        {
+          "slug": "diamond-ace-durasilk",
+          "name": "Diamond Ace Durasilk (Luxury Matt)",
+          "brand": "Diamond",
+          "pack": "Gallon 4L / Drummy 16L",
+          "price": 6910,
+          "unit": "gallon",
+          "price2": 27320,
+          "unit2": "drummy 16L"
+        },
+        {
+          "slug": "diamond-weather-defense",
+          "name": "Diamond Weather Defense (Exterior)",
+          "brand": "Diamond",
+          "pack": "Gallon 4L / Drummy 16L",
+          "price": 5840,
+          "unit": "gallon",
+          "price2": 23150,
+          "unit2": "drummy 16L"
+        },
+        {
+          "slug": "brighto-plastic-emulsion-16l",
+          "name": "Brighto Plastic Emulsion",
+          "brand": "Brighto",
+          "pack": "Drummy 16L",
+          "price": 11800,
+          "price_max": 13800,
+          "unit": "drummy 16L"
+        },
+        {
+          "slug": "nippon-vinilex-emulsion-15l",
+          "name": "Nippon Vinilex Emulsion",
+          "brand": "Nippon",
+          "pack": "Drum 15L",
+          "price": 13500,
+          "price_max": 15500,
+          "unit": "drum 15L"
+        }
+      ]
+    },
+    {
+      "slug": "tiles",
+      "name": "Tiles & Marble",
+      "unit_note": "per sq ft (range by design)",
+      "products": [
+        {
+          "slug": "floor-tiles-local-ceramic",
+          "name": "Floor Tiles \u2014 Local Ceramic",
+          "brand": "Local",
+          "pack": "per sq ft",
+          "price": 150,
+          "price_max": 400,
+          "unit": "sq ft"
+        },
+        {
+          "slug": "floor-tiles-local-porcelain",
+          "name": "Floor Tiles \u2014 Local Porcelain",
+          "brand": "Local",
+          "pack": "per sq ft",
+          "price": 350,
+          "price_max": 700,
+          "unit": "sq ft"
+        },
+        {
+          "slug": "wall-tiles",
+          "name": "Wall Tiles (Kitchen / Bathroom)",
+          "brand": "Local",
+          "pack": "per sq ft",
+          "price": 150,
+          "price_max": 350,
+          "unit": "sq ft"
+        },
+        {
+          "slug": "imported-porcelain-tiles",
+          "name": "Imported Porcelain Tiles",
+          "brand": "Imported",
+          "pack": "per sq ft",
+          "price": 700,
+          "price_max": 1100,
+          "unit": "sq ft"
+        }
+      ]
+    },
+    {
+      "slug": "blocks",
+      "name": "Blocks & More",
+      "unit_note": "grey structure extras",
+      "products": [
+        {
+          "slug": "hollow-block-4-inch",
+          "name": "Hollow Block 4 inch",
+          "brand": "Concrete",
+          "pack": "per piece",
+          "price": 85,
+          "unit": "piece"
+        },
+        {
+          "slug": "hollow-block-6-inch",
+          "name": "Hollow Block 6 inch",
+          "brand": "Concrete",
+          "pack": "per piece",
+          "price": 110,
+          "unit": "piece"
+        },
+        {
+          "slug": "marble-chips-white",
+          "name": "Marble Chips White",
+          "brand": "Marble",
+          "pack": "per cft",
+          "price": 180,
+          "unit": "cft"
+        },
+        {
+          "slug": "binding-wire",
+          "name": "Binding Wire (Soft Annealed)",
+          "brand": "Steel",
+          "pack": "per kg",
+          "price": 280,
+          "unit": "kg"
+        }
+      ]
+    },
+    {
+      "slug": "gates-grills",
+      "name": "Gates & Grills",
+      "unit_note": "rate on WhatsApp",
+      "products": [
+        {
+          "slug": "steel-gate",
+          "name": "Steel Gate (Main / Street)",
+          "brand": "Made to order",
+          "pack": "per sq ft",
+          "price": null,
+          "unit": "on quote"
+        },
+        {
+          "slug": "window-grill",
+          "name": "Window Grill (Iron)",
+          "brand": "Made to order",
+          "pack": "per sq ft",
+          "price": null,
+          "unit": "on quote"
+        }
+      ]
+    },
+    {
+      "slug": "sanitary",
+      "name": "Sanitary",
+      "unit_note": "rate on WhatsApp",
+      "products": [
+        {
+          "slug": "commode-set",
+          "name": "Commode Set",
+          "brand": "Branded",
+          "pack": "per set",
+          "price": null,
+          "unit": "on quote"
+        },
+        {
+          "slug": "basin-set",
+          "name": "Basin + Pedestal",
+          "brand": "Branded",
+          "pack": "per set",
+          "price": null,
+          "unit": "on quote"
+        }
+      ]
+    }
+  ]
+}
