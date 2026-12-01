@@ -86,179 +86,14 @@
   }
   if (searchBtn) searchBtn.addEventListener("click", goToGrid);
 
-  /* ---------- cart (localStorage) ---------- */
-  var KEY = "buildmart_cart_v1";
-  function loadCart() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
-    catch (e) { return []; }
-  }
-  function saveCart(cart) { localStorage.setItem(KEY, JSON.stringify(cart)); }
-  function cartTotal(cart) {
-    return cart.reduce(function (s, it) { return s + it.price * it.qty; }, 0);
-  }
-  function cartCount(cart) {
-    return cart.reduce(function (s, it) { return s + it.qty; }, 0);
-  }
-  function syncCount() {
-    var n = cartCount(loadCart());
-    document.querySelectorAll("#cartCount, .cart-count").forEach(function (el) {
-      el.textContent = n;
-    });
-  }
-  function addToCart(btn) {
-    var id = btn.getAttribute("data-id");
-    var name = btn.getAttribute("data-name");
-    var price = Number(btn.getAttribute("data-price"));
-    var unit = btn.getAttribute("data-unit") || "";
-    var pack = btn.getAttribute("data-pack") || "";
-    var note = btn.getAttribute("data-note") || "";
-    if (!id || !price) return;
-    var cart = loadCart();
-    var found = null;
-    cart.forEach(function (it) { if (it.id === id && it.pack === pack) found = it; });
-    if (found) found.qty += 1;
-    else cart.push({ id: id, name: name, price: price, unit: unit, pack: pack, note: note, qty: 1 });
-    saveCart(cart);
-    syncCount();
-    renderDrawer();
-    openDrawer();
-  }
-  document.querySelectorAll("[data-add-to-cart]").forEach(function (btn) {
-    btn.addEventListener("click", function () { addToCart(btn); });
-  });
-
-  /* ---------- cart drawer ---------- */
-  var drawer = document.getElementById("cartDrawer");
-  var overlay = document.getElementById("drawerOverlay");
-  function openDrawer() {
-    if (!drawer) return;
-    renderDrawer();
-    drawer.classList.add("open");
-    if (overlay) overlay.classList.add("open");
-  }
-  function closeDrawer() {
-    if (!drawer) return;
-    drawer.classList.remove("open");
-    if (overlay) overlay.classList.remove("open");
-  }
-  document.querySelectorAll("[data-open-cart]").forEach(function (el) {
-    el.addEventListener("click", openDrawer);
-  });
-  document.querySelectorAll("[data-close-cart]").forEach(function (el) {
-    el.addEventListener("click", closeDrawer);
-  });
-  if (overlay) overlay.addEventListener("click", closeDrawer);
-
-  function renderDrawer() {
-    var box = document.getElementById("cartItems");
-    if (!box) return;
-    var cart = loadCart();
-    if (!cart.length) {
-      box.innerHTML = '<p class="muted" style="padding:18px 4px">Cart khaali hai. Products se Add to Cart dabayein.</p>';
-    } else {
-      box.innerHTML = cart.map(function (it, i) {
-        var line = fmt(it.price * it.qty);
-        var per = it.pack ? " (" + it.pack + ")" : "";
-        return '<div class="cart-line">' +
-          '<div class="cl-info"><div class="cl-name">' + it.name + per + '</div>' +
-          '<div class="cl-price">' + fmt(it.price) + ' / ' + it.unit + (it.note ? ' &middot; ' + it.note : '') + '</div></div>' +
-          '<div class="qty-ctl">' +
-          '<button type="button" data-qty="-1" data-idx="' + i + '" aria-label="Kam karein">&minus;</button>' +
-          '<span>' + it.qty + '</span>' +
-          '<button type="button" data-qty="1" data-idx="' + i + '" aria-label="Zyada karein">+</button>' +
-          '</div>' +
-          '<div style="min-width:86px;text-align:right;font-weight:700">' + line + '</div>' +
-          '</div>';
-      }).join("");
-      box.querySelectorAll("[data-qty]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var cart2 = loadCart();
-          var idx = Number(btn.getAttribute("data-idx"));
-          cart2[idx].qty += Number(btn.getAttribute("data-qty"));
-          if (cart2[idx].qty <= 0) cart2.splice(idx, 1);
-          saveCart(cart2); syncCount(); renderDrawer(); renderCartPage();
-        });
-      });
-    }
-    var totalEl = document.getElementById("cartTotal");
-    if (totalEl) totalEl.textContent = fmt(cartTotal(cart));
-  }
-
-  /* ---------- cart page + WhatsApp checkout ---------- */
-  function renderCartPage() {
-    var box = document.getElementById("cartPageItems");
-    if (!box) return;
-    var cart = loadCart();
-    if (!cart.length) {
-      box.innerHTML = '<p class="muted">Cart khaali hai. <a href="/shop.html">Shop</a> se products add karein.</p>';
-    } else {
-      box.innerHTML = cart.map(function (it, i) {
-        var per = it.pack ? " (" + it.pack + ")" : "";
-        return '<div class="cart-line">' +
-          '<div class="cl-info"><div class="cl-name">' + it.name + per + '</div>' +
-          '<div class="cl-price">' + fmt(it.price) + ' / ' + it.unit + (it.note ? ' &middot; ' + it.note : '') + '</div></div>' +
-          '<div class="qty-ctl">' +
-          '<button type="button" data-qty="-1" data-idx="' + i + '">&minus;</button>' +
-          '<span>' + it.qty + '</span>' +
-          '<button type="button" data-qty="1" data-idx="' + i + '">+</button>' +
-          '</div>' +
-          '<div style="min-width:86px;text-align:right;font-weight:700">' + fmt(it.price * it.qty) + '</div>' +
-          '</div>';
-      }).join("");
-      box.querySelectorAll("[data-qty]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var cart2 = loadCart();
-          var idx = Number(btn.getAttribute("data-idx"));
-          cart2[idx].qty += Number(btn.getAttribute("data-qty"));
-          if (cart2[idx].qty <= 0) cart2.splice(idx, 1);
-          saveCart(cart2); syncCount(); renderDrawer(); renderCartPage();
-        });
-      });
-    }
-    var totalEl = document.getElementById("cartPageTotal");
-    if (totalEl) totalEl.textContent = fmt(cartTotal(cart));
-  }
-  var checkoutForm = document.getElementById("checkoutForm");
-  if (checkoutForm) {
-    checkoutForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var cart = loadCart();
-      if (!cart.length) { alert("Cart khaali hai — pehle products add karein."); return; }
-      var name = document.getElementById("coName").value.trim();
-      var phone = document.getElementById("coPhone").value.trim();
-      var addr = document.getElementById("coAddress").value.trim();
-      if (!name || !phone || !addr) { alert("Naam, phone aur delivery address zaroori hain."); return; }
-      var lines = ["Assalam-o-Alaikum BuildMart,", "", "Order:"];
-      cart.forEach(function (it) {
-        var per = it.pack ? " (" + it.pack + ")" : "";
-        lines.push("- " + it.qty + " x " + it.name + per + " — " + fmt(it.price * it.qty));
-      });
-      lines.push("", "Total: " + fmt(cartTotal(cart)), "");
-      lines.push("Name: " + name, "Phone: " + phone, "Address: " + addr, "");
-      lines.push("Rates updated " + RATES_DATE + " — please reconfirm before delivery.");
-      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
-    });
-  }
-  var clearBtn = document.getElementById("clearCartBtn");
-  if (clearBtn) {
-    clearBtn.addEventListener("click", function () {
-      saveCart([]); syncCount(); renderDrawer(); renderCartPage();
-    });
-  }
-
   /* ---------- product page: paint pack selector ---------- */
   document.querySelectorAll('input[name="pack"]').forEach(function (radio) {
     radio.addEventListener("change", function () {
       var priceEl = document.getElementById("prodPrice");
-      var addBtn = document.getElementById("prodAddBtn");
-      if (!priceEl || !addBtn) return;
+      if (!priceEl) return;
       var price = Number(radio.getAttribute("data-price"));
       var unit = radio.getAttribute("data-unit");
-      var pack = radio.getAttribute("data-pack");
       priceEl.innerHTML = '<span class="price">' + fmt(price) + '</span> <span class="per">/ ' + unit + '</span>';
-      addBtn.setAttribute("data-price", price);
-      addBtn.setAttribute("data-unit", unit);
-      addBtn.setAttribute("data-pack", pack);
     });
   });
 
@@ -315,7 +150,4 @@
     });
   }
 
-  renderDrawer();
-  renderCartPage();
-  syncCount();
 })();

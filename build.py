@@ -29,6 +29,9 @@ RATES_DATE = DATA["rates_date"]          # "30 Nov 2026"
 CITY = DATA["city"]                      # "Lahore"
 WA = DATA["whatsapp"]                    # "923047133516"
 WA_URL = f"https://wa.me/{WA}"
+PHONE_TEL = "+" + WA                      # "+923047133516" — tel: link for call buttons
+PHONE_DISPLAY = "0" + WA[2:5] + " " + WA[5:]  # "0304 7133516"
+CALL_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>'
 DOMAIN = "https://buildmartlahore.company"
 EMAIL = "soultech.aggency@gmail.com"
 
@@ -103,15 +106,6 @@ def price_display(p):
     return f'<span class="price">{fmt(p["price"])}</span> <span class="per">/ {esc(p["unit"])}</span>{extra}'
 
 
-def cart_price(p, pack=None):
-    """Numeric price used when adding to cart (min price; ranges start from min)."""
-    if p["price"] is None:
-        return None
-    if pack == "drummy" and p.get("price2") is not None:
-        return p["price2"]
-    return p["price"]
-
-
 def product_url(cat_slug, prod_slug):
     return f"/{cat_slug}/{prod_slug}/"
 
@@ -167,11 +161,12 @@ h1,h2,h3{line-height:1.25;color:var(--ink)}
 .main-nav{flex:1;display:flex;justify-content:center;gap:26px}
 .main-nav a{font-family:var(--serif);font-size:16px;letter-spacing:.04em;color:var(--ink);font-weight:600}
 .main-nav a:hover,.main-nav a.active{color:var(--gold-dark);text-decoration:none}
-.cart-btn{font-family:var(--serif);background:var(--blue);color:#fff;border:0;border-radius:8px;
-  padding:10px 18px;font-size:16px;cursor:pointer;letter-spacing:.03em;position:relative}
-.cart-btn:hover{background:var(--blue-dark)}
-.cart-count{background:var(--gold);color:#fff;border-radius:999px;min-width:22px;height:22px;
-  display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:0 6px;margin-left:6px}
+.call-btn{font-family:var(--serif);background:var(--blue);color:#fff;border:0;border-radius:8px;
+  padding:10px 18px;font-size:16px;cursor:pointer;letter-spacing:.03em;text-decoration:none;
+  display:inline-flex;align-items:center;gap:7px}
+.call-btn:hover{background:var(--blue-dark);color:#fff;text-decoration:none}
+.call-btn svg{flex:none}
+.btn svg{vertical-align:-3px;margin-right:6px}
 /* mobile bottom nav */
 .bottom-nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:100;background:#fff;
   border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(18,23,92,.08)}
@@ -179,8 +174,6 @@ h1,h2,h3{line-height:1.25;color:var(--ink)}
 .bottom-nav a{flex:1;text-align:center;padding:9px 2px 8px;font-family:var(--serif);font-size:12.5px;
   color:var(--ink);letter-spacing:.02em}
 .bottom-nav a:hover,.bottom-nav a.active{color:var(--blue);text-decoration:none}
-.bottom-nav .bn-cart{position:relative}
-.bottom-nav .cart-count{position:absolute;top:2px;right:calc(50% - 26px);margin:0}
 
 /* ---------- hero carousel ---------- */
 .hero{position:relative;margin-top:0}
@@ -269,28 +262,6 @@ h1,h2,h3{line-height:1.25;color:var(--ink)}
 .calc-result{border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .calc-result .total{font-size:22px;font-weight:800;color:var(--blue);margin-top:12px}
 
-/* ---------- cart drawer ---------- */
-.drawer-overlay{position:fixed;inset:0;background:rgba(10,14,60,.5);z-index:150;display:none}
-.drawer-overlay.open{display:block}
-.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:#fff;z-index:160;
-  transform:translateX(105%);transition:transform .3s;box-shadow:-4px 0 20px rgba(0,0,0,.2);
-  display:flex;flex-direction:column}
-.cart-drawer.open{transform:none}
-.cart-drawer header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
-.cart-drawer header h3{font-size:19px}
-.cart-drawer .close-x{background:none;border:0;font-size:24px;cursor:pointer;color:var(--muted)}
-.cart-items{flex:1;overflow:auto;padding:12px 16px}
-.cart-line{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
-.cart-line .cl-info{flex:1}
-.cart-line .cl-name{font-weight:600;font-size:14.5px}
-.cart-line .cl-price{font-size:13.5px;color:var(--muted)}
-.qty-ctl{display:flex;align-items:center;gap:6px}
-.qty-ctl button{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:6px;
-  cursor:pointer;font-size:16px}
-.cart-foot{border-top:1px solid var(--line);padding:16px}
-.cart-foot .row{display:flex;justify-content:space-between;font-size:16px;margin-bottom:12px}
-.cart-foot .row b{color:var(--blue)}
-
 /* ---------- blog ---------- */
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .blog-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
@@ -344,7 +315,7 @@ footer.site-footer li{margin:6px 0;font-size:14.5px}
   body{padding-bottom:56px}
   .brand-name{font-size:21px;letter-spacing:.14em}
   .brand-logo{width:38px;height:38px}
-  .cart-btn{padding:8px 12px;font-size:14px}
+  .call-btn{padding:8px 12px;font-size:14px}
   .hero-slides{height:400px}
   .hero-content{padding:80px 16px 30px}
   .hero-content h1{font-size:26px}
@@ -455,179 +426,14 @@ JS = r"""
   }
   if (searchBtn) searchBtn.addEventListener("click", goToGrid);
 
-  /* ---------- cart (localStorage) ---------- */
-  var KEY = "buildmart_cart_v1";
-  function loadCart() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
-    catch (e) { return []; }
-  }
-  function saveCart(cart) { localStorage.setItem(KEY, JSON.stringify(cart)); }
-  function cartTotal(cart) {
-    return cart.reduce(function (s, it) { return s + it.price * it.qty; }, 0);
-  }
-  function cartCount(cart) {
-    return cart.reduce(function (s, it) { return s + it.qty; }, 0);
-  }
-  function syncCount() {
-    var n = cartCount(loadCart());
-    document.querySelectorAll("#cartCount, .cart-count").forEach(function (el) {
-      el.textContent = n;
-    });
-  }
-  function addToCart(btn) {
-    var id = btn.getAttribute("data-id");
-    var name = btn.getAttribute("data-name");
-    var price = Number(btn.getAttribute("data-price"));
-    var unit = btn.getAttribute("data-unit") || "";
-    var pack = btn.getAttribute("data-pack") || "";
-    var note = btn.getAttribute("data-note") || "";
-    if (!id || !price) return;
-    var cart = loadCart();
-    var found = null;
-    cart.forEach(function (it) { if (it.id === id && it.pack === pack) found = it; });
-    if (found) found.qty += 1;
-    else cart.push({ id: id, name: name, price: price, unit: unit, pack: pack, note: note, qty: 1 });
-    saveCart(cart);
-    syncCount();
-    renderDrawer();
-    openDrawer();
-  }
-  document.querySelectorAll("[data-add-to-cart]").forEach(function (btn) {
-    btn.addEventListener("click", function () { addToCart(btn); });
-  });
-
-  /* ---------- cart drawer ---------- */
-  var drawer = document.getElementById("cartDrawer");
-  var overlay = document.getElementById("drawerOverlay");
-  function openDrawer() {
-    if (!drawer) return;
-    renderDrawer();
-    drawer.classList.add("open");
-    if (overlay) overlay.classList.add("open");
-  }
-  function closeDrawer() {
-    if (!drawer) return;
-    drawer.classList.remove("open");
-    if (overlay) overlay.classList.remove("open");
-  }
-  document.querySelectorAll("[data-open-cart]").forEach(function (el) {
-    el.addEventListener("click", openDrawer);
-  });
-  document.querySelectorAll("[data-close-cart]").forEach(function (el) {
-    el.addEventListener("click", closeDrawer);
-  });
-  if (overlay) overlay.addEventListener("click", closeDrawer);
-
-  function renderDrawer() {
-    var box = document.getElementById("cartItems");
-    if (!box) return;
-    var cart = loadCart();
-    if (!cart.length) {
-      box.innerHTML = '<p class="muted" style="padding:18px 4px">Cart khaali hai. Products se Add to Cart dabayein.</p>';
-    } else {
-      box.innerHTML = cart.map(function (it, i) {
-        var line = fmt(it.price * it.qty);
-        var per = it.pack ? " (" + it.pack + ")" : "";
-        return '<div class="cart-line">' +
-          '<div class="cl-info"><div class="cl-name">' + it.name + per + '</div>' +
-          '<div class="cl-price">' + fmt(it.price) + ' / ' + it.unit + (it.note ? ' &middot; ' + it.note : '') + '</div></div>' +
-          '<div class="qty-ctl">' +
-          '<button type="button" data-qty="-1" data-idx="' + i + '" aria-label="Kam karein">&minus;</button>' +
-          '<span>' + it.qty + '</span>' +
-          '<button type="button" data-qty="1" data-idx="' + i + '" aria-label="Zyada karein">+</button>' +
-          '</div>' +
-          '<div style="min-width:86px;text-align:right;font-weight:700">' + line + '</div>' +
-          '</div>';
-      }).join("");
-      box.querySelectorAll("[data-qty]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var cart2 = loadCart();
-          var idx = Number(btn.getAttribute("data-idx"));
-          cart2[idx].qty += Number(btn.getAttribute("data-qty"));
-          if (cart2[idx].qty <= 0) cart2.splice(idx, 1);
-          saveCart(cart2); syncCount(); renderDrawer(); renderCartPage();
-        });
-      });
-    }
-    var totalEl = document.getElementById("cartTotal");
-    if (totalEl) totalEl.textContent = fmt(cartTotal(cart));
-  }
-
-  /* ---------- cart page + WhatsApp checkout ---------- */
-  function renderCartPage() {
-    var box = document.getElementById("cartPageItems");
-    if (!box) return;
-    var cart = loadCart();
-    if (!cart.length) {
-      box.innerHTML = '<p class="muted">Cart khaali hai. <a href="/shop.html">Shop</a> se products add karein.</p>';
-    } else {
-      box.innerHTML = cart.map(function (it, i) {
-        var per = it.pack ? " (" + it.pack + ")" : "";
-        return '<div class="cart-line">' +
-          '<div class="cl-info"><div class="cl-name">' + it.name + per + '</div>' +
-          '<div class="cl-price">' + fmt(it.price) + ' / ' + it.unit + (it.note ? ' &middot; ' + it.note : '') + '</div></div>' +
-          '<div class="qty-ctl">' +
-          '<button type="button" data-qty="-1" data-idx="' + i + '">&minus;</button>' +
-          '<span>' + it.qty + '</span>' +
-          '<button type="button" data-qty="1" data-idx="' + i + '">+</button>' +
-          '</div>' +
-          '<div style="min-width:86px;text-align:right;font-weight:700">' + fmt(it.price * it.qty) + '</div>' +
-          '</div>';
-      }).join("");
-      box.querySelectorAll("[data-qty]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var cart2 = loadCart();
-          var idx = Number(btn.getAttribute("data-idx"));
-          cart2[idx].qty += Number(btn.getAttribute("data-qty"));
-          if (cart2[idx].qty <= 0) cart2.splice(idx, 1);
-          saveCart(cart2); syncCount(); renderDrawer(); renderCartPage();
-        });
-      });
-    }
-    var totalEl = document.getElementById("cartPageTotal");
-    if (totalEl) totalEl.textContent = fmt(cartTotal(cart));
-  }
-  var checkoutForm = document.getElementById("checkoutForm");
-  if (checkoutForm) {
-    checkoutForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var cart = loadCart();
-      if (!cart.length) { alert("Cart khaali hai — pehle products add karein."); return; }
-      var name = document.getElementById("coName").value.trim();
-      var phone = document.getElementById("coPhone").value.trim();
-      var addr = document.getElementById("coAddress").value.trim();
-      if (!name || !phone || !addr) { alert("Naam, phone aur delivery address zaroori hain."); return; }
-      var lines = ["Assalam-o-Alaikum BuildMart,", "", "Order:"];
-      cart.forEach(function (it) {
-        var per = it.pack ? " (" + it.pack + ")" : "";
-        lines.push("- " + it.qty + " x " + it.name + per + " — " + fmt(it.price * it.qty));
-      });
-      lines.push("", "Total: " + fmt(cartTotal(cart)), "");
-      lines.push("Name: " + name, "Phone: " + phone, "Address: " + addr, "");
-      lines.push("Rates updated " + RATES_DATE + " — please reconfirm before delivery.");
-      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
-    });
-  }
-  var clearBtn = document.getElementById("clearCartBtn");
-  if (clearBtn) {
-    clearBtn.addEventListener("click", function () {
-      saveCart([]); syncCount(); renderDrawer(); renderCartPage();
-    });
-  }
-
   /* ---------- product page: paint pack selector ---------- */
   document.querySelectorAll('input[name="pack"]').forEach(function (radio) {
     radio.addEventListener("change", function () {
       var priceEl = document.getElementById("prodPrice");
-      var addBtn = document.getElementById("prodAddBtn");
-      if (!priceEl || !addBtn) return;
+      if (!priceEl) return;
       var price = Number(radio.getAttribute("data-price"));
       var unit = radio.getAttribute("data-unit");
-      var pack = radio.getAttribute("data-pack");
       priceEl.innerHTML = '<span class="price">' + fmt(price) + '</span> <span class="per">/ ' + unit + '</span>';
-      addBtn.setAttribute("data-price", price);
-      addBtn.setAttribute("data-unit", unit);
-      addBtn.setAttribute("data-pack", pack);
     });
   });
 
@@ -684,9 +490,6 @@ JS = r"""
     });
   }
 
-  renderDrawer();
-  renderCartPage();
-  syncCount();
 })();
 """
 
@@ -731,23 +534,9 @@ def site_header(active):
   <div class="header-inner">
     <a class="brand" href="/"><img src="/assets/logo.webp" alt="BuildMart — building material Lahore" class="brand-logo"><span class="brand-name">BuildMart</span></a>
     <nav class="main-nav" aria-label="Main menu">{links}</nav>
-    <button class="cart-btn" type="button" data-open-cart aria-label="Open cart">Cart<span class="cart-count" id="cartCount">0</span></button>
+    <a class="call-btn" href="tel:{PHONE_TEL}" aria-label="Call karein">{CALL_ICON}<span>Call karein</span></a>
   </div>
 </header>
-"""
-
-
-def cart_drawer():
-    return """<div class="drawer-overlay" id="drawerOverlay" data-close-cart></div>
-<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
-  <header><h3>Your Cart</h3><button class="close-x" type="button" data-close-cart aria-label="Close cart">&times;</button></header>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-foot">
-    <div class="row"><span>Total</span><b id="cartTotal">Rs 0</b></div>
-    <a class="btn btn-blue" href="/cart.html" style="width:100%">Checkout — WhatsApp par order karein</a>
-    <p class="small muted" style="margin-top:8px">Rates updated 30 Nov 2026 — order se pehle rate WhatsApp par reconfirm hoga.</p>
-  </div>
-</aside>
 """
 
 
@@ -759,7 +548,7 @@ def bottom_nav(active):
   <a href="/shop.html"{cls("/shop.html")}>Shop</a>
   <a href="/rates.html"{cls("/rates.html")}>Rates</a>
   <a href="/cost-calculator.html"{cls("/cost-calculator.html")}>Calculator</a>
-  <a href="/cart.html" class="bn-cart"{cls("/cart.html")}>Cart <span class="cart-count">0</span></a>
+  <a href="tel:{PHONE_TEL}">Call</a>
 </div></nav>
 """
 
@@ -795,7 +584,7 @@ def site_footer():
       <div>
         <h4>Contact</h4>
         <ul>
-          <li>WhatsApp: <a href="{WA_URL}" target="_blank" rel="noopener">0304 7133516</a></li>
+          <li>WhatsApp: <a href="{WA_URL}" target="_blank" rel="noopener">{PHONE_DISPLAY}</a></li>
           <li>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li>{CITY}, Pakistan</li>
           <li>Delivery: Lahore aur nearby areas</li>
@@ -816,7 +605,7 @@ def page(title, desc, canonical, active, body, og_image=None, solid_header=False
     header_html = site_header(active)
     if solid_header:
         header_html = header_html.replace('class="site-header"', 'class="site-header solid"')
-    return h + header_html + body + cart_drawer() + bottom_nav(active) + site_footer()
+    return h + header_html + body + bottom_nav(active) + site_footer()
 
 
 def rate_note():
@@ -825,22 +614,11 @@ def rate_note():
             "Har order se pehle rate WhatsApp par reconfirm hota hai.</div>")
 
 
-def add_to_cart_btn(cat_slug, p, pack=None, label="Add to Cart"):
-    """data-* button for priced products; returns '' for null-price products."""
-    price = cart_price(p, pack)
-    if price is None:
+def call_btn(p=None):
+    """Call button for product cards/pages — number from rates.json (backend)."""
+    if p is not None and p["price"] is None:
         return ""
-    unit = p["unit2"] if (pack == "drummy" and p.get("unit2")) else p["unit"]
-    pk = p["pack"] if pack is None else (pack if pack == "gallon" else p["unit2"])
-    if p.get("price_max") is not None:
-        note = "starting price"
-    elif p.get("price2") is not None and pack is None:
-        note = "gallon price"
-    else:
-        note = ""
-    return (f'<button type="button" class="btn" data-add-to-cart data-id="{cat_slug}/{p["slug"]}" '
-            f'data-name="{esc(p["name"])}" data-price="{price}" data-unit="{esc(unit)}" '
-            f'data-pack="{esc(pk)}" data-note="{note}">{label}</button>')
+    return f'<a class="btn" href="tel:{PHONE_TEL}">{CALL_ICON} Call karein</a>'
 
 
 def wa_order_btn(p, label="WhatsApp par Order Karein"):
@@ -852,7 +630,7 @@ def product_card(cat, p):
     img = asset_url(CAT_IMAGE[cat["slug"]])
     url = product_url(cat["slug"], p["slug"])
     search = f"{p['name']} {p['brand']} {cat['name']} {p['pack']}"
-    actions = add_to_cart_btn(cat["slug"], p)
+    actions = call_btn(p)
     if not actions:
         actions = wa_order_btn(p, label="WhatsApp par Rate Lein")
     return f"""<article class="prod-card" data-search="{esc(search)}">
@@ -894,7 +672,7 @@ def page_head(title, sub, breadcrumb=None):
 def hero_section():
     slides = "".join(
         f'<div class="hero-slide"><img src="{asset_url(f"hero-{i+1}")}" alt="House under construction in Lahore"></div>'
-        for i in range(5)
+        for i in range(len(HERO_IMAGES))
     )
     return f"""<section class="hero">
   <div class="hero-slides">{slides}</div>
@@ -1035,7 +813,7 @@ def build_homepage():
 <section class="section" style="padding-top:0"><div class="wrap">
   <h2>Order kaise karein — 3 steps</h2>
   <div class="steps">
-    <div class="step"><div class="num">1</div><h3>Material chunein</h3><p>Product chunein aur cart mein daalein, ya seedha WhatsApp par likhein.</p></div>
+    <div class="step"><div class="num">1</div><h3>Material chunein</h3><p>Product chunein aur call karein, ya seedha WhatsApp par likhein.</p></div>
     <div class="step"><div class="num">2</div><h3>WhatsApp par order bhejein</h3><p>Checkout par naam, phone aur delivery address likhein — order ek WhatsApp message mein jayega.</p></div>
     <div class="step"><div class="num">3</div><h3>Rate confirm, phir delivery</h3><p>Rate aur transport WhatsApp par reconfirm hoga. Bulk par 50% advance, halki cheezon par COD. Delivery seedha site par.</p></div>
   </div>
@@ -1073,7 +851,7 @@ def build_shop():
   <p class="sub">{esc(c['unit_note'])}</p>
   <div class="prod-grid">{cards}</div>
 </div></section>"""
-    body = page_head("Shop — All Building Materials", "Tamam products aik jagah — rates ke saath. Cart mein daalein aur WhatsApp par order karein.", '<a href="/">Home</a> &rsaquo; Shop') + sections + f'<div class="wrap">{rate_note()}</div>'
+    body = page_head("Shop — All Building Materials", "Tamam products aik jagah — rates ke saath. Call karein ya WhatsApp par order karein.", '<a href="/">Home</a> &rsaquo; Shop') + sections + f'<div class="wrap">{rate_note()}</div>'
     return page("Shop — All Building Materials | BuildMart",
                 "BuildMart shop — cement, sarya, eent, bajri, sand, paint, tiles aur sanitary. Aaj ke rates ke saath.",
                 "/shop.html", "/shop.html", body, solid_header=True)
@@ -1132,12 +910,11 @@ def build_product(cat, p):
         )
         pack_html = f'<div class="pack-opts">{opts}</div>'
         price_html = f'<div id="prodPrice">{price_display(p)}</div>'
-        btn = add_to_cart_btn(cat["slug"], p)
-        actions = btn.replace('class="btn"', 'class="btn" id="prodAddBtn"', 1)
+        actions = call_btn()
     else:
         price_html = f'<div id="prodPrice">{price_display(p)}</div>'
         pack_html = ""
-        actions = add_to_cart_btn(cat["slug"], p)
+        actions = call_btn()
     others = [q for q in cat["products"] if q["slug"] != p["slug"]]
     related = "".join(product_card(cat, q) for q in others[:4])
     related_html = (f'<section class="section" style="padding-top:0"><div class="wrap"><h2>Isi category mein aur</h2>'
@@ -1170,40 +947,6 @@ def build_product(cat, p):
     return page(f"{p['name']} — {fmt(p['price']) if p['price'] is not None else 'Rate on WhatsApp'} | BuildMart",
                 f"{p['name']} ({p['pack']}) Lahore — rate {RATES_DATE}. WhatsApp par order karein.",
                 url, "/shop.html", body, solid_header=True)
-
-def build_cart():
-    body = page_head("Cart — Checkout", "Apna order check karein, phir WhatsApp par bhejein.", '<a href="/">Home</a> &rsaquo; Cart') + """
-<section class="section"><div class="wrap">
-  <div class="calc-grid">
-    <div>
-      <h2 style="margin-bottom:12px">Aap ke items</h2>
-      <div id="cartPageItems"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
-        <b style="font-size:18px">Total: <span id="cartPageTotal">Rs 0</span></b>
-        <button class="btn btn-ghost" type="button" id="clearCartBtn">Cart khaali karein</button>
-      </div>
-    </div>
-    <div class="calc-box">
-      <h2 style="margin-bottom:6px">Delivery details</h2>
-      <p class="muted" style="margin-bottom:8px">Order WhatsApp par jayega — rate aur transport wahan reconfirm hoga.</p>
-      <form class="form" id="checkoutForm">
-        <label for="coName">Naam</label>
-        <input id="coName" type="text" placeholder="Aap ka naam" required>
-        <label for="coPhone">Phone / WhatsApp number</label>
-        <input id="coPhone" type="tel" placeholder="03xx xxxxxxx" required>
-        <label for="coAddress">Delivery address (site ka pata)</label>
-        <textarea id="coAddress" rows="3" placeholder="House / street / area, Lahore" required></textarea>
-        <button class="btn btn-blue" type="submit" style="width:100%;margin-top:18px">WhatsApp par Order Bhejein</button>
-      </form>
-      <p class="muted small" style="margin-top:12px">Bulk par 50% advance, halki cheezon par COD. Transport charges alag se hain.</p>
-    </div>
-  </div>
-  """ + rate_note() + """
-</div></section>"""
-    return page("Cart — Checkout | BuildMart",
-                "BuildMart cart — order WhatsApp par bhejein. Rates updated 30 Nov 2026.",
-                "/cart.html", "/cart.html", body, solid_header=True)
-
 
 def build_calculator():
     rates_json = json.dumps({
@@ -1280,7 +1023,7 @@ def build_static_pages():
     pages["contact.html"] = simple_page("contact", "Contact", "BuildMart se rabta karein — WhatsApp ya email.", "Contact", f"""
 <p>Order ya rate ke liye WhatsApp par likhein — yehi sab se tez tareeqa hai.</p>
 <ul>
-<li><b>WhatsApp:</b> <a href="{WA_URL}" target="_blank" rel="noopener">0304 7133516</a></li>
+<li><b>WhatsApp:</b> <a href="{WA_URL}" target="_blank" rel="noopener">{PHONE_DISPLAY}</a></li>
 <li><b>Email:</b> <a href="mailto:{EMAIL}">{EMAIL}</a></li>
 <li><b>City:</b> Lahore, Pakistan</li>
 <li><b>Delivery:</b> Lahore aur nearby areas</li>
@@ -1298,7 +1041,7 @@ def build_static_pages():
     pages["privacy-policy.html"] = simple_page("privacy-policy", "Privacy Policy", "BuildMart privacy policy.", "Privacy Policy", f"""
 <p>BuildMart aap ki maloomat ka ehtiram karta hai.</p>
 <p>Checkout par aap jo naam, phone aur address dete hain, wo sirf aap ka order poora karne ke liye istemal hota hai — order WhatsApp par bheja jata hai aur kisi teesri party ko nahi becha jata.</p>
-<p>Ye website koi account nahi banati aur koi password nahi mangti. Cart sirf aap ke apne browser mein save hota hai.</p>
+<p>Ye website koi account nahi banati aur koi password nahi mangti. Koi online cart nahi hai — order call ya WhatsApp par hota hai.</p>
 <p>Sawal ho to rabta karein: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 """)
     return pages
@@ -1315,7 +1058,6 @@ def main():
     files.append(write("index.html", build_homepage()))
     files.append(write("shop.html", build_shop()))
     files.append(write("rates.html", build_rates()))
-    files.append(write("cart.html", build_cart()))
     files.append(write("cost-calculator.html", build_calculator()))
     files.append(write("blog/index.html", build_blog_index()))
     for b in BLOG_POSTS:
@@ -1326,7 +1068,7 @@ def main():
             files.append(write(f"{cat['slug']}/{p['slug']}/index.html", build_product(cat, p)))
     for rel, content in build_static_pages().items():
         files.append(write(rel, content))
-    urls = ["/", "/shop.html", "/rates.html", "/cart.html", "/cost-calculator.html", "/blog/",
+    urls = ["/", "/shop.html", "/rates.html", "/cost-calculator.html", "/blog/",
             "/about.html", "/contact.html", "/delivery.html", "/privacy-policy.html"]
     for b in BLOG_POSTS:
         urls.append(f"/blog/{b['slug']}/")
