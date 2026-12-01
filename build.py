@@ -49,7 +49,7 @@ CAT_IMAGE = {
     "gates-grills": "cat-gate",
     "sanitary": "cat-sanitary",
 }
-HERO_IMAGES = [MANIFEST[f"hero-{i}"] for i in range(1, 6)]
+HERO_IMAGES = [MANIFEST[f"hero-{i}"] for i in range(1, 5)]
 
 # Cost calculator reference products (stated on the page) + thumb rules per sq ft
 CALC_REF = {
