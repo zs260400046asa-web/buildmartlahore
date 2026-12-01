@@ -814,7 +814,7 @@ def build_homepage():
   <h2>Order kaise karein — 3 steps</h2>
   <div class="steps">
     <div class="step"><div class="num">1</div><h3>Material chunein</h3><p>Product chunein aur call karein, ya seedha WhatsApp par likhein.</p></div>
-    <div class="step"><div class="num">2</div><h3>WhatsApp par order bhejein</h3><p>Checkout par naam, phone aur delivery address likhein — order ek WhatsApp message mein jayega.</p></div>
+    <div class="step"><div class="num">2</div><h3>WhatsApp par order bhejein</h3><p>WhatsApp par naam, phone aur delivery address likhein — order ek WhatsApp message mein jayega.</p></div>
     <div class="step"><div class="num">3</div><h3>Rate confirm, phir delivery</h3><p>Rate aur transport WhatsApp par reconfirm hoga. Bulk par 50% advance, halki cheezon par COD. Delivery seedha site par.</p></div>
   </div>
 </div></section>
@@ -1040,7 +1040,7 @@ def build_static_pages():
 """)
     pages["privacy-policy.html"] = simple_page("privacy-policy", "Privacy Policy", "BuildMart privacy policy.", "Privacy Policy", f"""
 <p>BuildMart aap ki maloomat ka ehtiram karta hai.</p>
-<p>Checkout par aap jo naam, phone aur address dete hain, wo sirf aap ka order poora karne ke liye istemal hota hai — order WhatsApp par bheja jata hai aur kisi teesri party ko nahi becha jata.</p>
+<p>WhatsApp par aap jo naam, phone aur address dete hain, wo sirf aap ka order poora karne ke liye istemal hota hai — order WhatsApp par bheja jata hai aur kisi teesri party ko nahi becha jata.</p>
 <p>Ye website koi account nahi banati aur koi password nahi mangti. Koi online cart nahi hai — order call ya WhatsApp par hota hai.</p>
 <p>Sawal ho to rabta karein: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 """)
