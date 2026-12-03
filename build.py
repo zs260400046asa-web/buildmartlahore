@@ -31,6 +31,9 @@ WA = DATA["whatsapp"]                    # "923047133516"
 WA_URL = f"https://wa.me/{WA}"
 PHONE_TEL = "+" + WA                      # "+923047133516" — tel: link for call buttons
 PHONE_DISPLAY = "0" + WA[2:5] + " " + WA[5:]  # "0304 7133516"
+PHONE_INTL = "+92 304 7133516"          # international display, footer + contact page
+MAPS_URL = "https://www.google.com/maps?q=31.4822020,74.4273406"
+SHOP_ADDRESS = "BuildMart, Chachowali Road, Lahore"
 CALL_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>'
 DOMAIN = "https://buildmartlahore.company"
 EMAIL = "soultech.aggency@gmail.com"
@@ -584,9 +587,10 @@ def site_footer():
       <div>
         <h4>Contact</h4>
         <ul>
+          <li>Shop: <a href="{MAPS_URL}" target="_blank" rel="noopener">{SHOP_ADDRESS}</a></li>
+          <li>Phone: <a href="tel:{PHONE_TEL}">{PHONE_INTL}</a></li>
           <li>WhatsApp: <a href="{WA_URL}" target="_blank" rel="noopener">{PHONE_DISPLAY}</a></li>
           <li>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></li>
-          <li>{CITY}, Pakistan</li>
           <li>Delivery: Lahore aur nearby areas</li>
         </ul>
       </div>
@@ -1023,9 +1027,10 @@ def build_static_pages():
     pages["contact.html"] = simple_page("contact", "Contact", "BuildMart se rabta karein — WhatsApp ya email.", "Contact", f"""
 <p>Order ya rate ke liye WhatsApp par likhein — yehi sab se tez tareeqa hai.</p>
 <ul>
+<li><b>Shop address:</b> <a href="{MAPS_URL}" target="_blank" rel="noopener">{SHOP_ADDRESS}</a></li>
+<li><b>Phone:</b> <a href="tel:{PHONE_TEL}">{PHONE_INTL}</a></li>
 <li><b>WhatsApp:</b> <a href="{WA_URL}" target="_blank" rel="noopener">{PHONE_DISPLAY}</a></li>
 <li><b>Email:</b> <a href="mailto:{EMAIL}">{EMAIL}</a></li>
-<li><b>City:</b> Lahore, Pakistan</li>
 <li><b>Delivery:</b> Lahore aur nearby areas</li>
 </ul>
 """)
