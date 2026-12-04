@@ -1,5 +1,5 @@
 {
-  "rates_date": "30 Nov 2026",
+  "rates_date": "4 Dec 2026",
   "city": "Lahore",
   "currency": "Rs",
   "whatsapp": "923047133516",
@@ -14,7 +14,7 @@
           "name": "Maple Leaf OPC",
           "brand": "Maple Leaf",
           "pack": "50 kg bag",
-          "price": 1560,
+          "price": 1625,
           "unit": "bag"
         },
         {
@@ -22,7 +22,7 @@
           "name": "DG Khan OPC",
           "brand": "DG Khan",
           "pack": "50 kg bag",
-          "price": 1540,
+          "price": 1610,
           "unit": "bag"
         },
         {
@@ -30,7 +30,7 @@
           "name": "Bestway OPC 53 Grade",
           "brand": "Bestway",
           "pack": "50 kg bag",
-          "price": 1530,
+          "price": 1610,
           "unit": "bag"
         },
         {
@@ -38,7 +38,7 @@
           "name": "Lucky OPC",
           "brand": "Lucky",
           "pack": "50 kg bag",
-          "price": 1590,
+          "price": 1605,
           "unit": "bag"
         },
         {
@@ -46,7 +46,7 @@
           "name": "Fauji OPC",
           "brand": "Fauji",
           "pack": "50 kg bag",
-          "price": 1550,
+          "price": 1600,
           "unit": "bag"
         },
         {
@@ -54,7 +54,7 @@
           "name": "Maple Leaf SRC (Sulphate Resistant)",
           "brand": "Maple Leaf",
           "pack": "50 kg bag",
-          "price": 1650,
+          "price": 1715,
           "unit": "bag"
         }
       ]
