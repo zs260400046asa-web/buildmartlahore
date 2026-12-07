@@ -11,6 +11,7 @@ Rates sources (30 Nov 2026, Lahore): Bin Sadiq Construction rate page (refreshed
 2026-11-30), PBS weekly SPI 26 Nov 2026 (via Patwari), Kamran Steel (confirmed
 23 Nov 2026), checkprice.pk paint survey Nov 2026, Daraz Dulux official store,
 easynowpk Lahore daily rates 30 Nov 2026, costzone.org July 2026 (Brighto/Nippon).
+Cement OPC updated 4 Dec 2026 from renobild dealer lists (Lahore).
 Lucky/Fauji are midpoints of the published ranges that day (Lucky 1530-1650,
 Fauji 1530-1570). Tiles are ranges by design/quality. Gates/Sanitary have NO
 published rate yet -> "Rate WhatsApp par lein", no number.
@@ -25,13 +26,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = json.loads((ROOT / "rates.json").read_text())
-RATES_DATE = DATA["rates_date"]          # "30 Nov 2026"
+RATES_DATE = DATA["rates_date"]          # "4 Dec 2026"
 CITY = DATA["city"]                      # "Lahore"
-WA = DATA["whatsapp"]                    # "923047133516"
+WA = DATA["whatsapp"]                    # "923055166504"
 WA_URL = f"https://wa.me/{WA}"
-PHONE_TEL = "+" + WA                      # "+923047133516" — tel: link for call buttons
-PHONE_DISPLAY = "0" + WA[2:5] + " " + WA[5:]  # "0304 7133516"
-PHONE_INTL = "+92 304 7133516"          # international display, footer + contact page
+PHONE_TEL = "+" + WA                      # "+923055166504" — tel: link for call buttons
+PHONE_DISPLAY = "0" + WA[2:5] + " " + WA[5:]  # "0305 5166504"
+PHONE_INTL = "+92 305 5166504"          # international display, footer + contact page
 MAPS_URL = "https://www.google.com/maps?q=31.4822020,74.4273406"
 SHOP_ADDRESS = "BuildMart, Chachowali Road, Lahore"
 CALL_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>'
@@ -344,8 +345,8 @@ footer.site-footer li{margin:6px 0;font-size:14.5px}
 JS = r"""
 (function () {
   "use strict";
-  var WA = "923047133516";
-  var RATES_DATE = "30 Nov 2026";
+  var WA = "923055166504";
+  var RATES_DATE = "4 Dec 2026";
 
   function fmt(n) { return "Rs " + Number(n).toLocaleString("en-US"); }
 
@@ -708,7 +709,7 @@ def search_section():
     <input id="productSearch" type="search" placeholder="Cement, sarya, paint... dhoondein" aria-label="Search products">
     <button id="searchBtn" type="button">Search</button>
   </div>
-  <p class="search-hint">Rates updated 30 Nov 2026 — neeche tamam products hain, naam ya brand likh kar filter karein.</p>
+  <p class="search-hint">Rates updated 4 Dec 2026 — neeche tamam products hain, naam ya brand likh kar filter karein.</p>
 </div></section>"""
 
 
@@ -730,11 +731,11 @@ def sarya_rows():
 BLOG_POSTS = [
     {
         "slug": "cement-rate-today-lahore",
-        "title": "Cement Rate Today in Lahore — 30 Nov 2026",
+        "title": "Cement Rate Today in Lahore — 4 Dec 2026",
         "desc": "Lahore mein 50 kg cement bag ke aaj ke rates — Maple Leaf, DG Khan, Bestway, Lucky aur Fauji.",
         "img": "cat-cement",
         "body": f"""
-<p>Lahore mein aaj 30 Nov 2026 ko 50 kg OPC cement bag ka rate brand ke hisaab se <b>Rs 1,530 se Rs 1,650</b> ke darmiyan hai. Neeche tamam brands ke rates hain — ye Lahore market rates hain.</p>
+<p>Lahore mein aaj 4 Dec 2026 ko 50 kg OPC cement bag ka rate brand ke hisaab se <b>Rs 1,600 se Rs 1,715</b> ke darmiyan hai. Neeche tamam brands ke rates hain — ye Lahore market rates hain.</p>
 <table class="rate-table"><thead><tr><th>Brand</th><th>Pack</th><th>Rate</th></tr></thead><tbody>{cement_rows()}</tbody></table>
 <h2>Cement ke rates kyun badalte hain?</h2>
 <p>Cement ka rate fuel, transport aur demand ke saath badalta hai. Aik haftay mein rate kai baar upar neeche ho sakta hai — is liye bulk order se pehle hamesha aaj ka rate confirm karein. BuildMart par order se pehle rate WhatsApp par reconfirm hota hai.</p>
@@ -745,11 +746,11 @@ BLOG_POSTS = [
     },
     {
         "slug": "sarya-rate-per-ton-lahore",
-        "title": "Sarya Rate Per Ton in Lahore — Grade 60, 30 Nov 2026",
+        "title": "Sarya Rate Per Ton in Lahore — Grade 60, 4 Dec 2026",
         "desc": "Grade 60 sarya ka aaj ka rate Lahore mein — per ton aur per kg, 3/8, 1/2 aur 5/8 inch.",
         "img": "cat-sarya",
         "body": f"""
-<p>Lahore mein aaj 30 Nov 2026 ko Grade 60 sarya ka rate size ke hisaab se <b>Rs 260,000 se Rs 263,000 per ton</b> hai. Sarya wazan ke hisaab se bikta hai — aik ton 1,000 kg hota hai.</p>
+<p>Lahore mein aaj 4 Dec 2026 ko Grade 60 sarya ka rate size ke hisaab se <b>Rs 260,000 se Rs 263,000 per ton</b> hai. Sarya wazan ke hisaab se bikta hai — aik ton 1,000 kg hota hai.</p>
 <table class="rate-table"><thead><tr><th>Size</th><th>Per Ton</th><th>Per Kg</th></tr></thead><tbody>{sarya_rows()}</tbody></table>
 <h2>Grade 60 kyun?</h2>
 <p>Grade 60 deformed steel bar columns, beams aur slabs ke liye standard hai. Grade 40 sasta hota hai lekin columns aur beams ke liye Grade 60 hi lein. Sarya khareedte waqt mill test certificate aur bar par brand ki embossing zaroor check karein.</p>

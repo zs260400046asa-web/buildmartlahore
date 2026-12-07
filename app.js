@@ -1,8 +1,8 @@
 
 (function () {
   "use strict";
-  var WA = "923047133516";
-  var RATES_DATE = "30 Nov 2026";
+  var WA = "923055166504";
+  var RATES_DATE = "4 Dec 2026";
 
   function fmt(n) { return "Rs " + Number(n).toLocaleString("en-US"); }
 
