@@ -896,14 +896,16 @@ def build_rates():
 
 def build_category(cat):
     cards = "".join(product_card(cat, p) for p in cat["products"])
-    body = page_head(cat["name"], f"{len(cat['products'])} products &middot; {esc(cat['unit_note'])} — rates updated {RATES_DATE}.",
+    h1 = cat.get("h1") or cat["name"]
+    seo_title = cat.get("seo_title") or f"{cat['name']} — Rates {RATES_DATE} | BuildMart"
+    body = page_head(h1, f"{len(cat['products'])} products &middot; {esc(cat['unit_note'])} — rates updated {RATES_DATE}.",
                     f'<a href="/">Home</a> &rsaquo; <a href="/shop.html">Shop</a> &rsaquo; {esc(cat["name"])}') + f"""
 <section class="section"><div class="wrap">
   <div class="prod-grid">{cards}</div>
   {rate_note()}
 </div></section>"""
-    return page(f"{cat['name']} — Rates {RATES_DATE} | BuildMart",
-                f"{cat['name']} Lahore — rates {RATES_DATE}. {len(cat['products'])} products, WhatsApp par order karein.",
+    return page(seo_title,
+                f"{h1} — rates {RATES_DATE}. {len(cat['products'])} products, WhatsApp par order karein.",
                 f"/{cat['slug']}/", "/shop.html", body, solid_header=True)
 
 
@@ -932,7 +934,7 @@ def build_product(cat, p):
     related = "".join(product_card(cat, q) for q in others[:4])
     related_html = (f'<section class="section" style="padding-top:0"><div class="wrap"><h2>Isi category mein aur</h2>'
                     f'<div class="prod-grid">{related}</div></div></section>') if related else ""
-    body = page_head(p["name"], f'{esc(p["brand"])} &middot; {esc(p["pack"])}',
+    body = page_head(f"{p['name']} — Price in Lahore", f'{esc(p["brand"])} &middot; {esc(p["pack"])}',
                      f'<a href="/">Home</a> &rsaquo; <a href="/shop.html">Shop</a> &rsaquo; <a href="/{cat["slug"]}/">{esc(cat["name"])}</a> &rsaquo; {esc(p["name"])}') + f"""
 <section class="section"><div class="wrap">
   <div class="calc-grid">
@@ -957,8 +959,8 @@ def build_product(cat, p):
   </div>
 </div></section>
 {related_html}"""
-    return page(f"{p['name']} — {fmt(p['price']) if p['price'] is not None else 'Rate on WhatsApp'} | BuildMart",
-                f"{p['name']} ({p['pack']}) Lahore — rate {RATES_DATE}. WhatsApp par order karein.",
+    return page(f"{p['name']} Price in Lahore — {fmt(p['price']) if p['price'] is not None else 'Rate on WhatsApp'} | BuildMart",
+                f"{p['name']} ({p['pack']}) price in Lahore — rate {RATES_DATE}. WhatsApp par order karein.",
                 url, "/shop.html", body, solid_header=True)
 
 def build_calculator():

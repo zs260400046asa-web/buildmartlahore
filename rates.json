@@ -57,7 +57,9 @@
           "price": 1715,
           "unit": "bag"
         }
-      ]
+      ],
+      "h1": "Cement Price in Lahore — Today's Rates",
+      "seo_title": "Cement Price in Lahore — Today's Rates | BuildMart"
     },
     {
       "slug": "sarya",
@@ -66,7 +68,7 @@
       "products": [
         {
           "slug": "sarya-grade60-3-8-inch",
-          "name": "Sarya Grade 60 \u2014 3/8 inch (10 mm)",
+          "name": "Sarya Grade 60 — 3/8 inch (10 mm)",
           "brand": "Grade 60",
           "pack": "per ton",
           "price": 263000,
@@ -75,7 +77,7 @@
         },
         {
           "slug": "sarya-grade60-1-2-inch",
-          "name": "Sarya Grade 60 \u2014 1/2 inch (12 mm)",
+          "name": "Sarya Grade 60 — 1/2 inch (12 mm)",
           "brand": "Grade 60",
           "pack": "per ton",
           "price": 262000,
@@ -84,14 +86,16 @@
         },
         {
           "slug": "sarya-grade60-5-8-inch",
-          "name": "Sarya Grade 60 \u2014 5/8 inch (16 mm)",
+          "name": "Sarya Grade 60 — 5/8 inch (16 mm)",
           "brand": "Grade 60",
           "pack": "per ton",
           "price": 260000,
           "unit": "ton",
           "per_kg": 260
         }
-      ]
+      ],
+      "h1": "Sarya Rate Per Ton in Lahore — Grade 60",
+      "seo_title": "Sarya Rate Per Ton in Lahore — Grade 60 | BuildMart"
     },
     {
       "slug": "bricks",
@@ -130,7 +134,9 @@
           "price": 25000,
           "unit": "1000 pcs"
         }
-      ]
+      ],
+      "h1": "Bricks Price in Lahore — Awwal, B Class",
+      "seo_title": "Bricks Price in Lahore — Awwal, B Class | BuildMart"
     },
     {
       "slug": "bajri-sand",
@@ -169,7 +175,9 @@
           "price": 23000,
           "unit": "trolley"
         }
-      ]
+      ],
+      "h1": "Bajri and Sand Price in Lahore",
+      "seo_title": "Bajri and Sand Price in Lahore | BuildMart"
     },
     {
       "slug": "paint",
@@ -291,7 +299,9 @@
           "price_max": 15500,
           "unit": "drum 15L"
         }
-      ]
+      ],
+      "h1": "Paint Price in Lahore — Berger, Dulux",
+      "seo_title": "Paint Price in Lahore — Berger, Dulux | BuildMart"
     },
     {
       "slug": "tiles",
@@ -300,7 +310,7 @@
       "products": [
         {
           "slug": "floor-tiles-local-ceramic",
-          "name": "Floor Tiles \u2014 Local Ceramic",
+          "name": "Floor Tiles — Local Ceramic",
           "brand": "Local",
           "pack": "per sq ft",
           "price": 150,
@@ -309,7 +319,7 @@
         },
         {
           "slug": "floor-tiles-local-porcelain",
-          "name": "Floor Tiles \u2014 Local Porcelain",
+          "name": "Floor Tiles — Local Porcelain",
           "brand": "Local",
           "pack": "per sq ft",
           "price": 350,
@@ -334,7 +344,9 @@
           "price_max": 1100,
           "unit": "sq ft"
         }
-      ]
+      ],
+      "h1": "Tiles Price in Lahore — Floor and Wall Tiles",
+      "seo_title": "Tiles Price in Lahore — Floor and Wall Tiles | BuildMart"
     },
     {
       "slug": "blocks",
@@ -373,7 +385,9 @@
           "price": 280,
           "unit": "kg"
         }
-      ]
+      ],
+      "h1": "Blocks Price in Lahore — Hollow Blocks, Marble Chips",
+      "seo_title": "Blocks Price in Lahore — Hollow Blocks, Marble Chips | BuildMart"
     },
     {
       "slug": "gates-grills",
@@ -396,7 +410,9 @@
           "price": null,
           "unit": "on quote"
         }
-      ]
+      ],
+      "h1": "Steel Gates and Grills Price in Lahore",
+      "seo_title": "Steel Gates and Grills Price in Lahore | BuildMart"
     },
     {
       "slug": "sanitary",
@@ -419,7 +435,9 @@
           "price": null,
           "unit": "on quote"
         }
-      ]
+      ],
+      "h1": "Sanitary Price in Lahore — Commode, Basin Sets",
+      "seo_title": "Sanitary Price in Lahore — Commode, Basin Sets | BuildMart"
     }
   ]
 }
