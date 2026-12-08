@@ -15,7 +15,8 @@
           "brand": "Maple Leaf",
           "pack": "50 kg bag",
           "price": 1625,
-          "unit": "bag"
+          "unit": "bag",
+          "url_slug": "maple-leaf-opc-50kg-price-in-lahore"
         },
         {
           "slug": "dg-khan-opc-50kg",
@@ -23,7 +24,8 @@
           "brand": "DG Khan",
           "pack": "50 kg bag",
           "price": 1610,
-          "unit": "bag"
+          "unit": "bag",
+          "url_slug": "dg-khan-opc-50kg-price-in-lahore"
         },
         {
           "slug": "bestway-opc-53-50kg",
@@ -31,7 +33,8 @@
           "brand": "Bestway",
           "pack": "50 kg bag",
           "price": 1610,
-          "unit": "bag"
+          "unit": "bag",
+          "url_slug": "bestway-opc-53-50kg-price-in-lahore"
         },
         {
           "slug": "lucky-opc-50kg",
@@ -39,7 +42,8 @@
           "brand": "Lucky",
           "pack": "50 kg bag",
           "price": 1605,
-          "unit": "bag"
+          "unit": "bag",
+          "url_slug": "lucky-opc-50kg-price-in-lahore"
         },
         {
           "slug": "fauji-opc-50kg",
@@ -47,7 +51,8 @@
           "brand": "Fauji",
           "pack": "50 kg bag",
           "price": 1600,
-          "unit": "bag"
+          "unit": "bag",
+          "url_slug": "fauji-opc-50kg-price-in-lahore"
         },
         {
           "slug": "maple-leaf-src-50kg",
@@ -55,11 +60,13 @@
           "brand": "Maple Leaf",
           "pack": "50 kg bag",
           "price": 1715,
-          "unit": "bag"
+          "unit": "bag",
+          "url_slug": "maple-leaf-src-50kg-price-in-lahore"
         }
       ],
       "h1": "Cement Price in Lahore — Today's Rates",
-      "seo_title": "Cement Price in Lahore — Today's Rates | BuildMart"
+      "seo_title": "Cement Price in Lahore — Today's Rates | BuildMart",
+      "url_slug": "cement-price-in-lahore"
     },
     {
       "slug": "sarya",
@@ -73,7 +80,8 @@
           "pack": "per ton",
           "price": 263000,
           "unit": "ton",
-          "per_kg": 263
+          "per_kg": 263,
+          "url_slug": "sarya-grade60-3-8-inch-price-in-lahore"
         },
         {
           "slug": "sarya-grade60-1-2-inch",
@@ -82,7 +90,8 @@
           "pack": "per ton",
           "price": 262000,
           "unit": "ton",
-          "per_kg": 262
+          "per_kg": 262,
+          "url_slug": "sarya-grade60-1-2-inch-price-in-lahore"
         },
         {
           "slug": "sarya-grade60-5-8-inch",
@@ -91,11 +100,13 @@
           "pack": "per ton",
           "price": 260000,
           "unit": "ton",
-          "per_kg": 260
+          "per_kg": 260,
+          "url_slug": "sarya-grade60-5-8-inch-price-in-lahore"
         }
       ],
       "h1": "Sarya Rate Per Ton in Lahore — Grade 60",
-      "seo_title": "Sarya Rate Per Ton in Lahore — Grade 60 | BuildMart"
+      "seo_title": "Sarya Rate Per Ton in Lahore — Grade 60 | BuildMart",
+      "url_slug": "sarya-price-in-lahore"
     },
     {
       "slug": "bricks",
@@ -108,7 +119,8 @@
           "brand": "Kiln-fired",
           "pack": "per 1000 pcs",
           "price": 22500,
-          "unit": "1000 pcs"
+          "unit": "1000 pcs",
+          "url_slug": "bricks-a-class-price-in-lahore"
         },
         {
           "slug": "bricks-b-class",
@@ -116,7 +128,8 @@
           "brand": "Kiln-fired",
           "pack": "per 1000 pcs",
           "price": 20500,
-          "unit": "1000 pcs"
+          "unit": "1000 pcs",
+          "url_slug": "bricks-b-class-price-in-lahore"
         },
         {
           "slug": "bricks-sum-sara",
@@ -124,7 +137,8 @@
           "brand": "Kiln-fired",
           "pack": "per 1000 pcs",
           "price": 21000,
-          "unit": "1000 pcs"
+          "unit": "1000 pcs",
+          "url_slug": "bricks-sum-sara-price-in-lahore"
         },
         {
           "slug": "bricks-machine",
@@ -132,11 +146,13 @@
           "brand": "Machine pressed",
           "pack": "per 1000 pcs",
           "price": 25000,
-          "unit": "1000 pcs"
+          "unit": "1000 pcs",
+          "url_slug": "bricks-machine-price-in-lahore"
         }
       ],
       "h1": "Bricks Price in Lahore — Awwal, B Class",
-      "seo_title": "Bricks Price in Lahore — Awwal, B Class | BuildMart"
+      "seo_title": "Bricks Price in Lahore — Awwal, B Class | BuildMart",
+      "url_slug": "bricks-price-in-lahore"
     },
     {
       "slug": "bajri-sand",
@@ -149,7 +165,8 @@
           "brand": "Sargodha / Margalla",
           "pack": "per trolley",
           "price": 32000,
-          "unit": "trolley"
+          "unit": "trolley",
+          "url_slug": "bajri-half-inch-price-in-lahore"
         },
         {
           "slug": "bajri-three-quarter-inch",
@@ -157,7 +174,8 @@
           "brand": "Sargodha / Margalla",
           "pack": "per trolley",
           "price": 30000,
-          "unit": "trolley"
+          "unit": "trolley",
+          "url_slug": "bajri-three-quarter-inch-price-in-lahore"
         },
         {
           "slug": "sand-ravi",
@@ -165,7 +183,8 @@
           "brand": "Ravi",
           "pack": "per trolley",
           "price": 20000,
-          "unit": "trolley"
+          "unit": "trolley",
+          "url_slug": "sand-ravi-price-in-lahore"
         },
         {
           "slug": "sand-chenab",
@@ -173,11 +192,13 @@
           "brand": "Chenab",
           "pack": "per trolley",
           "price": 23000,
-          "unit": "trolley"
+          "unit": "trolley",
+          "url_slug": "sand-chenab-price-in-lahore"
         }
       ],
       "h1": "Bajri and Sand Price in Lahore",
-      "seo_title": "Bajri and Sand Price in Lahore | BuildMart"
+      "seo_title": "Bajri and Sand Price in Lahore | BuildMart",
+      "url_slug": "bajri-sand-price-in-lahore"
     },
     {
       "slug": "paint",
@@ -192,7 +213,8 @@
           "price": 4840,
           "unit": "gallon",
           "price2": 18910,
-          "unit2": "drummy 16L"
+          "unit2": "drummy 16L",
+          "url_slug": "berger-robbialac-plastic-emulsion-price-in-lahore"
         },
         {
           "slug": "berger-elegance-matt-emulsion",
@@ -202,7 +224,8 @@
           "price": 6190,
           "unit": "gallon",
           "price2": 24320,
-          "unit2": "drummy 16L"
+          "unit2": "drummy 16L",
+          "url_slug": "berger-elegance-matt-emulsion-price-in-lahore"
         },
         {
           "slug": "berger-weathercoat-exterior",
@@ -212,7 +235,8 @@
           "price": 6640,
           "unit": "gallon",
           "price2": 26240,
-          "unit2": "drummy 16L"
+          "unit2": "drummy 16L",
+          "url_slug": "berger-weathercoat-exterior-price-in-lahore"
         },
         {
           "slug": "berger-top-super-emulsion",
@@ -222,7 +246,8 @@
           "price": 2060,
           "unit": "gallon",
           "price2": 7960,
-          "unit2": "drummy 16L"
+          "unit2": "drummy 16L",
+          "url_slug": "berger-top-super-emulsion-price-in-lahore"
         },
         {
           "slug": "berger-vip-super-gloss-enamel",
@@ -232,7 +257,8 @@
           "price": 4740,
           "unit": "gallon",
           "price2": 18730,
-          "unit2": "drummy 16L"
+          "unit2": "drummy 16L",
+          "url_slug": "berger-vip-super-gloss-enamel-price-in-lahore"
         },
         {
           "slug": "dulux-promise-interior-16l",
@@ -240,7 +266,8 @@
           "brand": "Dulux",
           "pack": "Drummy 16L",
           "price": 16330,
-          "unit": "drummy 16L"
+          "unit": "drummy 16L",
+          "url_slug": "dulux-promise-interior-16l-price-in-lahore"
         },
         {
           "slug": "dulux-weathershield-16l",
@@ -249,7 +276,8 @@
           "pack": "Drummy 16L",
           "price": 19500,
           "price_max": 22500,
-          "unit": "drummy 16L"
+          "unit": "drummy 16L",
+          "url_slug": "dulux-weathershield-16l-price-in-lahore"
         },
         {
           "slug": "diamond-ace-plastic-emulsion",
@@ -259,7 +287,8 @@
           "price": 4470,
           "unit": "gallon",
           "price2": 17560,
-          "unit2": "drummy 16L"
+          "unit2": "drummy 16L",
+          "url_slug": "diamond-ace-plastic-emulsion-price-in-lahore"
         },
         {
           "slug": "diamond-ace-durasilk",
@@ -269,7 +298,8 @@
           "price": 6910,
           "unit": "gallon",
           "price2": 27320,
-          "unit2": "drummy 16L"
+          "unit2": "drummy 16L",
+          "url_slug": "diamond-ace-durasilk-price-in-lahore"
         },
         {
           "slug": "diamond-weather-defense",
@@ -279,7 +309,8 @@
           "price": 5840,
           "unit": "gallon",
           "price2": 23150,
-          "unit2": "drummy 16L"
+          "unit2": "drummy 16L",
+          "url_slug": "diamond-weather-defense-price-in-lahore"
         },
         {
           "slug": "brighto-plastic-emulsion-16l",
@@ -288,7 +319,8 @@
           "pack": "Drummy 16L",
           "price": 11800,
           "price_max": 13800,
-          "unit": "drummy 16L"
+          "unit": "drummy 16L",
+          "url_slug": "brighto-plastic-emulsion-16l-price-in-lahore"
         },
         {
           "slug": "nippon-vinilex-emulsion-15l",
@@ -297,11 +329,13 @@
           "pack": "Drum 15L",
           "price": 13500,
           "price_max": 15500,
-          "unit": "drum 15L"
+          "unit": "drum 15L",
+          "url_slug": "nippon-vinilex-emulsion-15l-price-in-lahore"
         }
       ],
       "h1": "Paint Price in Lahore — Berger, Dulux",
-      "seo_title": "Paint Price in Lahore — Berger, Dulux | BuildMart"
+      "seo_title": "Paint Price in Lahore — Berger, Dulux | BuildMart",
+      "url_slug": "paint-price-in-lahore"
     },
     {
       "slug": "tiles",
@@ -315,7 +349,8 @@
           "pack": "per sq ft",
           "price": 150,
           "price_max": 400,
-          "unit": "sq ft"
+          "unit": "sq ft",
+          "url_slug": "floor-tiles-local-ceramic-price-in-lahore"
         },
         {
           "slug": "floor-tiles-local-porcelain",
@@ -324,7 +359,8 @@
           "pack": "per sq ft",
           "price": 350,
           "price_max": 700,
-          "unit": "sq ft"
+          "unit": "sq ft",
+          "url_slug": "floor-tiles-local-porcelain-price-in-lahore"
         },
         {
           "slug": "wall-tiles",
@@ -333,7 +369,8 @@
           "pack": "per sq ft",
           "price": 150,
           "price_max": 350,
-          "unit": "sq ft"
+          "unit": "sq ft",
+          "url_slug": "wall-tiles-price-in-lahore"
         },
         {
           "slug": "imported-porcelain-tiles",
@@ -342,11 +379,13 @@
           "pack": "per sq ft",
           "price": 700,
           "price_max": 1100,
-          "unit": "sq ft"
+          "unit": "sq ft",
+          "url_slug": "imported-porcelain-tiles-price-in-lahore"
         }
       ],
       "h1": "Tiles Price in Lahore — Floor and Wall Tiles",
-      "seo_title": "Tiles Price in Lahore — Floor and Wall Tiles | BuildMart"
+      "seo_title": "Tiles Price in Lahore — Floor and Wall Tiles | BuildMart",
+      "url_slug": "tiles-price-in-lahore"
     },
     {
       "slug": "blocks",
@@ -359,7 +398,8 @@
           "brand": "Concrete",
           "pack": "per piece",
           "price": 85,
-          "unit": "piece"
+          "unit": "piece",
+          "url_slug": "hollow-block-4-inch-price-in-lahore"
         },
         {
           "slug": "hollow-block-6-inch",
@@ -367,7 +407,8 @@
           "brand": "Concrete",
           "pack": "per piece",
           "price": 110,
-          "unit": "piece"
+          "unit": "piece",
+          "url_slug": "hollow-block-6-inch-price-in-lahore"
         },
         {
           "slug": "marble-chips-white",
@@ -375,7 +416,8 @@
           "brand": "Marble",
           "pack": "per cft",
           "price": 180,
-          "unit": "cft"
+          "unit": "cft",
+          "url_slug": "marble-chips-white-price-in-lahore"
         },
         {
           "slug": "binding-wire",
@@ -383,11 +425,13 @@
           "brand": "Steel",
           "pack": "per kg",
           "price": 280,
-          "unit": "kg"
+          "unit": "kg",
+          "url_slug": "binding-wire-price-in-lahore"
         }
       ],
       "h1": "Blocks Price in Lahore — Hollow Blocks, Marble Chips",
-      "seo_title": "Blocks Price in Lahore — Hollow Blocks, Marble Chips | BuildMart"
+      "seo_title": "Blocks Price in Lahore — Hollow Blocks, Marble Chips | BuildMart",
+      "url_slug": "blocks-price-in-lahore"
     },
     {
       "slug": "gates-grills",
@@ -400,7 +444,8 @@
           "brand": "Made to order",
           "pack": "per sq ft",
           "price": null,
-          "unit": "on quote"
+          "unit": "on quote",
+          "url_slug": "steel-gate-price-in-lahore"
         },
         {
           "slug": "window-grill",
@@ -408,11 +453,13 @@
           "brand": "Made to order",
           "pack": "per sq ft",
           "price": null,
-          "unit": "on quote"
+          "unit": "on quote",
+          "url_slug": "window-grill-price-in-lahore"
         }
       ],
       "h1": "Steel Gates and Grills Price in Lahore",
-      "seo_title": "Steel Gates and Grills Price in Lahore | BuildMart"
+      "seo_title": "Steel Gates and Grills Price in Lahore | BuildMart",
+      "url_slug": "gates-grills-price-in-lahore"
     },
     {
       "slug": "sanitary",
@@ -425,7 +472,8 @@
           "brand": "Branded",
           "pack": "per set",
           "price": null,
-          "unit": "on quote"
+          "unit": "on quote",
+          "url_slug": "commode-set-price-in-lahore"
         },
         {
           "slug": "basin-set",
@@ -433,11 +481,13 @@
           "brand": "Branded",
           "pack": "per set",
           "price": null,
-          "unit": "on quote"
+          "unit": "on quote",
+          "url_slug": "basin-set-price-in-lahore"
         }
       ],
       "h1": "Sanitary Price in Lahore — Commode, Basin Sets",
-      "seo_title": "Sanitary Price in Lahore — Commode, Basin Sets | BuildMart"
+      "seo_title": "Sanitary Price in Lahore — Commode, Basin Sets | BuildMart",
+      "url_slug": "sanitary-price-in-lahore"
     }
   ]
 }

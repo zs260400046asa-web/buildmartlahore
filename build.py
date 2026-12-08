@@ -114,6 +114,25 @@ def product_url(cat_slug, prod_slug):
     return f"/{cat_slug}/{prod_slug}/"
 
 
+def cat_url(cat):
+    """Public URL slug for a category (keyword URL, falls back to internal slug)."""
+    return cat.get("url_slug") or cat["slug"]
+
+
+def prod_url_slug(p):
+    """Public URL slug for a product (keyword URL, falls back to internal slug)."""
+    return p.get("url_slug") or p["slug"]
+
+
+def redirect_page(new_url):
+    """Meta-refresh redirect page for an old URL (GitHub Pages has no server redirects)."""
+    full = f"{DOMAIN}{new_url}"
+    return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            f'<title>Moved — BuildMart</title>\n<link rel="canonical" href="{full}">\n'
+            f'<meta http-equiv="refresh" content="0; url={new_url}">\n</head>\n<body>\n'
+            f'<p>This page has moved to <a href="{new_url}">{full}</a>.</p>\n</body>\n</html>\n')
+
+
 def asset_url(key):
     return f"/assets/{MANIFEST[key]}"
 
@@ -641,7 +660,7 @@ def wa_order_btn(p, label="WhatsApp par Order Karein"):
 
 def product_card(cat, p):
     img = asset_url(CAT_IMAGE[cat["slug"]])
-    url = product_url(cat["slug"], p["slug"])
+    url = product_url(cat_url(cat), prod_url_slug(p))
     search = f"{p['name']} {p['brand']} {cat['name']} {p['pack']}"
     actions = call_btn(p)
     if not actions:
@@ -659,7 +678,7 @@ def product_card(cat, p):
 
 def category_tile(cat):
     img = asset_url(CAT_IMAGE[cat["slug"]])
-    return f"""<a class="cat-tile" href="/{cat['slug']}/">
+    return f"""<a class="cat-tile" href="/{cat_url(cat)}/">
   <img src="{img}" alt="{esc(cat['name'])}" loading="lazy">
   <span class="cat-label"><b>{esc(cat['name'])}</b><span>{len(cat['products'])} products &middot; {esc(cat['unit_note'])}</span></span>
 </a>"""
@@ -741,7 +760,7 @@ BLOG_POSTS = [
 <p>Cement ka rate fuel, transport aur demand ke saath badalta hai. Aik haftay mein rate kai baar upar neeche ho sakta hai — is liye bulk order se pehle hamesha aaj ka rate confirm karein. BuildMart par order se pehle rate WhatsApp par reconfirm hota hai.</p>
 <h2>Kaunsa cement lein?</h2>
 <p>Ghar ki tameer ke liye OPC 43 ya 53 grade aam tor par istemal hota hai. Maple Leaf, DG Khan aur Bestway Lahore mein sab se zyada bikte hain. Sulphate Resistant (SRC) cement un jagah ke liye hai jahan zameen mein namak ya seepage ka masla ho.</p>
-<p><a class="btn btn-blue" href="/cement/">Cement shop karein</a></p>
+<p><a class="btn btn-blue" href="/cement-price-in-lahore/">Cement shop karein</a></p>
 """,
     },
     {
@@ -756,7 +775,7 @@ BLOG_POSTS = [
 <p>Grade 60 deformed steel bar columns, beams aur slabs ke liye standard hai. Grade 40 sasta hota hai lekin columns aur beams ke liye Grade 60 hi lein. Sarya khareedte waqt mill test certificate aur bar par brand ki embossing zaroor check karein.</p>
 <h2>Kitna sarya chahiye?</h2>
 <p>Grey structure ke liye aam andaza 3.2 kg per sq ft covered area hai. Apne ghar ka andaza lagane ke liye <a href="/cost-calculator.html">Cost Calculator</a> istemal karein.</p>
-<p><a class="btn btn-blue" href="/sarya/">Sarya shop karein</a></p>
+<p><a class="btn btn-blue" href="/sarya-price-in-lahore/">Sarya shop karein</a></p>
 """,
     },
     {
@@ -884,7 +903,7 @@ def build_rates():
             else:
                 extra = f' ({fmt(p["per_kg"])} / kg)' if p.get("per_kg") is not None else ""
                 price = f'{fmt(p["price"])} / {esc(p["unit"])}{extra}'
-            rows += (f'<tr><td><a href="{product_url(c["slug"], p["slug"])}">{esc(p["name"])}</a></td>'
+            rows += (f'<tr><td><a href="{product_url(cat_url(c), prod_url_slug(p))}">{esc(p["name"])}</a></td>'
                      f'<td>{esc(p["brand"])}</td><td>{esc(p["pack"])}</td><td class="num">{price}</td></tr>')
         sections += f"""<h2 style="margin-top:28px">{esc(c['name'])}</h2>
 <table class="rate-table"><thead><tr><th>Product</th><th>Brand</th><th>Pack</th><th>Rate</th></tr></thead><tbody>{rows}</tbody></table>"""
@@ -906,12 +925,12 @@ def build_category(cat):
 </div></section>"""
     return page(seo_title,
                 f"{h1} — rates {RATES_DATE}. {len(cat['products'])} products, WhatsApp par order karein.",
-                f"/{cat['slug']}/", "/shop.html", body, solid_header=True)
+                f"/{cat_url(cat)}/", "/shop.html", body, solid_header=True)
 
 
 def build_product(cat, p):
     img = asset_url(CAT_IMAGE[cat["slug"]])
-    url = product_url(cat["slug"], p["slug"])
+    url = product_url(cat_url(cat), prod_url_slug(p))
     if p["price"] is None:
         price_html = '<div id="prodPrice">' + price_display(p) + '</div>'
         pack_html = ""
@@ -935,7 +954,7 @@ def build_product(cat, p):
     related_html = (f'<section class="section" style="padding-top:0"><div class="wrap"><h2>Isi category mein aur</h2>'
                     f'<div class="prod-grid">{related}</div></div></section>') if related else ""
     body = page_head(f"{p['name']} — Price in Lahore", f'{esc(p["brand"])} &middot; {esc(p["pack"])}',
-                     f'<a href="/">Home</a> &rsaquo; <a href="/shop.html">Shop</a> &rsaquo; <a href="/{cat["slug"]}/">{esc(cat["name"])}</a> &rsaquo; {esc(p["name"])}') + f"""
+                     f'<a href="/">Home</a> &rsaquo; <a href="/shop.html">Shop</a> &rsaquo; <a href="/{cat_url(cat)}/">{esc(cat["name"])}</a> &rsaquo; {esc(p["name"])}') + f"""
 <section class="section"><div class="wrap">
   <div class="calc-grid">
     <div><img src="{img}" alt="{esc(p['name'])}" style="border-radius:12px;width:100%"></div>
@@ -1079,9 +1098,18 @@ def main():
     for b in BLOG_POSTS:
         files.append(write(f"blog/{b['slug']}/index.html", build_blog_post(b)))
     for cat in CATS:
-        files.append(write(f"{cat['slug']}/index.html", build_category(cat)))
+        files.append(write(f"{cat_url(cat)}/index.html", build_category(cat)))
         for p in cat["products"]:
-            files.append(write(f"{cat['slug']}/{p['slug']}/index.html", build_product(cat, p)))
+            files.append(write(f"{cat_url(cat)}/{prod_url_slug(p)}/index.html", build_product(cat, p)))
+    # Old URLs -> redirect pages (keeps old indexed links working after the URL change).
+    for cat in CATS:
+        if cat["slug"] != cat_url(cat):
+            files.append(write(f"{cat['slug']}/index.html", redirect_page(f"/{cat_url(cat)}/")))
+        for p in cat["products"]:
+            old = f"/{cat['slug']}/{p['slug']}/"
+            new = product_url(cat_url(cat), prod_url_slug(p))
+            if old != new:
+                files.append(write(f"{cat['slug']}/{p['slug']}/index.html", redirect_page(new)))
     for rel, content in build_static_pages().items():
         files.append(write(rel, content))
     urls = ["/", "/shop.html", "/rates.html", "/cost-calculator.html", "/blog/",
@@ -1089,9 +1117,9 @@ def main():
     for b in BLOG_POSTS:
         urls.append(f"/blog/{b['slug']}/")
     for cat in CATS:
-        urls.append(f"/{cat['slug']}/")
+        urls.append(f"/{cat_url(cat)}/")
         for p in cat["products"]:
-            urls.append(product_url(cat["slug"], p["slug"]))
+            urls.append(product_url(cat_url(cat), prod_url_slug(p)))
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + "".join(f'  <url><loc>{DOMAIN}{u}</loc></url>\n' for u in urls)
                + "</urlset>\n")
