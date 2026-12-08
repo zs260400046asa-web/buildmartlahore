@@ -586,7 +586,7 @@ def bottom_nav(active):
 
 def site_footer():
     cat_links = "".join(
-        f'<li><a href="/{c["slug"]}/">{esc(c["name"])}</a></li>' for c in CATS
+        f'<li><a href="/{cat_url(c)}/">{esc(c["name"])}</a></li>' for c in CATS
     )
     return f"""<footer class="site-footer">
   <div class="wrap">
@@ -799,7 +799,7 @@ BLOG_POSTS = [
 <li><b>Shade:</b> Aik hi lot ki tiles lein — alag lot mein shade ka halka farq aa sakta hai.</li>
 </ul>
 <p>Apni pasand ki design WhatsApp par bhej kar rate lein — final rate design aur quantity par depend karta hai.</p>
-<p><a class="btn btn-blue" href="/tiles/">Tiles shop karein</a></p>
+<p><a class="btn btn-blue" href="/tiles-price-in-lahore/">Tiles shop karein</a></p>
 """,
     },
 ]
@@ -879,7 +879,7 @@ def build_shop():
     for c in CATS:
         cards = "".join(product_card(c, p) for p in c["products"])
         sections += f"""<section class="section" style="padding-top:0"><div class="wrap">
-  <h2><a href="/{c['slug']}/">{esc(c['name'])}</a></h2>
+  <h2><a href="/{cat_url(c)}/">{esc(c['name'])}</a></h2>
   <p class="sub">{esc(c['unit_note'])}</p>
   <div class="prod-grid">{cards}</div>
 </div></section>"""
