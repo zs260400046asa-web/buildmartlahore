@@ -617,6 +617,7 @@ def site_footer():
         <ul>
           <li>Shop: <a href="{MAPS_URL}" target="_blank" rel="noopener">{SHOP_ADDRESS}</a></li>
           <li>Phone: <a href="tel:{PHONE_TEL}">{PHONE_INTL}</a></li>
+          <li>Alternate: <a href="tel:+923047133516">0304 7133516</a></li>
           <li>WhatsApp: <a href="{WA_URL}" target="_blank" rel="noopener">{PHONE_DISPLAY}</a></li>
           <li>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li>Delivery: Lahore aur nearby areas</li>
@@ -1059,6 +1060,7 @@ def build_static_pages():
 <ul>
 <li><b>Shop address:</b> <a href="{MAPS_URL}" target="_blank" rel="noopener">{SHOP_ADDRESS}</a></li>
 <li><b>Phone:</b> <a href="tel:{PHONE_TEL}">{PHONE_INTL}</a></li>
+<li><b>Alternate:</b> <a href="tel:+923047133516">0304 7133516</a></li>
 <li><b>WhatsApp:</b> <a href="{WA_URL}" target="_blank" rel="noopener">{PHONE_DISPLAY}</a></li>
 <li><b>Email:</b> <a href="mailto:{EMAIL}">{EMAIL}</a></li>
 <li><b>Delivery:</b> Lahore aur nearby areas</li>
