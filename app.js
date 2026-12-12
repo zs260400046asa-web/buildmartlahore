@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var WA = "923055166504";
-  var RATES_DATE = "4 Dec 2026";
+  var RATES_DATE = "11 Dec 2026";
 
   function fmt(n) { return "Rs " + Number(n).toLocaleString("en-US"); }
 

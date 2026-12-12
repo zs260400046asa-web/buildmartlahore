@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = json.loads((ROOT / "rates.json").read_text())
-RATES_DATE = DATA["rates_date"]          # "4 Dec 2026"
+RATES_DATE = DATA["rates_date"]          # e.g. "11 Dec 2026" — always from rates.json
 CITY = DATA["city"]                      # "Lahore"
 WA = DATA["whatsapp"]                    # "923055166504"
 WA_URL = f"https://wa.me/{WA}"
@@ -365,7 +365,7 @@ JS = r"""
 (function () {
   "use strict";
   var WA = "923055166504";
-  var RATES_DATE = "4 Dec 2026";
+  var RATES_DATE = "__RATES_DATE__";
 
   function fmt(n) { return "Rs " + Number(n).toLocaleString("en-US"); }
 
@@ -514,7 +514,7 @@ JS = r"""
   }
 
 })();
-"""
+""".replace("__RATES_DATE__", RATES_DATE)
 
 # ---------------------------------------------------------------- HTML templates
 NAV_LINKS = [
@@ -724,12 +724,12 @@ def hero_section():
 
 
 def search_section():
-    return """<section class="search-bar"><div class="wrap">
+    return f"""<section class="search-bar"><div class="wrap">
   <div class="search-box">
     <input id="productSearch" type="search" placeholder="Cement, sarya, paint... dhoondein" aria-label="Search products">
     <button id="searchBtn" type="button">Search</button>
   </div>
-  <p class="search-hint">Rates updated 4 Dec 2026 — neeche tamam products hain, naam ya brand likh kar filter karein.</p>
+  <p class="search-hint">Rates updated {RATES_DATE} — neeche tamam products hain, naam ya brand likh kar filter karein.</p>
 </div></section>"""
 
 
@@ -748,14 +748,22 @@ def sarya_rows():
     return rows
 
 
+def price_range(slug):
+    prices = [p["price"] for p in CAT_BY_SLUG[slug]["products"]]
+    return fmt(min(prices)), fmt(max(prices))
+
+
+CEMENT_MIN, CEMENT_MAX = price_range("cement")
+SARYA_MIN, SARYA_MAX = price_range("sarya")
+
 BLOG_POSTS = [
     {
         "slug": "cement-rate-today-lahore",
-        "title": "Cement Rate Today in Lahore — 4 Dec 2026",
+        "title": f"Cement Rate Today in Lahore — {RATES_DATE}",
         "desc": "Lahore mein 50 kg cement bag ke aaj ke rates — Maple Leaf, DG Khan, Bestway, Lucky aur Fauji.",
         "img": "cat-cement",
         "body": f"""
-<p>Lahore mein aaj 4 Dec 2026 ko 50 kg OPC cement bag ka rate brand ke hisaab se <b>Rs 1,600 se Rs 1,715</b> ke darmiyan hai. Neeche tamam brands ke rates hain — ye Lahore market rates hain.</p>
+<p>Lahore mein {RATES_DATE} ke rates ke mutabiq 50 kg cement bag ka rate brand ke hisaab se <b>{CEMENT_MIN} se {CEMENT_MAX}</b> ke darmiyan hai. Neeche tamam brands ke rates hain — ye Lahore market rates hain.</p>
 <table class="rate-table"><thead><tr><th>Brand</th><th>Pack</th><th>Rate</th></tr></thead><tbody>{cement_rows()}</tbody></table>
 <h2>Cement ke rates kyun badalte hain?</h2>
 <p>Cement ka rate fuel, transport aur demand ke saath badalta hai. Aik haftay mein rate kai baar upar neeche ho sakta hai — is liye bulk order se pehle hamesha aaj ka rate confirm karein. BuildMart par order se pehle rate WhatsApp par reconfirm hota hai.</p>
@@ -766,11 +774,11 @@ BLOG_POSTS = [
     },
     {
         "slug": "sarya-rate-per-ton-lahore",
-        "title": "Sarya Rate Per Ton in Lahore — Grade 60, 4 Dec 2026",
+        "title": f"Sarya Rate Per Ton in Lahore — Grade 60, {RATES_DATE}",
         "desc": "Grade 60 sarya ka aaj ka rate Lahore mein — per ton aur per kg, 3/8, 1/2 aur 5/8 inch.",
         "img": "cat-sarya",
         "body": f"""
-<p>Lahore mein aaj 4 Dec 2026 ko Grade 60 sarya ka rate size ke hisaab se <b>Rs 260,000 se Rs 263,000 per ton</b> hai. Sarya wazan ke hisaab se bikta hai — aik ton 1,000 kg hota hai.</p>
+<p>Lahore mein {RATES_DATE} ke rates ke mutabiq Grade 60 sarya ka rate size ke hisaab se <b>{SARYA_MIN} se {SARYA_MAX} per ton</b> hai. Sarya wazan ke hisaab se bikta hai — aik ton 1,000 kg hota hai.</p>
 <table class="rate-table"><thead><tr><th>Size</th><th>Per Ton</th><th>Per Kg</th></tr></thead><tbody>{sarya_rows()}</tbody></table>
 <h2>Grade 60 kyun?</h2>
 <p>Grade 60 deformed steel bar columns, beams aur slabs ke liye standard hai. Grade 40 sasta hota hai lekin columns aur beams ke liye Grade 60 hi lein. Sarya khareedte waqt mill test certificate aur bar par brand ki embossing zaroor check karein.</p>
