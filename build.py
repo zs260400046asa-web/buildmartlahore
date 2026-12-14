@@ -190,9 +190,10 @@ h1,h2,h3{line-height:1.25;color:var(--ink)}
   background:none;border:0;cursor:pointer;padding:0}
 .nav-drop-btn:hover{color:var(--gold-dark)}
 .site-header:not(.scrolled):not(.solid) .nav-drop-btn{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.45)}
-.nav-drop-menu{display:none;position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);
-  background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;
-  box-shadow:0 10px 28px rgba(18,23,92,.18);min-width:210px;padding:8px 0;z-index:1010}
+.nav-drop-menu{display:none;position:absolute;top:calc(100% + 22px);left:50%;transform:translateX(-50%);
+  background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:0 0 10px 10px;
+  box-shadow:0 10px 28px rgba(18,23,92,.18);min-width:210px;padding:8px 0;z-index:-1}
+.nav-drop-menu::before{content:"";position:absolute;top:-22px;left:0;right:0;height:22px}
 .nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu,.nav-drop.open .nav-drop-menu{display:block}
 .main-nav .nav-drop-menu a{display:block;padding:9px 18px;font-size:15px;color:var(--ink);white-space:nowrap}
 .site-header:not(.scrolled):not(.solid) .main-nav .nav-drop-menu a{color:var(--ink);text-shadow:none}
@@ -201,9 +202,9 @@ h1,h2,h3{line-height:1.25;color:var(--ink)}
 .bn-drop{flex:1;position:relative;display:flex}
 .bn-drop-btn{flex:1;background:none;border:0;cursor:pointer;font-family:var(--serif);font-size:12.5px;
   color:var(--ink);letter-spacing:.02em;padding:9px 2px 8px}
-.bn-drop-menu{display:none;position:absolute;bottom:calc(100% + 1px);right:0;background:#fff;
+.bn-drop-menu{display:none;position:absolute;bottom:100%;right:0;background:#fff;
   border:1px solid var(--line);border-bottom:3px solid var(--gold);border-radius:10px 10px 0 0;
-  box-shadow:0 -8px 24px rgba(18,23,92,.16);min-width:200px;padding:8px 0;z-index:1010;
+  box-shadow:0 -8px 24px rgba(18,23,92,.16);min-width:200px;padding:8px 0;z-index:-1;
   max-height:60vh;overflow-y:auto}
 .bn-drop.open .bn-drop-menu{display:block}
 .bottom-nav .bn-drop-menu a{display:block;text-align:left;padding:10px 18px;font-size:15px;color:var(--ink);white-space:nowrap}
