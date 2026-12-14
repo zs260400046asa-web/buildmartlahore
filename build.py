@@ -606,6 +606,9 @@ def site_footer():
           <li><a href="/rates.html">Today's Rates</a></li>
           <li><a href="/cost-calculator.html">Cost Calculator</a></li>
           <li><a href="/blog/">Blog</a></li>
+          <li><a href="/building-material-dha-phase-8-lahore/">Building Material DHA Phase 8</a></li>
+          <li><a href="/building-material-dha-phase-7-lahore/">Building Material DHA Phase 7</a></li>
+          <li><a href="/building-material-dha-phase-9-prism-lahore/">Building Material DHA Phase 9 Prism</a></li>
           <li><a href="/delivery.html">Delivery Info</a></li>
           <li><a href="/about.html">About Us</a></li>
           <li><a href="/contact.html">Contact</a></li>
@@ -1056,6 +1059,130 @@ def simple_page(slug, title, desc, heading, html_body):
     return page(f"{title} | BuildMart", desc, f"/{slug}.html", f"/{slug}.html", body, solid_header=True)
 
 
+# ---------------------------------------------------------------- area pages
+# DHA area landing pages (Phase 1, 14 Dec 2026 plan). Rates always derived
+# from rates.json via cement_rows()/sarya_rows()/prod() — never hardcoded.
+AREAS = [
+    {
+        "slug": "building-material-dha-phase-8-lahore",
+        "name": "DHA Phase 8",
+        "title": "Building Material in DHA Phase 8 Lahore — Cement, Sarya Rates | BuildMart",
+        "desc": "DHA Phase 8 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
+        "intro": (
+            "<p>DHA Phase 8 mein ghar bana rahe hain — Park View, Air Avenue, Ivy Green ya Broadway side — "
+            "to building material ke liye idhar udhar rate dhoondne ki zaroorat nahi. BuildMart Chachowali Road se "
+            "Phase 8 ke bilkul qareeb hai, is liye delivery tez aur transport ka kharcha kam padta hai.</p>"
+            "<p>Grey structure ke liye cement aur sarya ho, ya eent, bajri aur sand — tamam material aik jagah, "
+            "aaj ke market rates ke saath. Rate call ya WhatsApp par confirm kar ke order karein, delivery seedha aap ki site par hogi.</p>"
+        ),
+        "faq": [
+            ("DHA Phase 8 mein delivery kitni der mein hoti hai?",
+             "Order confirm hone ke baad delivery ka waqt WhatsApp par bataya jata hai — aam tor par 1 se 2 din. Phase 8 hamari dukaan ke qareeb hai, is liye aksar jaldi ho jati hai."),
+            ("Phase 8 mein cement ka rate kya hai?",
+             "Cement ke taaza rates neeche table mein hain. Har order se pehle rate WhatsApp par reconfirm hota hai, taake aap ko wohi rate mile jo tay hua tha."),
+            ("Transport charges rate mein shamil hain?",
+             "Nahi, transport load aur distance ke hisaab se alag hota hai aur order se pehle WhatsApp par confirm kiya jata hai."),
+        ],
+    },
+    {
+        "slug": "building-material-dha-phase-7-lahore",
+        "name": "DHA Phase 7",
+        "title": "Building Material in DHA Phase 7 Lahore — Cement, Sarya Rates | BuildMart",
+        "desc": "DHA Phase 7 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
+        "intro": (
+            "<p>DHA Phase 7 mein nayi construction zoron par hai — 5 marla se 2 kanal tak ghar ban rahe hain. "
+            "BuildMart se Phase 7 ke liye cement, sarya, eent, bajri aur sand aik hi jagah se milta hai, "
+            "aaj ke market rates ke saath.</p>"
+            "<p>Hamari dukaan Chachowali Road par hai, Phase 7 se qareeb — delivery seedha site par, aur har order se pehle "
+            "rate call ya WhatsApp par confirm hota hai. Bulk order ho ya chhota, rate pehle tay, phir delivery.</p>"
+        ),
+        "faq": [
+            ("DHA Phase 7 mein delivery hoti hai?",
+             "Ji haan, Phase 7 mein delivery hoti hai. Order confirm hone ke baad waqt WhatsApp par bataya jata hai — aam tor par 1 se 2 din."),
+            ("Sarya ka rate per ton kya hai?",
+             "Grade 60 sarya ke taaza rates neeche table mein hain, per ton aur per kg dono. Final rate order se pehle WhatsApp par reconfirm hota hai."),
+            ("Payment kaise hoti hai?",
+             "Bulk orders par 50% advance, halki cheezon par cash on delivery (COD). Tafseel order ke waqt WhatsApp par tay ho jati hai."),
+        ],
+    },
+    {
+        "slug": "building-material-dha-phase-9-prism-lahore",
+        "name": "DHA Phase 9 Prism",
+        "title": "Building Material in DHA Phase 9 Prism Lahore — Cement, Sarya Rates | BuildMart",
+        "desc": "DHA Phase 9 Prism Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
+        "intro": (
+            "<p>DHA Phase 9 Prism mein possession milne ke baad ghar banne ka silsila tez ho raha hai. "
+            "Prism mein plot par grey structure shuru kar rahe hain to cement, sarya, eent, bajri aur sand ke liye "
+            "BuildMart hazir hai — aaj ke market rates, seedha site par delivery.</p>"
+            "<p>Hamari dukaan Chachowali Road par hai aur Prism hamari delivery range mein hai. "
+            "Rate call ya WhatsApp par confirm karein, transport order se pehle tay hoga — koi chhupa kharcha nahi.</p>"
+        ),
+        "faq": [
+            ("DHA Phase 9 Prism mein delivery hoti hai?",
+             "Ji haan, Prism mein delivery hoti hai. Order confirm hone ke baad delivery ka waqt WhatsApp par bataya jata hai — aam tor par 1 se 2 din."),
+            ("Grey structure ke liye material ka andaza kaise lagega?",
+             "Hamari website par Cost Calculator hai — covered area daalein, cement, sarya, eent, bajri aur sand ka andaza rates ke saath mil jayega. Final quote WhatsApp par confirm hoga."),
+            ("Rate confirm kaise hoga?",
+             "Neeche table mein taaza rates hain. Call ya WhatsApp par apna material aur quantity batayein, final rate wahi par confirm kar diya jayega."),
+        ],
+    },
+]
+
+
+def build_area(area):
+    bricks = prod("bricks", "bricks-a-class")
+    bajri = prod("bajri-sand", "bajri-half-inch")
+    sand = prod("bajri-sand", "sand-ravi")
+    wa_msg = (f"Assalam-o-Alaikum BuildMart, mein {area['name']} mein ghar bana raha hoon. "
+              "Mujhe building material ke rates chahiye, confirm karein please.")
+    faq_html = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in area["faq"])
+    other_links = " &middot; ".join(
+        f'<a href="/{a["slug"]}/">Building Material {esc(a["name"])}</a>'
+        for a in AREAS if a["slug"] != area["slug"]
+    )
+    schema = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "BuildMart",
+        "description": f"Building material supplier for {area['name']}, Lahore — cement, sarya, bricks, bajri, sand, paint and tiles.",
+        "url": f"{DOMAIN}/{area['slug']}/",
+        "telephone": PHONE_TEL,
+        "email": EMAIL,
+        "address": {"@type": "PostalAddress", "streetAddress": "Chachowali Road",
+                    "addressLocality": "Lahore", "addressCountry": "PK"},
+        "areaServed": f"{area['name']}, Lahore",
+    })
+    body = page_head(f"Building Material in {area['name']} Lahore",
+                     f"Cement, sarya, eent, bajri aur sand — aaj ke rates, site par delivery. Rates updated {RATES_DATE}.",
+                     f'<a href="/">Home</a> &rsaquo; Building Material {esc(area["name"])}') + f"""
+<section class="section"><div class="wrap"><div class="post">
+  {area['intro']}
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0">
+    <a class="btn" href="tel:{PHONE_TEL}">{CALL_ICON} Call karein {PHONE_DISPLAY}</a>
+    <a class="btn btn-blue" href="{wa_text(wa_msg)}" target="_blank" rel="noopener">WhatsApp par Rate Lein</a>
+  </p>
+  <h2>Cement Rates — {RATES_DATE}</h2>
+  <table class="rate-table"><thead><tr><th>Cement</th><th>Pack</th><th>Rate (Rs)</th></tr></thead><tbody>{cement_rows()}</tbody></table>
+  <p><a href="/cement-price-in-lahore/">Tamam cement brands aur rates dekhein &rarr;</a></p>
+  <h2>Sarya (Grade 60) Rates — {RATES_DATE}</h2>
+  <table class="rate-table"><thead><tr><th>Sarya</th><th>Rate per Ton (Rs)</th><th>Rate per Kg</th></tr></thead><tbody>{sarya_rows()}</tbody></table>
+  <p><a href="/sarya-price-in-lahore/">Sarya ke tamam sizes aur rates dekhein &rarr;</a></p>
+  <h2>Eent, Bajri aur Sand</h2>
+  <table class="rate-table"><thead><tr><th>Material</th><th>Unit</th><th>Rate (Rs)</th></tr></thead><tbody>
+    <tr><td><a href="/bricks-price-in-lahore/">Bricks A-Class (Awwal)</a></td><td>per 1000 pcs</td><td class="num">{fmt(bricks['price'])}</td></tr>
+    <tr><td><a href="/bajri-sand-price-in-lahore/">Bajri / Crush 1/2 inch</a></td><td>per trolley</td><td class="num">{fmt(bajri['price'])}</td></tr>
+    <tr><td><a href="/bajri-sand-price-in-lahore/">Sand (Ret) Ravi</a></td><td>per trolley</td><td class="num">{fmt(sand['price'])}</td></tr>
+  </tbody></table>
+  <p>Paint, tiles, blocks aur sanitary bhi milta hai — <a href="/shop.html">tamam products shop par dekhein</a> ya <a href="/rates.html">aaj ke tamam rates</a> aik jagah parhein. Ghar ke kharche ka andaza lagana hai to <a href="/cost-calculator.html">Cost Calculator</a> istemal karein.</p>
+  <h2>Aksar Poochhe Jane Wale Sawal</h2>
+  {faq_html}
+  {rate_note()}
+  <p style="margin-top:14px">Doosre areas: {other_links}</p>
+</div></div></section>
+<script type="application/ld+json">{schema}</script>"""
+    return page(area["title"], area["desc"], f"/{area['slug']}/", "/shop.html", body, solid_header=True)
+
+
 def build_static_pages():
     pages = {}
     pages["about.html"] = simple_page("about", "About Us", "BuildMart — Lahore mein building material ki online dukan.", "About Us", """
@@ -1122,8 +1249,12 @@ def main():
                 files.append(write(f"{cat['slug']}/{p['slug']}/index.html", redirect_page(new)))
     for rel, content in build_static_pages().items():
         files.append(write(rel, content))
+    for area in AREAS:
+        files.append(write(f"{area['slug']}/index.html", build_area(area)))
     urls = ["/", "/shop.html", "/rates.html", "/cost-calculator.html", "/blog/",
             "/about.html", "/contact.html", "/delivery.html", "/privacy-policy.html"]
+    for area in AREAS:
+        urls.append(f"/{area['slug']}/")
     for b in BLOG_POSTS:
         urls.append(f"/blog/{b['slug']}/")
     for cat in CATS:
