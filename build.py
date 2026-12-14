@@ -184,6 +184,30 @@ h1,h2,h3{line-height:1.25;color:var(--ink)}
 .main-nav{flex:1;display:flex;justify-content:center;gap:26px}
 .main-nav a{font-family:var(--serif);font-size:16px;letter-spacing:.04em;color:var(--ink);font-weight:600}
 .main-nav a:hover,.main-nav a.active{color:var(--gold-dark);text-decoration:none}
+/* DHA dropdown in menu */
+.nav-drop{position:relative;display:flex;align-items:center}
+.nav-drop-btn{font-family:var(--serif);font-size:16px;letter-spacing:.04em;color:var(--ink);font-weight:600;
+  background:none;border:0;cursor:pointer;padding:0}
+.nav-drop-btn:hover{color:var(--gold-dark)}
+.site-header:not(.scrolled):not(.solid) .nav-drop-btn{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.nav-drop-menu{display:none;position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);
+  background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;
+  box-shadow:0 10px 28px rgba(18,23,92,.18);min-width:210px;padding:8px 0;z-index:110}
+.nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu,.nav-drop.open .nav-drop-menu{display:block}
+.main-nav .nav-drop-menu a{display:block;padding:9px 18px;font-size:15px;color:var(--ink);white-space:nowrap}
+.site-header:not(.scrolled):not(.solid) .main-nav .nav-drop-menu a{color:var(--ink);text-shadow:none}
+.main-nav .nav-drop-menu a:hover{background:var(--blue-soft);color:var(--blue)}
+/* DHA dropdown in mobile bottom nav (opens upward on tap) */
+.bn-drop{flex:1;position:relative;display:flex}
+.bn-drop-btn{flex:1;background:none;border:0;cursor:pointer;font-family:var(--serif);font-size:12.5px;
+  color:var(--ink);letter-spacing:.02em;padding:9px 2px 8px}
+.bn-drop-menu{display:none;position:absolute;bottom:calc(100% + 1px);right:0;background:#fff;
+  border:1px solid var(--line);border-bottom:3px solid var(--gold);border-radius:10px 10px 0 0;
+  box-shadow:0 -8px 24px rgba(18,23,92,.16);min-width:200px;padding:8px 0;z-index:110;
+  max-height:60vh;overflow-y:auto}
+.bn-drop.open .bn-drop-menu{display:block}
+.bottom-nav .bn-drop-menu a{display:block;text-align:left;padding:10px 18px;font-size:15px;color:var(--ink);white-space:nowrap}
+.bottom-nav .bn-drop-menu a:hover{background:var(--blue-soft);color:var(--blue)}
 .call-btn{font-family:var(--serif);background:var(--blue);color:#fff;border:0;border-radius:8px;
   padding:10px 18px;font-size:16px;cursor:pointer;letter-spacing:.03em;text-decoration:none;
   display:inline-flex;align-items:center;gap:7px}
@@ -267,6 +291,15 @@ h1,h2,h3{line-height:1.25;color:var(--ink)}
 .trust-strip div{flex:1;min-width:200px}
 .trust-strip b{display:block;font-size:16px;margin-bottom:3px}
 .trust-strip span{font-size:13.5px;opacity:.9}
+
+/* ---------- DHA area cards (homepage) ---------- */
+.area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.area-card{display:block;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);
+  background:#fff;padding:20px;box-shadow:var(--shadow)}
+.area-card b{font-family:var(--serif);font-size:20px;color:var(--blue);display:block;margin-bottom:4px}
+.area-card span{font-size:14px;color:var(--muted);display:block;margin-bottom:10px}
+.area-card em{font-style:normal;font-weight:700;font-size:14px;color:var(--gold-dark)}
+.area-card:hover{text-decoration:none;transform:translateY(-2px);transition:transform .2s}
 
 /* ---------- tables ---------- */
 .rate-table{width:100%;border-collapse:collapse;font-size:15px}
@@ -378,6 +411,29 @@ JS = r"""
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  /* ---------- DHA dropdown: tap/click toggle (hover handled in CSS) ---------- */
+  document.querySelectorAll(".nav-drop-btn, .bn-drop-btn").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var box = btn.parentElement;
+      var wasOpen = box.classList.contains("open");
+      document.querySelectorAll(".nav-drop.open, .bn-drop.open").forEach(function (d) {
+        d.classList.remove("open");
+        d.querySelector("button").setAttribute("aria-expanded", "false");
+      });
+      if (!wasOpen) {
+        box.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+  document.addEventListener("click", function () {
+    document.querySelectorAll(".nav-drop.open, .bn-drop.open").forEach(function (d) {
+      d.classList.remove("open");
+      d.querySelector("button").setAttribute("aria-expanded", "false");
+    });
+  });
 
   /* ---------- hero carousel: auto-scroll ~4s ---------- */
   var slides = document.querySelectorAll(".hero-slide");
@@ -561,6 +617,13 @@ def site_header(active):
         f'<a href="{href}" class="{"active" if href == active else ""}">{label}</a>'
         for href, label in NAV_LINKS
     )
+    phase_links = "".join(
+        f'<a href="/{a["slug"]}/">{esc(a["name"].replace("DHA ", ""))}</a>'
+        for a in sorted(AREAS, key=lambda x: x["name"])
+    )
+    links += ('<div class="nav-drop"><button type="button" class="nav-drop-btn" '
+              'aria-haspopup="true" aria-expanded="false">DHA &#9662;</button>'
+              f'<div class="nav-drop-menu">{phase_links}</div></div>')
     return f"""<header id="siteHeader" class="site-header">
   <div class="header-inner">
     <a class="brand" href="/"><img src="/assets/logo.webp" alt="BuildMart — building material Lahore" class="brand-logo"><span class="brand-name">BuildMart</span></a>
@@ -574,11 +637,16 @@ def site_header(active):
 def bottom_nav(active):
     def cls(href):
         return ' class="active"' if href == active else ""
+    phase_links = "".join(
+        f'<a href="/{a["slug"]}/">{esc(a["name"])}</a>'
+        for a in sorted(AREAS, key=lambda x: x["name"])
+    )
     return f"""<nav class="bottom-nav" aria-label="Mobile menu"><div class="bn-inner">
   <a href="/"{cls("/")}>Home</a>
   <a href="/shop.html"{cls("/shop.html")}>Shop</a>
   <a href="/rates.html"{cls("/rates.html")}>Rates</a>
   <a href="/cost-calculator.html"{cls("/cost-calculator.html")}>Calculator</a>
+  <div class="bn-drop"><button type="button" class="bn-drop-btn" aria-haspopup="true" aria-expanded="false">DHA &#9662;</button><div class="bn-drop-menu">{phase_links}</div></div>
   <a href="tel:{PHONE_TEL}">Call</a>
 </div></nav>
 """
@@ -587,6 +655,10 @@ def bottom_nav(active):
 def site_footer():
     cat_links = "".join(
         f'<li><a href="/{cat_url(c)}/">{esc(c["name"])}</a></li>' for c in CATS
+    )
+    area_links = "".join(
+        f'<li><a href="/{a["slug"]}/">Building Material {esc(a["name"])}</a></li>'
+        for a in sorted(AREAS, key=lambda x: x["name"])
     )
     return f"""<footer class="site-footer">
   <div class="wrap">
@@ -606,9 +678,7 @@ def site_footer():
           <li><a href="/rates.html">Today's Rates</a></li>
           <li><a href="/cost-calculator.html">Cost Calculator</a></li>
           <li><a href="/blog/">Blog</a></li>
-          <li><a href="/building-material-dha-phase-8-lahore/">Building Material DHA Phase 8</a></li>
-          <li><a href="/building-material-dha-phase-7-lahore/">Building Material DHA Phase 7</a></li>
-          <li><a href="/building-material-dha-phase-9-prism-lahore/">Building Material DHA Phase 9 Prism</a></li>
+          {area_links}
           <li><a href="/delivery.html">Delivery Info</a></li>
           <li><a href="/about.html">About Us</a></li>
           <li><a href="/contact.html">Contact</a></li>
@@ -843,6 +913,12 @@ def build_homepage():
     cats_html = "".join(category_tile(c) for c in CATS)
     best = "".join(product_card(CAT_BY_SLUG[s], prod(s, ps)) for s, ps in BEST_SELLERS)
     all_cards = "".join(product_card(c, p) for c, p in ALL_PRODUCTS)
+    area_cards = "".join(
+        f'<a class="area-card" href="/{a["slug"]}/"><b>{esc(a["name"])}</b>'
+        f'<span>Cement, sarya, eent, bajri aur sand — aaj ke rates, site par delivery.</span>'
+        f'<em>Rates dekhein &rarr;</em></a>'
+        for a in sorted(AREAS, key=lambda x: x["name"])
+    )
     body = hero_section() + search_section() + f"""
 <section class="section"><div class="wrap">
   <h2>Categories</h2>
@@ -868,6 +944,11 @@ def build_homepage():
     <div><b>Rates roz update</b><span>Rates updated {RATES_DATE}. Cement aur sarya ke rates haftay mein kai baar badal sakte hain.</span></div>
     <div><b>WhatsApp reconfirm</b><span>Har order se pehle rate aur transport WhatsApp par confirm hota hai — koi surprise nahi.</span></div>
   </div>
+</div></section>
+<section class="section" style="padding-top:0"><div class="wrap">
+  <h2>DHA Areas Mein Delivery</h2>
+  <p class="sub">DHA ke har phase ke liye building material — apna phase chunein, rates dekhein, call ya WhatsApp par order karein.</p>
+  <div class="area-grid">{area_cards}</div>
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap">
   <h2>Blog — Rates aur Guides</h2>
@@ -1064,6 +1145,114 @@ def simple_page(slug, title, desc, heading, html_body):
 # from rates.json via cement_rows()/sarya_rows()/prod() — never hardcoded.
 AREAS = [
     {
+        "slug": "building-material-dha-phase-1-lahore",
+        "name": "DHA Phase 1",
+        "title": "Building Material in DHA Phase 1 Lahore — Cement, Sarya Rates | BuildMart",
+        "desc": "DHA Phase 1 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
+        "intro": (
+            "<p>DHA Phase 1 DHA ka sab se purana aur abad phase hai — yahan purane gharon ki renovation, "
+            "extension aur nayi construction ka kaam saal bhar chalta rehta hai. BuildMart se Phase 1 ke liye "
+            "cement, sarya, eent, bajri aur sand aik hi jagah se milta hai, aaj ke market rates ke saath.</p>"
+            "<p>Renovation ka chhota order ho ya poora grey structure, rate call ya WhatsApp par pehle confirm hota hai, "
+            "phir delivery seedha aap ki site par. Transport order se pehle tay hoga — koi chhupa kharcha nahi.</p>"
+        ),
+        "faq": [
+            ("DHA Phase 1 mein delivery hoti hai?", "Ji haan, delivery hoti hai. Order confirm hone ke baad delivery ka waqt WhatsApp par bataya jata hai — aam tor par 1 se 2 din. Transport load aur distance ke hisaab se order se pehle confirm hota hai."),
+            ("Renovation ke liye chhota order bhi milta hai?", "Ji haan, chhota order bhi hota hai — cement ki kuch boriyan hon ya eent, bajri, sand. Call ya WhatsApp par quantity batayein, rate aur delivery confirm kar di jayegi."),
+            ("Cement ka rate kya hai?", "Cement ke taaza rates neeche table mein hain. Har order se pehle rate WhatsApp par reconfirm hota hai, taake aap ko wohi rate mile jo tay hua tha."),
+        ],
+    },
+    {
+        "slug": "building-material-dha-phase-2-lahore",
+        "name": "DHA Phase 2",
+        "title": "Building Material in DHA Phase 2 Lahore — Cement, Sarya Rates | BuildMart",
+        "desc": "DHA Phase 2 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
+        "intro": (
+            "<p>DHA Phase 2 aik mukammal abad phase hai jahan gharon ki renovation, upper portion aur extension "
+            "ka kaam aam hai. BuildMart Phase 2 ke liye cement, sarya, eent, bajri aur sand aaj ke market rates par "
+            "faraham karta hai — rate pehle confirm, phir delivery.</p>"
+            "<p>Hamari dukaan Chachowali Road par hai aur Phase 2 hamari delivery range mein hai. "
+            "Call ya WhatsApp par material aur quantity batayein, final rate wahi par confirm kar diya jayega.</p>"
+        ),
+        "faq": [
+            ("DHA Phase 2 mein delivery hoti hai?", "Ji haan, delivery hoti hai. Order confirm hone ke baad delivery ka waqt WhatsApp par bataya jata hai — aam tor par 1 se 2 din. Transport load aur distance ke hisaab se order se pehle confirm hota hai."),
+            ("Sarya ka rate per ton kya hai?", "Grade 60 sarya ke taaza rates neeche table mein hain, per ton aur per kg dono. Final rate order se pehle WhatsApp par reconfirm hota hai."),
+            ("Payment kaise hoti hai?", "Bulk orders par 50% advance, halki cheezon par cash on delivery (COD). Tafseel order ke waqt WhatsApp par tay ho jati hai."),
+        ],
+    },
+    {
+        "slug": "building-material-dha-phase-3-lahore",
+        "name": "DHA Phase 3",
+        "title": "Building Material in DHA Phase 3 Lahore — Cement, Sarya Rates | BuildMart",
+        "desc": "DHA Phase 3 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
+        "intro": (
+            "<p>DHA Phase 3 Y Block market ke gird abad area hai — yahan residential gharon ke saath commercial "
+            "construction aur renovation bhi hoti rehti hai. BuildMart se Phase 3 ke liye cement, sarya, eent, "
+            "bajri aur sand aik hi jagah, aaj ke rates ke saath milta hai.</p>"
+            "<p>Order call ya WhatsApp par karein, rate aur transport pehle confirm hoga aur delivery seedha site par hogi. "
+            "Bulk order ho ya chhota, rate pehle tay, phir delivery.</p>"
+        ),
+        "faq": [
+            ("DHA Phase 3 mein delivery hoti hai?", "Ji haan, delivery hoti hai. Order confirm hone ke baad delivery ka waqt WhatsApp par bataya jata hai — aam tor par 1 se 2 din. Transport load aur distance ke hisaab se order se pehle confirm hota hai."),
+            ("Cement ka rate kya hai?", "Cement ke taaza rates neeche table mein hain. Har order se pehle rate WhatsApp par reconfirm hota hai, taake aap ko wohi rate mile jo tay hua tha."),
+            ("Renovation ke liye chhota order bhi milta hai?", "Ji haan, chhota order bhi hota hai — cement ki kuch boriyan hon ya eent, bajri, sand. Call ya WhatsApp par quantity batayein, rate aur delivery confirm kar di jayegi."),
+        ],
+    },
+    {
+        "slug": "building-material-dha-phase-4-lahore",
+        "name": "DHA Phase 4",
+        "title": "Building Material in DHA Phase 4 Lahore — Cement, Sarya Rates | BuildMart",
+        "desc": "DHA Phase 4 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
+        "intro": (
+            "<p>DHA Phase 4 mein abad gharon ki renovation aur nayi construction dono chalti hain. "
+            "BuildMart Phase 4 ke liye building material — cement, sarya, eent, bajri aur sand — aaj ke market "
+            "rates par deta hai, delivery seedha aap ki site par.</p>"
+            "<p>Rate call ya WhatsApp par confirm karein, transport order se pehle tay hoga. "
+            "Har order se pehle rate reconfirm hota hai, taake aap ko wohi rate mile jo tay hua tha.</p>"
+        ),
+        "faq": [
+            ("DHA Phase 4 mein delivery hoti hai?", "Ji haan, delivery hoti hai. Order confirm hone ke baad delivery ka waqt WhatsApp par bataya jata hai — aam tor par 1 se 2 din. Transport load aur distance ke hisaab se order se pehle confirm hota hai."),
+            ("Grey structure ke liye material ka andaza kaise lagega?", "Hamari website par Cost Calculator hai — covered area daalein, cement, sarya, eent, bajri aur sand ka andaza rates ke saath mil jayega. Final quote WhatsApp par confirm hoga."),
+            ("Payment kaise hoti hai?", "Bulk orders par 50% advance, halki cheezon par cash on delivery (COD). Tafseel order ke waqt WhatsApp par tay ho jati hai."),
+        ],
+    },
+    {
+        "slug": "building-material-dha-phase-5-lahore",
+        "name": "DHA Phase 5",
+        "title": "Building Material in DHA Phase 5 Lahore — Cement, Sarya Rates | BuildMart",
+        "desc": "DHA Phase 5 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
+        "intro": (
+            "<p>DHA Phase 5 M Block commercial ke gird tezi se abad ho raha hai — yahan naye ghar aur commercial "
+            "projects dono ban rahe hain. BuildMart se Phase 5 ke liye cement, sarya, eent, bajri aur sand "
+            "aaj ke market rates ke saath milta hai.</p>"
+            "<p>Grey structure ka poora material ho ya finishing ke liye paint aur tiles, order call ya WhatsApp par karein. "
+            "Rate aur transport pehle confirm, delivery seedha site par.</p>"
+        ),
+        "faq": [
+            ("DHA Phase 5 mein delivery hoti hai?", "Ji haan, delivery hoti hai. Order confirm hone ke baad delivery ka waqt WhatsApp par bataya jata hai — aam tor par 1 se 2 din. Transport load aur distance ke hisaab se order se pehle confirm hota hai."),
+            ("Sarya ka rate per ton kya hai?", "Grade 60 sarya ke taaza rates neeche table mein hain, per ton aur per kg dono. Final rate order se pehle WhatsApp par reconfirm hota hai."),
+            ("Cement ka rate kya hai?", "Cement ke taaza rates neeche table mein hain. Har order se pehle rate WhatsApp par reconfirm hota hai, taake aap ko wohi rate mile jo tay hua tha."),
+        ],
+    },
+    {
+        "slug": "building-material-dha-phase-6-lahore",
+        "name": "DHA Phase 6",
+        "title": "Building Material in DHA Phase 6 Lahore — Cement, Sarya Rates | BuildMart",
+        "desc": "DHA Phase 6 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
+        "intro": (
+            "<p>DHA Phase 6 Raya side par hai aur yahan nayi construction ka silsila jaari hai. "
+            "BuildMart Phase 6 ke liye cement, sarya, eent, bajri aur sand aaj ke market rates par faraham karta hai — "
+            "aik hi jagah se tamam material, delivery seedha site par.</p>"
+            "<p>Hamari dukaan Chachowali Road par hai aur Phase 6 hamari delivery range mein hai. "
+            "Call ya WhatsApp par rate confirm karein, transport order se pehle tay hoga — koi chhupa kharcha nahi.</p>"
+        ),
+        "faq": [
+            ("DHA Phase 6 mein delivery hoti hai?", "Ji haan, delivery hoti hai. Order confirm hone ke baad delivery ka waqt WhatsApp par bataya jata hai — aam tor par 1 se 2 din. Transport load aur distance ke hisaab se order se pehle confirm hota hai."),
+            ("Grey structure ke liye material ka andaza kaise lagega?", "Hamari website par Cost Calculator hai — covered area daalein, cement, sarya, eent, bajri aur sand ka andaza rates ke saath mil jayega. Final quote WhatsApp par confirm hoga."),
+            ("Payment kaise hoti hai?", "Bulk orders par 50% advance, halki cheezon par cash on delivery (COD). Tafseel order ke waqt WhatsApp par tay ho jati hai."),
+        ],
+    },
+    {
         "slug": "building-material-dha-phase-8-lahore",
         "name": "DHA Phase 8",
         "title": "Building Material in DHA Phase 8 Lahore — Cement, Sarya Rates | BuildMart",
@@ -1138,7 +1327,7 @@ def build_area(area):
     faq_html = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in area["faq"])
     other_links = " &middot; ".join(
         f'<a href="/{a["slug"]}/">Building Material {esc(a["name"])}</a>'
-        for a in AREAS if a["slug"] != area["slug"]
+        for a in sorted(AREAS, key=lambda x: x["name"]) if a["slug"] != area["slug"]
     )
     schema = json.dumps({
         "@context": "https://schema.org",

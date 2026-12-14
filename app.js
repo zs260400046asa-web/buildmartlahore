@@ -16,6 +16,29 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* ---------- DHA dropdown: tap/click toggle (hover handled in CSS) ---------- */
+  document.querySelectorAll(".nav-drop-btn, .bn-drop-btn").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var box = btn.parentElement;
+      var wasOpen = box.classList.contains("open");
+      document.querySelectorAll(".nav-drop.open, .bn-drop.open").forEach(function (d) {
+        d.classList.remove("open");
+        d.querySelector("button").setAttribute("aria-expanded", "false");
+      });
+      if (!wasOpen) {
+        box.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+  document.addEventListener("click", function () {
+    document.querySelectorAll(".nav-drop.open, .bn-drop.open").forEach(function (d) {
+      d.classList.remove("open");
+      d.querySelector("button").setAttribute("aria-expanded", "false");
+    });
+  });
+
   /* ---------- hero carousel: auto-scroll ~4s ---------- */
   var slides = document.querySelectorAll(".hero-slide");
   var dotsBox = document.getElementById("heroDots");
