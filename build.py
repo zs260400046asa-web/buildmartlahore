@@ -929,7 +929,7 @@ def build_homepage():
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap">
   <h2>Best Sellers</h2>
-  <p class="sub">Lahore mein sab se zyada mangwaya jaane wala material — aaj ke rates.</p>
+  <p class="sub">Lahore mein sab se zyada mangwaya jaane wala material — aaj ke rates. Bajri ka taaza rate dekhein: <a href="/bajri-sand-price-in-lahore/">bajri price in Lahore</a>.</p>
   <div class="prod-grid">{best}</div>
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap">
@@ -1008,16 +1008,72 @@ def build_rates():
                 "/rates.html", "/rates.html", body, solid_header=True)
 
 
+def bajri_faq():
+    half = prod("bajri-sand", "bajri-half-inch")
+    three = prod("bajri-sand", "bajri-three-quarter-inch")
+    return [
+        ("Lahore mein bajri ka rate kya hai?",
+         f"Bajri price in Lahore is waqt 1/2 inch bajri {fmt(half['price'])} per trolley aur 3/4 inch bajri {fmt(three['price'])} per trolley hai. Rates updated {RATES_DATE}. Order se pehle final rate Call ya WhatsApp {PHONE_DISPLAY} par reconfirm kar lein."),
+        ("1/2 inch aur 3/4 inch bajri mein kya farq hai, kaun si leni chahiye?",
+         "1/2 inch bajri aam tor par slab, beam aur column ki concrete mein zyada istemal hoti hai kyunke mix achi tarah baithta hai. 3/4 inch bajri bhi concrete aur base ke kaam mein chalti hai. Kaun sa size aap ke kaam ke liye theek hai, ye apne thekedar ya engineer se confirm kar ke order karein."),
+        ("Kya bajri DHA Phase 7, 8 aur 9 mein deliver hoti hai?",
+         "Ji haan, BuildMart DHA Phase 7, Phase 8, Phase 9 Prism aur aas paas ke ilaqon mein bajri deliver karta hai. Delivery seedha aap ki site par hoti hai, transport ka kharcha alag se WhatsApp par confirm hota hai."),
+        ("Bajri ka order kaise karun?",
+         f"Call karein ya WhatsApp {PHONE_DISPLAY} par message bhejein. Bajri ka size, kitni trolley chahiye aur delivery ka address likhein. Rate aur transport confirm honay ke baad delivery bhej di jayegi."),
+        ("Kya bajri ka rate badal sakta hai?",
+         f"Ji, bajri price in Lahore market ke hisaab se badal sakta hai. Is page par rates {RATES_DATE} ke hain, is liye order se pehle taaza rate WhatsApp par reconfirm kar lein taake koi surprise na ho."),
+    ]
+
+
 def build_category(cat):
     cards = "".join(product_card(cat, p) for p in cat["products"])
     h1 = cat.get("h1") or cat["name"]
     seo_title = cat.get("seo_title") or f"{cat['name']} — Rates {RATES_DATE} | BuildMart"
+    extra = ""
+    if cat["slug"] == "bajri-sand":
+        half = prod("bajri-sand", "bajri-half-inch")
+        faq = bajri_faq()
+        faq_html = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in faq)
+        schema = json.dumps({
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {"@type": "Question", "name": q,
+                         "acceptedAnswer": {"@type": "Answer", "text": a}}
+                        for q, a in faq
+                    ],
+                },
+                {
+                    "@type": "Product",
+                    "name": "Bajri / Crush 1/2 inch",
+                    "description": f"Bajri price in Lahore — {fmt(half['price'])} per trolley. Rates updated {RATES_DATE}.",
+                    "brand": {"@type": "Brand", "name": half["brand"]},
+                    "offers": {
+                        "@type": "Offer",
+                        "url": "https://buildmartlahore.company/bajri-sand-price-in-lahore/",
+                        "priceCurrency": "PKR",
+                        "price": half["price"],
+                        "availability": "https://schema.org/InStock",
+                    },
+                },
+            ],
+        })
+        extra = f"""
+<section class="section" style="padding-top:0"><div class="wrap">
+  <h2>Bajri Price in Lahore — Aaj Ka Rate</h2>
+  <p>Lahore mein ghar banane ke liye bajri price in Lahore sab se pehle poochha jata hai. BuildMart par 1/2 inch bajri {fmt(half['price'])} per trolley hai, rates updated {RATES_DATE}. Bajri Sargodha / Margalla crush hai aur DHA Phase 7, 8, 9 sameet poore Lahore mein site par deliver hoti hai. Order ke liye Call ya WhatsApp {PHONE_DISPLAY} par rabta karein, final rate aur transport wahi confirm hoga.</p>
+  <h2 style="margin-top:28px">Bajri Ke Baare Mein Aam Sawal</h2>
+  {faq_html}
+  <script type="application/ld+json">{schema}</script>
+</div></section>"""
     body = page_head(h1, f"{len(cat['products'])} products &middot; {esc(cat['unit_note'])} — rates updated {RATES_DATE}.",
                     f'<a href="/">Home</a> &rsaquo; <a href="/shop.html">Shop</a> &rsaquo; {esc(cat["name"])}') + f"""
 <section class="section"><div class="wrap">
   <div class="prod-grid">{cards}</div>
   {rate_note()}
-</div></section>"""
+</div></section>{extra}"""
     return page(seo_title,
                 f"{h1} — rates {RATES_DATE}. {len(cat['products'])} products, WhatsApp par order karein.",
                 f"/{cat_url(cat)}/", "/shop.html", body, solid_header=True)
@@ -1361,7 +1417,7 @@ def build_area(area):
   <h2>Eent, Bajri aur Sand</h2>
   <table class="rate-table"><thead><tr><th>Material</th><th>Unit</th><th>Rate (Rs)</th></tr></thead><tbody>
     <tr><td><a href="/bricks-price-in-lahore/">Bricks A-Class (Awwal)</a></td><td>per 1000 pcs</td><td class="num">{fmt(bricks['price'])}</td></tr>
-    <tr><td><a href="/bajri-sand-price-in-lahore/">Bajri / Crush 1/2 inch</a></td><td>per trolley</td><td class="num">{fmt(bajri['price'])}</td></tr>
+    <tr><td><a href="/bajri-sand-price-in-lahore/">Bajri price in Lahore — Bajri / Crush 1/2 inch</a></td><td>per trolley</td><td class="num">{fmt(bajri['price'])}</td></tr>
     <tr><td><a href="/bajri-sand-price-in-lahore/">Sand (Ret) Ravi</a></td><td>per trolley</td><td class="num">{fmt(sand['price'])}</td></tr>
   </tbody></table>
   <p>Paint, tiles, blocks aur sanitary bhi milta hai — <a href="/shop.html">tamam products shop par dekhein</a> ya <a href="/rates.html">aaj ke tamam rates</a> aik jagah parhein. Ghar ke kharche ka andaza lagana hai to <a href="/cost-calculator.html">Cost Calculator</a> istemal karein.</p>
