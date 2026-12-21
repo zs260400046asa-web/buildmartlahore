@@ -833,6 +833,96 @@ SARYA_MIN, SARYA_MAX = price_range("sarya")
 
 BLOG_POSTS = [
     {
+        "slug": "paint-rate-lahore-guide",
+        "title": f"Paint Rate in Lahore — Berger, Dulux, Diamond, {RATES_DATE}",
+        "desc": "Lahore mein paint ke rates per gallon, andar aur bahar ke paint ka farq aur DHA delivery.",
+        "img": "cat-paint",
+        "body": f"""
+<p>Lahore mein {RATES_DATE} ke rates ke mutabiq Berger Robbialac Plastic Emulsion ka rate <b>{fmt(prod("paint", "berger-robbialac-plastic-emulsion")["price"])} per gallon</b> hai. Tamam brands ke rates ke liye hamara <a href="/paint-price-in-lahore/">paint price in Lahore</a> wala page dekhein.</p>
+<h2>Andar ka paint ya bahar ka?</h2>
+<p>Rooms ke andar plastic emulsion aam chalti hai, saaf karna asaan hota hai. Bahar ki deewaron ke liye weathercoat type paint lein, wo dhoop aur baarish bardasht karta hai. Bathroom aur kitchen mein nami wali jagah ke liye washable finish behtar hai.</p>
+<h2>Paint lete waqt kya dekhein?</h2>
+<ul>
+<li><b>Shade card:</b> Rang hamesha shade card se confirm karein, screen par rang alag dikhta hai.</li>
+<li><b>Primer:</b> Nayi deewar par primer ke baghair paint zyada lagta hai aur pakar kamzor hoti hai.</li>
+<li><b>Quantity:</b> Aik gallon aam tor par aik coat mein achhi coverage deta hai, final andaza deewar ki halat par hai.</li>
+</ul>
+<p>BuildMart, Chachowali Road, Lahore se DHA Phase 7, 8 aur 9 Prism mein paint delivery hoti hai. Order ke liye call ya WhatsApp karein: <a href="tel:+923055166504">0305 5166504</a>.</p>
+<p><a class="btn btn-blue" href="/paint-price-in-lahore/">Paint ka rate dekhein</a></p>
+""",
+    },
+    {
+        "slug": "rait-rate-lahore-guide",
+        "title": f"Rait Rate in Lahore — Ravi aur Chenab Sand, {RATES_DATE}",
+        "desc": "Lahore mein rait ka rate per trolley, Ravi aur Chenab rait ka farq aur DHA delivery.",
+        "img": "cat-sand",
+        "body": f"""
+<p>Lahore mein {RATES_DATE} ke rates ke mutabiq Ravi rait ka rate <b>{fmt(prod("bajri-sand", "sand-ravi")["price"])} per trolley</b> hai. Tamam rates ke liye hamara <a href="/bajri-sand-price-in-lahore/">bajri sand price in Lahore</a> wala page dekhein.</p>
+<h2>Ravi rait ya Chenab rait?</h2>
+<p>Plaster ke liye bareek aur saaf rait behtar hoti hai, jab ke concrete aur bharai ke kaam mein moti rait chalti hai. Kaam ke hisaab se mistri se confirm kar ke order karein.</p>
+<h2>Rait lete waqt kya check karein?</h2>
+<ul>
+<li><b>Mitti:</b> Rait mein mitti zyada ho to plaster kamzor hota hai aur cement zyada lagta hai.</li>
+<li><b>Namak:</b> Namak wali rait deewar par safed daagh chhorti hai, saaf rait lein.</li>
+<li><b>Rate confirm:</b> Order se pehle rate aur transport WhatsApp par confirm kar lein.</li>
+</ul>
+<p>BuildMart, Chachowali Road, Lahore se DHA Phase 7, 8 aur 9 Prism mein rait delivery hoti hai. Order ke liye call ya WhatsApp karein: <a href="tel:+923055166504">0305 5166504</a>.</p>
+<p><a class="btn btn-blue" href="/bajri-sand-price-in-lahore/">Rait ka rate dekhein</a></p>
+""",
+    },
+    {
+        "slug": "blocks-rate-lahore-guide",
+        "title": f"Hollow Block Rate in Lahore — 4 aur 6 Inch, {RATES_DATE}",
+        "desc": "Lahore mein hollow block ke rates, 4 aur 6 inch ka farq aur DHA delivery.",
+        "img": "cat-blocks",
+        "body": f"""
+<p>Lahore mein {RATES_DATE} ke rates ke mutabiq 4 inch hollow block <b>{fmt(prod("blocks", "hollow-block-4-inch")["price"])} per piece</b> aur 6 inch hollow block <b>{fmt(prod("blocks", "hollow-block-6-inch")["price"])} per piece</b> hai. Tamam rates ke liye hamara <a href="/blocks-price-in-lahore/">blocks price in Lahore</a> wala page dekhein.</p>
+<h2>4 inch ya 6 inch block?</h2>
+<p>Andar ki partition deewaron ke liye 4 inch block aam hai, bahar ki deewar ke liye 6 inch zyada mazboot rehta hai. Block deewar eent se tez banti hai aur wazan bhi kam hota hai.</p>
+<h2>Block lete waqt kya dekhein?</h2>
+<ul>
+<li><b>Kinare:</b> Toote hue kinare wale block zyada hon to wastage barh jata hai.</li>
+<li><b>Curing:</b> Block lagane ke baad paani dena zaroori hai, warna pakar kamzor rehti hai.</li>
+</ul>
+<p>BuildMart, Chachowali Road, Lahore se DHA Phase 7, 8 aur 9 Prism mein blocks delivery hoti hai. Order ke liye call ya WhatsApp karein: <a href="tel:+923055166504">0305 5166504</a>.</p>
+<p><a class="btn btn-blue" href="/blocks-price-in-lahore/">Blocks ka rate dekhein</a></p>
+""",
+    },
+    {
+        "slug": "steel-gate-grill-guide-lahore",
+        "title": f"Steel Gate aur Window Grill Lahore — Rate aur Design",
+        "desc": "Lahore mein steel gate aur window grill ka rate kaise banta hai, design aur DHA delivery.",
+        "img": "cat-gate",
+        "body": f"""
+<p>Steel gate aur window grill ka rate size, lohe ki motai aur design par banta hai, is liye final rate measurement ke baad call par confirm hota hai. Maloomat ke liye hamara <a href="/gates-grills-price-in-lahore/">gates grills price in Lahore</a> wala page dekhein.</p>
+<h2>Gate lete waqt kya confirm karein?</h2>
+<ul>
+<li><b>Measurement:</b> Gate ki chauraai aur unchai site par naap kar dein, andaze se size ghalat ho sakta hai.</li>
+<li><b>Loha:</b> Pipe aur sheet ki motai pehle confirm karein, halka loha sasta lekin kamzor hota hai.</li>
+<li><b>Paint:</b> Primer aur paint shamil hai ya alag, ye order se pehle saaf kar lein.</li>
+</ul>
+<p>BuildMart, Chachowali Road, Lahore se DHA Phase 7, 8 aur 9 Prism mein steel gate aur grill delivery hoti hai. Order ke liye call ya WhatsApp karein: <a href="tel:+923055166504">0305 5166504</a>.</p>
+<p><a class="btn btn-blue" href="/gates-grills-price-in-lahore/">Gate grill ki maloomat dekhein</a></p>
+""",
+    },
+    {
+        "slug": "sanitary-rate-lahore-guide",
+        "title": f"Sanitary Rate in Lahore — Commode aur Basin Set",
+        "desc": "Lahore mein commode aur basin set ki maloomat, choose karne ka tareeqa aur DHA delivery.",
+        "img": "cat-sanitary",
+        "body": f"""
+<p>Commode aur basin set ka rate brand aur design par hota hai, final rate pasand confirm kar ke call par milta hai. Maloomat ke liye hamara <a href="/sanitary-price-in-lahore/">sanitary price in Lahore</a> wala page dekhein.</p>
+<h2>Sanitary lete waqt kya dekhein?</h2>
+<ul>
+<li><b>Size:</b> Bathroom ki jagah naap kar commode ka size choose karein.</li>
+<li><b>Fitting:</b> Flush tank aur fitting shamil hai ya alag, order se pehle confirm karein.</li>
+<li><b>Glaze:</b> Saaf aur chamakdar glaze wali sanitary zyada der saaf rehti hai.</li>
+</ul>
+<p>BuildMart, Chachowali Road, Lahore se DHA Phase 7, 8 aur 9 Prism mein sanitary delivery hoti hai. Order ke liye call ya WhatsApp karein: <a href="tel:+923055166504">0305 5166504</a>.</p>
+<p><a class="btn btn-blue" href="/sanitary-price-in-lahore/">Sanitary ki maloomat dekhein</a></p>
+""",
+    },
+    {
         "slug": "bajri-rate-lahore-guide",
         "title": f"Bajri Rate in Lahore — 1/2 aur 3/4 Inch, {RATES_DATE}",
         "desc": "Lahore mein bajri ka rate per trolley, 1/2 aur 3/4 inch ka farq aur DHA mein delivery ki maloomat.",
