@@ -849,6 +849,7 @@ BLOG_POSTS = [
 </ul>
 <h2>DHA Lahore mein delivery</h2>
 <p>BuildMart DHA Phase 7, Phase 8 aur Phase 9 Prism samait Lahore bhar mein bajri site par deliver karta hai. Apne area ka rate dekhne ke liye <a href="/bajri-sand-price-in-lahore/">bajri price in Lahore</a> page par jayein ya seedha call karein.</p>
+<p>BuildMart, Chachowali Road, Lahore se DHA Phase 7, 8 aur 9 Prism mein bajri delivery hoti hai. Order ke liye call ya WhatsApp karein: <a href="tel:+923055166504">0305 5166504</a>.</p>
 <p><a class="btn btn-blue" href="/bajri-sand-price-in-lahore/">Bajri ka rate dekhein</a></p>
 """,
     },
@@ -870,6 +871,7 @@ BLOG_POSTS = [
 <p>Deewar ki motai aur lambai par eent ki tadaad depend karti hai. Andaza lagane ke liye <a href="/cost-calculator.html">Cost Calculator</a> istemal karein, phir quantity ke hisaab se final rate call par confirm kar lein.</p>
 <h2>DHA Lahore mein delivery</h2>
 <p>BuildMart DHA Phase 7, Phase 8 aur Phase 9 Prism samait Lahore bhar mein eent site par deliver karta hai. Taaza rate ke liye <a href="/bricks-price-in-lahore/">bricks price in Lahore</a> page dekhein ya seedha call karein.</p>
+<p>BuildMart, Chachowali Road, Lahore se DHA Phase 7, 8 aur 9 Prism mein eent delivery hoti hai. Order ke liye call ya WhatsApp karein: <a href="tel:+923055166504">0305 5166504</a>.</p>
 <p><a class="btn btn-blue" href="/bricks-price-in-lahore/">Eent ka rate dekhein</a></p>
 """,
     },
