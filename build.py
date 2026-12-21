@@ -833,6 +833,47 @@ SARYA_MIN, SARYA_MAX = price_range("sarya")
 
 BLOG_POSTS = [
     {
+        "slug": "bajri-rate-lahore-guide",
+        "title": f"Bajri Rate in Lahore — 1/2 aur 3/4 Inch, {RATES_DATE}",
+        "desc": "Lahore mein bajri ka rate per trolley, 1/2 aur 3/4 inch ka farq aur DHA mein delivery ki maloomat.",
+        "img": "cat-bajri",
+        "body": f"""
+<p>Lahore mein {RATES_DATE} ke rates ke mutabiq bajri ka rate <b>{fmt(prod("bajri-sand", "bajri-half-inch")["price"])} per trolley</b> hai. Taaza rate aur tamam sizes ke liye hamara <a href="/bajri-sand-price-in-lahore/">bajri price in Lahore</a> wala page dekhein, wahan rate table roz ki maloomat ke saath hai.</p>
+<h2>1/2 inch ya 3/4 inch bajri?</h2>
+<p>Slab aur beam ki concrete ke liye aam tor par 3/4 inch bajri istemal hoti hai, jab ke 1/2 inch bajri patli concrete, plaster ke neeche ki teh aur chhote kaamon mein zyada chalti hai. Kaunsa size aap ke kaam ke liye theek hai, ye mistri ya engineer se confirm kar ke order karein, ghalat size se concrete ki mazbooti par farq par sakta hai.</p>
+<h2>Bajri lete waqt kya check karein?</h2>
+<ul>
+<li><b>Saaf bajri:</b> Bajri mein mitti aur dust zyada ho to cement zyada lagta hai aur pakar kamzor hoti hai.</li>
+<li><b>Size aik jaisa:</b> Aik trolley mein size mila jula ho to concrete mein khaali jagah reh sakti hai.</li>
+<li><b>Rate pehle confirm:</b> Order se pehle rate aur transport WhatsApp par confirm kar lein, taake site par koi surprise na ho.</li>
+</ul>
+<h2>DHA Lahore mein delivery</h2>
+<p>BuildMart DHA Phase 7, Phase 8 aur Phase 9 Prism samait Lahore bhar mein bajri site par deliver karta hai. Apne area ka rate dekhne ke liye <a href="/bajri-sand-price-in-lahore/">bajri price in Lahore</a> page par jayein ya seedha call karein.</p>
+<p><a class="btn btn-blue" href="/bajri-sand-price-in-lahore/">Bajri ka rate dekhein</a></p>
+""",
+    },
+    {
+        "slug": "eent-rate-lahore-guide",
+        "title": f"Eent Rate in Lahore — A-Class Bricks, {RATES_DATE}",
+        "desc": "Lahore mein A-Class eent ka rate per 1000, achhi eent pehchanne ka tareeqa aur DHA delivery.",
+        "img": "cat-bricks",
+        "body": f"""
+<p>Lahore mein {RATES_DATE} ke rates ke mutabiq A-Class eent ka site rate <b>{fmt(prod("bricks", "bricks-a-class")["price"])} per 1000</b> hai, final rate order se pehle call par confirm hota hai. Tamam types ke rates ke liye hamara <a href="/bricks-price-in-lahore/">bricks price in Lahore</a> wala page dekhein.</p>
+<h2>A-Class eent kaise pehchanein?</h2>
+<ul>
+<li><b>Rang:</b> Achhi paki hui eent ka rang gehra surkh hota hai, kachi eent peeli ya halki dikhti hai.</li>
+<li><b>Awaaz:</b> Do eenton ko aapas mein bajayein, saaf ghanti jaisi awaaz achhi pakai ki nishani hai.</li>
+<li><b>Kinare:</b> Kinare seedhe aur saaf hon, zyada tooti hui eent mazbooti kam karti hai.</li>
+<li><b>Paani:</b> Eent paani mein zyada der tak bulbulay chhore to andar khaali jagah zyada ho sakti hai.</li>
+</ul>
+<h2>Kitni eent chahiye?</h2>
+<p>Deewar ki motai aur lambai par eent ki tadaad depend karti hai. Andaza lagane ke liye <a href="/cost-calculator.html">Cost Calculator</a> istemal karein, phir quantity ke hisaab se final rate call par confirm kar lein.</p>
+<h2>DHA Lahore mein delivery</h2>
+<p>BuildMart DHA Phase 7, Phase 8 aur Phase 9 Prism samait Lahore bhar mein eent site par deliver karta hai. Taaza rate ke liye <a href="/bricks-price-in-lahore/">bricks price in Lahore</a> page dekhein ya seedha call karein.</p>
+<p><a class="btn btn-blue" href="/bricks-price-in-lahore/">Eent ka rate dekhein</a></p>
+""",
+    },
+    {
         "slug": "cement-rate-today-lahore",
         "title": f"Cement Rate Today in Lahore — {RATES_DATE}",
         "desc": "Lahore mein 50 kg cement bag ke aaj ke rates — Maple Leaf, DG Khan, Bestway, Lucky aur Fauji.",
