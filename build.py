@@ -137,6 +137,35 @@ def asset_url(key):
     return f"/assets/{MANIFEST[key]}"
 
 
+# Main keyword per category: category page is THE ranking page for it;
+# product/blog/area pages link up to it with this anchor (anti-cannibalization).
+CAT_KEYWORD = {
+    "cement": "cement price in Lahore",
+    "sarya": "sarya price in Lahore",
+    "bricks": "bricks price in Lahore",
+    "bajri-sand": "bajri price in Lahore",
+    "paint": "paint price in Lahore",
+    "tiles": "tiles price in Lahore",
+    "blocks": "blocks price in Lahore",
+    "gates-grills": "steel gate price in Lahore",
+    "sanitary": "sanitary price in Lahore",
+}
+
+
+def minify_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{}:;,>])\s*", r"\1", css)
+    css = css.replace(";}", "}")
+    return css.strip()
+
+
+def minify_js(js):
+    js = re.sub(r"/\*.*?\*/", "", js, flags=re.S)
+    lines = [ln.strip() for ln in js.splitlines() if ln.strip()]
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------- CSS
 CSS = r"""
 :root{
@@ -607,6 +636,8 @@ def head(title, desc, canonical, og_image=None):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{DOMAIN}{canonical}">
 <meta property="og:image" content="{DOMAIN}{og}">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://wa.me">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/assets/logo.webp">
 </head>
@@ -628,7 +659,7 @@ def site_header(active):
               f'<div class="nav-drop-menu">{phase_links}</div></div>')
     return f"""<header id="siteHeader" class="site-header">
   <div class="header-inner">
-    <a class="brand" href="/"><img src="/assets/logo.webp" alt="BuildMart — building material Lahore" class="brand-logo"><span class="brand-name">BuildMart</span></a>
+    <a class="brand" href="/"><img src="/assets/logo.webp" alt="BuildMart — building material Lahore" class="brand-logo" width="46" height="46"><span class="brand-name">BuildMart</span></a>
     <nav class="main-nav" aria-label="Main menu">{links}</nav>
     <a class="call-btn" href="tel:{PHONE_TEL}" aria-label="Call karein">{CALL_ICON}<span>Call karein</span></a>
   </div>
@@ -656,7 +687,7 @@ def bottom_nav(active):
 
 def site_footer():
     cat_links = "".join(
-        f'<li><a href="/{cat_url(c)}/">{esc(c["name"])}</a></li>' for c in CATS
+        f'<li><a href="/{cat_url(c)}/">{esc(CAT_KEYWORD[c["slug"]].capitalize())}</a></li>' for c in CATS
     )
     area_links = "".join(
         f'<li><a href="/{a["slug"]}/">Building Material {esc(a["name"])}</a></li>'
@@ -702,7 +733,7 @@ def site_footer():
     <div class="foot-bottom">&copy; 2026 BuildMart — buildmartlahore.company &middot; Rates updated {RATES_DATE} &middot; Market rates, WhatsApp par reconfirm karein.</div>
   </div>
 </footer>
-<script src="/app.js"></script>
+<script src="/app.js" defer></script>
 </body>
 </html>
 """
@@ -779,7 +810,8 @@ def page_head(title, sub, breadcrumb=None):
 
 def hero_section():
     slides = "".join(
-        f'<div class="hero-slide"><img src="{asset_url(f"hero-{i+1}")}" alt="House under construction in Lahore"></div>'
+        f'<div class="hero-slide"><img src="{asset_url(f"hero-{i+1}")}" alt="House under construction in Lahore"'
+        + (' fetchpriority="high">' if i == 0 else ' loading="lazy">') + "</div>"
         for i in range(len(HERO_IMAGES))
     )
     return f"""<section class="hero">
@@ -1062,7 +1094,7 @@ def build_homepage():
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap">
   <h2>Best Sellers</h2>
-  <p class="sub">Lahore mein sab se zyada mangwaya jaane wala material — aaj ke rates. Bajri ka taaza rate dekhein: <a href="/bajri-sand-price-in-lahore/">bajri price in Lahore</a>.</p>
+  <p class="sub">Lahore mein sab se zyada mangwaya jaane wala material — aaj ke rates. Taaza rates dekhein: <a href="/cement-price-in-lahore/">cement price in Lahore</a>, <a href="/sarya-price-in-lahore/">sarya price in Lahore</a>, <a href="/bricks-price-in-lahore/">bricks price in Lahore</a> aur <a href="/bajri-sand-price-in-lahore/">bajri price in Lahore</a>.</p>
   <div class="prod-grid">{best}</div>
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap">
@@ -1097,7 +1129,20 @@ def build_homepage():
   <p class="empty-msg" id="searchEmpty">Koi product nahi mila — doosra lafz likh kar dekhein.</p>
   {rate_note()}
 </div></section>"""
-    return page("BuildMart — Building Material Lahore | Cement, Sarya, Paint, Tiles",
+    schema = json.dumps({
+        "@context": "https://schema.org", "@type": "LocalBusiness",
+        "name": "BuildMart",
+        "description": "Building materials supplier in Lahore — cement, sarya, eent, bajri, sand, paint, tiles aur sanitary. Aaj ke rates, site par delivery.",
+        "url": DOMAIN + "/", "telephone": PHONE_TEL, "email": EMAIL,
+        "image": DOMAIN + "/assets/logo.webp",
+        "address": {"@type": "PostalAddress", "streetAddress": "Chachowali Road",
+                    "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK"},
+        "areaServed": "Lahore",
+        "openingHours": "Mo-Su 00:00-23:59",
+        "hasMap": MAPS_URL,
+    })
+    body += f'<script type="application/ld+json">{schema}</script>'
+    return page("BuildMart — Building Material Lahore | Cement, Sarya",
                 "Lahore mein building material — cement, sarya, eent, bajri, sand, paint aur tiles. Aaj ke rates, site par delivery, WhatsApp par order.",
                 "/", "/", body)
 
@@ -1107,7 +1152,7 @@ def build_shop():
     for c in CATS:
         cards = "".join(product_card(c, p) for p in c["products"])
         sections += f"""<section class="section" style="padding-top:0"><div class="wrap">
-  <h2><a href="/{cat_url(c)}/">{esc(c['name'])}</a></h2>
+  <h2><a href="/{cat_url(c)}/">{esc(CAT_KEYWORD[c['slug']].capitalize())}</a></h2>
   <p class="sub">{esc(c['unit_note'])}</p>
   <div class="prod-grid">{cards}</div>
 </div></section>"""
@@ -1133,7 +1178,7 @@ def build_rates():
                 price = f'{fmt(p["price"])} / {esc(p["unit"])}{extra}'
             rows += (f'<tr><td><a href="{product_url(cat_url(c), prod_url_slug(p))}">{esc(p["name"])}</a></td>'
                      f'<td>{esc(p["brand"])}</td><td>{esc(p["pack"])}</td><td class="num">{price}</td></tr>')
-        sections += f"""<h2 style="margin-top:28px">{esc(c['name'])}</h2>
+        sections += f"""<h2 style="margin-top:28px"><a href="/{cat_url(c)}/">{esc(CAT_KEYWORD[c['slug']].capitalize())}</a></h2>
 <table class="rate-table"><thead><tr><th>Product</th><th>Brand</th><th>Pack</th><th>Rate</th></tr></thead><tbody>{rows}</tbody></table>"""
     body = page_head(f"Today's Rates — {RATES_DATE}", "Lahore market rates — tamam products aik jagah.", '<a href="/">Home</a> &rsaquo; Rates') + f'<div class="wrap">{rate_note()}{sections}<p style="margin-top:18px"><a class="btn btn-blue" href="/shop.html">Shop karein</a></p></div>'
     return page(f"Today's Rates Lahore — {RATES_DATE} | BuildMart",
@@ -1158,49 +1203,121 @@ def bajri_faq():
     ]
 
 
+CAT_SEO = {
+    "cement": ("Cement ghar ki bunyad hai — slab, column, beam aur plaster, har jagah cement lagta hai. "
+               "BuildMart par Maple Leaf, DG Khan, Bestway, Lucky aur Fauji OPC 50 kg bag mein milta hai, "
+               "aur jahan sulphate wali mitti ya pani ka masla ho wahan ke liye Maple Leaf SRC bhi hai. "
+               "Bag lete waqt packing date aur bag ki halat zaroor check karein, purana ya geela cement taqat kho deta hai.",
+               "OPC aam construction ke liye hai. SRC (Sulphate Resistant) wahan istemal hota hai jahan mitti ya pani mein sulphate zyada ho, maslan nehar ya drain ke qareeb. Kaun sa cement aap ke kaam ke liye theek hai, ye apne thekedar ya engineer se confirm karein."),
+    "sarya": ("Sarya ghar ke dhanchay ki jaan hai — column, beam aur slab ki taqat sarya se aati hai. "
+              "BuildMart par Grade 60 sarya 3/8, 1/2 aur 5/8 inch mein per ton rate par milta hai. "
+              "Sarya lete waqt grade aur wazan zaroor check karein, kam wazan wala sarya sasta lagta hai lekin taqat kam deta hai.",
+              "Grade 60 ka matlab hai sarya ki yield strength 60,000 psi hai — ye aaj kal ghar ki construction ka standard grade hai. Hamesha Grade 60 hi lein aur mill ka tag ya wazan confirm kar ke order karein."),
+    "bricks": ("Eent deewaron ka sab se bara kharcha hai, is liye eent rate in Lahore har ghar banane wala pehle poochhta hai. "
+               "BuildMart par A-Class (Awwal), B-Class, Sum Sara aur Machine Pressed eent per 1000 pcs rate par milti hai. "
+               "Achi eent ki pehchan: rang gehra surkh, kinare saaf, aur do eenton ko bajane par saaf awaz aaye.",
+               "A-Class (Awwal) sab se achi quality hai — bahar wali aur load-bearing deewaron ke liye yehi leni chahiye. B-Class aur Sum Sara andar ki partition deewaron ya bharai mein chal sakti hai jahan taqat kam chahiye."),
+    "paint": ("Paint ghar ka aakhri aur sab se nazar aane wala kaam hai. BuildMart par Berger, Dulux, Diamond, Brighto aur Nippon ke "
+              "plastic emulsion, matt, weathercoat aur enamel gallon (4L) aur drummy (16L) dono pack mein milte hain. "
+              "Paint se pehle deewar ki putty aur primer ka kaam theek ho to paint zyada arsa chalta hai.",
+              "Andar ki deewaron ke liye plastic ya matt emulsion, bahar ki deewaron ke liye weathercoat ya weather defense, aur darwazon/khirkiyon ke liye enamel istemal hota hai. Shade card dekh kar rang choose karein, screen par rang asal se mukhtalif lag sakta hai."),
+    "tiles": ("Tiles floor aur bathroom/kitchen ki finishing ka sab se aham hissa hain. BuildMart par local ceramic, local porcelain, "
+              "wall tiles aur imported porcelain per sq ft rate par milti hain, rate design aur quality ke hisaab se hota hai. "
+              "Tiles lete waqt 5-10% extra rakhein taake cutting aur tootne ki kami poori ho jaye.",
+              "Ceramic tiles aam floor aur deewaron ke liye theek hain, porcelain zyada mazboot aur pani kam sokhti hai is liye bathroom aur zyada chalne wali jagah ke liye behtar hai. Imported porcelain ki finishing sab se achi hoti hai."),
+    "blocks": ("Hollow blocks tez aur halki construction ke liye istemal hote hain — partition deewaren aur boundary ke liye acha option hain. "
+               "BuildMart par 4 inch aur 6 inch hollow block per piece, marble chips white per cft aur binding wire per kg milti hai.",
+               "4 inch block andar ki partition deewaron ke liye aur 6 inch block bahar ya zyada mazbooti wali deewar ke liye istemal hota hai. Block lete waqt kinare toote hue na hon, ye check kar lein."),
+    "gates-grills": ("Steel gate aur window grill ghar ki hifazat aur look dono ke liye zaroori hain. "
+                     "In ka rate design, lohay ki motai aur size par hota hai, is liye fixed rate ki bajaye measurement ke baad WhatsApp par rate diya jata hai.",
+                     "Rate design (simple ya fancy), sheet/pipe ki motai aur total sq ft par depend karta hai. Apni jagah ka size aur pasandeeda design WhatsApp par bhejein, rate confirm kar diya jayega."),
+    "sanitary": ("Sanitary mein commode set aur basin set bathroom ki bunyadi cheezen hain. "
+                 "In ka rate brand aur design par hota hai, is liye fixed rate ki bajaye brand/design confirm kar ke WhatsApp par rate diya jata hai.",
+                 "Rate brand, design aur quality par depend karta hai. Jo brand ya design chahiye wo WhatsApp par batayein ya photo bhejein, rate aur availability confirm kar di jayegi."),
+}
+
+
+def cat_faq(cat):
+    kw = CAT_KEYWORD[cat["slug"]]
+    priced = [q for q in cat["products"] if q["price"] is not None]
+    if cat["slug"] == "bajri-sand":
+        return bajri_faq()
+    faq = []
+    if priced:
+        lo = min(q["price"] for q in priced); hi = max(q["price"] for q in priced)
+        rng = fmt(lo) if lo == hi else f"{fmt(lo)} se {fmt(hi)}"
+        faq.append((f"Lahore mein {kw.split(' price')[0]} ka rate kya hai?",
+                    f"{kw.capitalize()} is waqt {rng} hai ({cat['unit_note']}). Rates updated {RATES_DATE}. "
+                    f"Order se pehle final rate Call ya WhatsApp {PHONE_DISPLAY} par reconfirm kar lein."))
+    else:
+        faq.append((f"Lahore mein {kw.split(' price')[0]} ka rate kya hai?",
+                    f"Is ka rate design aur size par hota hai, is liye fixed rate nahi diya jata. "
+                    f"Call ya WhatsApp {PHONE_DISPLAY} par apni requirement batayein, rate confirm kar diya jayega."))
+    if cat["slug"] in CAT_SEO:
+        faq.append((f"{cat['name']} lete waqt kya check karna chahiye?", CAT_SEO[cat["slug"]][1]))
+    faq.append(("Kya DHA Phase 7, 8 aur 9 mein delivery hoti hai?",
+                "Ji haan, BuildMart DHA Phase 7, Phase 8, Phase 9 Prism aur aas paas ke ilaqon sameet poore Lahore mein deliver karta hai. "
+                "Delivery seedha aap ki site par hoti hai, transport ka kharcha order se pehle WhatsApp par confirm hota hai."))
+    faq.append(("Order kaise karun?",
+                f"Call karein ya WhatsApp {PHONE_DISPLAY} par message bhejein — product, quantity aur delivery ka address likhein. "
+                "Rate aur transport confirm honay ke baad delivery bhej di jayegi."))
+    faq.append(("Kya rate badal sakta hai?",
+                f"Ji, {kw} market ke hisaab se badal sakta hai. Is page par rates {RATES_DATE} ke hain, "
+                "is liye order se pehle taaza rate WhatsApp par reconfirm kar lein taake koi surprise na ho."))
+    return faq
+
+
+def cat_extra(cat):
+    """Roman Urdu content + FAQ + schema on the main keyword (category) page."""
+    kw = CAT_KEYWORD[cat["slug"]]
+    faq = cat_faq(cat)
+    faq_html = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in faq)
+    graph = [{
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq],
+    }]
+    priced = [q for q in cat["products"] if q["price"] is not None]
+    if priced:
+        first = priced[0]
+        graph.append({
+            "@type": "Product", "name": first["name"],
+            "image": DOMAIN + asset_url(CAT_IMAGE[cat["slug"]]),
+            "description": f"{kw.capitalize()} — {fmt(first['price'])} / {first['unit']}. Rates updated {RATES_DATE}.",
+            "brand": {"@type": "Brand", "name": first["brand"]},
+            "offers": {"@type": "Offer", "url": f"{DOMAIN}/{cat_url(cat)}/",
+                       "priceCurrency": "PKR", "price": first["price"],
+                       "availability": "https://schema.org/InStock"},
+        })
+    schema = json.dumps({"@context": "https://schema.org", "@graph": graph})
+    intro = ""
+    if cat["slug"] in CAT_SEO:
+        intro = f"<p>{esc(CAT_SEO[cat['slug']][0])}</p>"
+    elif cat["slug"] == "bajri-sand":
+        half = prod("bajri-sand", "bajri-half-inch")
+        intro = (f"<p>Lahore mein ghar banane ke liye bajri price in Lahore sab se pehle poochha jata hai. "
+                 f"BuildMart par 1/2 inch bajri {fmt(half['price'])} per trolley hai, rates updated {RATES_DATE}. "
+                 f"Bajri Sargodha / Margalla crush hai aur DHA Phase 7, 8, 9 sameet poore Lahore mein site par deliver hoti hai. "
+                 f"Ravi aur Chenab sand (rait) bhi isi page par hai. Order ke liye Call ya WhatsApp {PHONE_DISPLAY} par rabta karein, "
+                 f"final rate aur transport wahi confirm hoga.</p>")
+    return f"""
+<section class="section" style="padding-top:0"><div class="wrap">
+  <h2>{esc(kw.capitalize())} — Aaj Ka Rate</h2>
+  {intro}
+  <h2 style="margin-top:28px">Aam Sawal</h2>
+  {faq_html}
+  <script type="application/ld+json">{schema}</script>
+</div></section>"""
+
+
+
 def build_category(cat):
     cards = "".join(product_card(cat, p) for p in cat["products"])
     h1 = cat.get("h1") or cat["name"]
     seo_title = cat.get("seo_title") or f"{cat['name']} — Rates {RATES_DATE} | BuildMart"
-    extra = ""
-    if cat["slug"] == "bajri-sand":
-        half = prod("bajri-sand", "bajri-half-inch")
-        faq = bajri_faq()
-        faq_html = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in faq)
-        schema = json.dumps({
-            "@context": "https://schema.org",
-            "@graph": [
-                {
-                    "@type": "FAQPage",
-                    "mainEntity": [
-                        {"@type": "Question", "name": q,
-                         "acceptedAnswer": {"@type": "Answer", "text": a}}
-                        for q, a in faq
-                    ],
-                },
-                {
-                    "@type": "Product",
-                    "name": "Bajri / Crush 1/2 inch",
-                    "description": f"Bajri price in Lahore — {fmt(half['price'])} per trolley. Rates updated {RATES_DATE}.",
-                    "brand": {"@type": "Brand", "name": half["brand"]},
-                    "offers": {
-                        "@type": "Offer",
-                        "url": "https://buildmartlahore.company/bajri-sand-price-in-lahore/",
-                        "priceCurrency": "PKR",
-                        "price": half["price"],
-                        "availability": "https://schema.org/InStock",
-                    },
-                },
-            ],
-        })
-        extra = f"""
-<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>Bajri Price in Lahore — Aaj Ka Rate</h2>
-  <p>Lahore mein ghar banane ke liye bajri price in Lahore sab se pehle poochha jata hai. BuildMart par 1/2 inch bajri {fmt(half['price'])} per trolley hai, rates updated {RATES_DATE}. Bajri Sargodha / Margalla crush hai aur DHA Phase 7, 8, 9 sameet poore Lahore mein site par deliver hoti hai. Order ke liye Call ya WhatsApp {PHONE_DISPLAY} par rabta karein, final rate aur transport wahi confirm hoga.</p>
-  <h2 style="margin-top:28px">Bajri Ke Baare Mein Aam Sawal</h2>
-  {faq_html}
-  <script type="application/ld+json">{schema}</script>
-</div></section>"""
+    if len(seo_title) > 60:
+        seo_title = seo_title.replace(" — Hollow Blocks, Marble Chips", " — Hollow Blocks")
+    extra = cat_extra(cat)
     body = page_head(h1, f"{len(cat['products'])} products &middot; {esc(cat['unit_note'])} — rates updated {RATES_DATE}.",
                     f'<a href="/">Home</a> &rsaquo; <a href="/shop.html">Shop</a> &rsaquo; {esc(cat["name"])}') + f"""
 <section class="section"><div class="wrap">
@@ -1233,6 +1350,51 @@ def build_product(cat, p):
         price_html = f'<div id="prodPrice">{price_display(p)}</div>'
         pack_html = ""
         actions = call_btn()
+    kw = CAT_KEYWORD[cat["slug"]]
+    if p["price"] is not None:
+        rate_txt = f"{fmt(p['price'])} / {p['unit']}"
+        faq = [
+            (f"{p['name']} ka rate kya hai?",
+             f"{p['name']} ({p['pack']}) ka rate {rate_txt} hai, rates updated {RATES_DATE}. "
+             f"Final rate order se pehle Call ya WhatsApp {PHONE_DISPLAY} par reconfirm kar lein."),
+            ("Delivery kahan hoti hai?",
+             "Delivery DHA Phase 7, 8, 9 Prism sameet poore Lahore mein site par hoti hai. "
+             "Transport ka kharcha order se pehle WhatsApp par confirm hota hai."),
+            ("Order kaise karun?",
+             f"Call karein ya WhatsApp {PHONE_DISPLAY} par product ka naam, quantity aur delivery address bhejein. "
+             "Rate confirm honay ke baad delivery bhej di jayegi."),
+        ]
+        offers = {"@type": "Offer", "url": DOMAIN + url, "priceCurrency": "PKR",
+                  "price": p["price"], "availability": "https://schema.org/InStock"}
+    else:
+        faq = [
+            (f"{p['name']} ka rate kya hai?",
+             f"Is ka rate design aur size par hota hai. Call ya WhatsApp {PHONE_DISPLAY} par apni requirement batayein, "
+             "rate confirm kar diya jayega."),
+            ("Delivery kahan hoti hai?",
+             "Delivery DHA Phase 7, 8, 9 Prism sameet poore Lahore mein site par hoti hai. "
+             "Transport ka kharcha order se pehle WhatsApp par confirm hota hai."),
+        ]
+        offers = None
+    prod_schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Product", "name": p["name"], "image": DOMAIN + img,
+         "description": f"{p['name']} ({p['pack']}) price in Lahore. Rates updated {RATES_DATE}.",
+         "brand": {"@type": "Brand", "name": p["brand"]},
+         **({"offers": offers} if offers else {})},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+    ]}
+    faq_html = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in faq)
+    content_html = f"""<section class="section" style="padding-top:0"><div class="wrap">
+  <h2>{esc(p['name'])} — Lahore Mein Rate aur Delivery</h2>
+  <p>{esc(p['name'])} ({esc(p['pack'])}) BuildMart, Chachowali Road Lahore se milta hai. Tamam brands aur taaza rates ke liye
+  <a href="/{cat_url(cat)}/">{esc(kw)}</a> wala main page dekhein — wahan har product ka rate aik jagah hai.
+  Order ke liye Call ya WhatsApp {PHONE_DISPLAY} par rabta karein, final rate aur transport wahi confirm hoga.</p>
+  <h2 style="margin-top:24px">Aam Sawal</h2>
+  {faq_html}
+  <script type="application/ld+json">{json.dumps(prod_schema)}</script>
+</div></section>"""
     others = [q for q in cat["products"] if q["slug"] != p["slug"]]
     related = "".join(product_card(cat, q) for q in others[:4])
     related_html = (f'<section class="section" style="padding-top:0"><div class="wrap"><h2>Isi category mein aur</h2>'
@@ -1261,8 +1423,14 @@ def build_product(cat, p):
     </div>
   </div>
 </div></section>
+{content_html}
 {related_html}"""
-    return page(f"{p['name']} Price in Lahore — {fmt(p['price']) if p['price'] is not None else 'Rate on WhatsApp'} | BuildMart",
+    title = f"{p['name']} Price in Lahore — {fmt(p['price']) if p['price'] is not None else 'Rate on WhatsApp'} | BuildMart"
+    if len(title) > 60:
+        title = title.replace(" | BuildMart", "")
+    if len(title) > 60:
+        title = f"{p['name']} Price in Lahore"
+    return page(title,
                 f"{p['name']} ({p['pack']}) price in Lahore — rate {RATES_DATE}. WhatsApp par order karein.",
                 url, "/shop.html", body, solid_header=True)
 
@@ -1322,7 +1490,7 @@ def build_blog_post(b):
   {b['body']}
   {rate_note()}
 </article></div></section>"""
-    return page(f"{b['title']} | BuildMart", b["desc"], f"/blog/{b['slug']}/", "/blog/", body, solid_header=True)
+    return page(b["title"] if len(b["title"]) > 48 else f"{b['title']} | BuildMart", b["desc"], f"/blog/{b['slug']}/", "/blog/", body, solid_header=True)
 
 
 def simple_page(slug, title, desc, heading, html_body):
@@ -1338,7 +1506,7 @@ AREAS = [
     {
         "slug": "building-material-dha-phase-1-lahore",
         "name": "DHA Phase 1",
-        "title": "Building Material in DHA Phase 1 Lahore — Cement, Sarya Rates | BuildMart",
+        "title": "Building Material in DHA Phase 1 Lahore | BuildMart",
         "desc": "DHA Phase 1 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
         "intro": (
             "<p>DHA Phase 1 DHA ka sab se purana aur abad phase hai — yahan purane gharon ki renovation, "
@@ -1356,7 +1524,7 @@ AREAS = [
     {
         "slug": "building-material-dha-phase-2-lahore",
         "name": "DHA Phase 2",
-        "title": "Building Material in DHA Phase 2 Lahore — Cement, Sarya Rates | BuildMart",
+        "title": "Building Material in DHA Phase 2 Lahore | BuildMart",
         "desc": "DHA Phase 2 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
         "intro": (
             "<p>DHA Phase 2 aik mukammal abad phase hai jahan gharon ki renovation, upper portion aur extension "
@@ -1374,7 +1542,7 @@ AREAS = [
     {
         "slug": "building-material-dha-phase-3-lahore",
         "name": "DHA Phase 3",
-        "title": "Building Material in DHA Phase 3 Lahore — Cement, Sarya Rates | BuildMart",
+        "title": "Building Material in DHA Phase 3 Lahore | BuildMart",
         "desc": "DHA Phase 3 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
         "intro": (
             "<p>DHA Phase 3 Y Block market ke gird abad area hai — yahan residential gharon ke saath commercial "
@@ -1392,7 +1560,7 @@ AREAS = [
     {
         "slug": "building-material-dha-phase-4-lahore",
         "name": "DHA Phase 4",
-        "title": "Building Material in DHA Phase 4 Lahore — Cement, Sarya Rates | BuildMart",
+        "title": "Building Material in DHA Phase 4 Lahore | BuildMart",
         "desc": "DHA Phase 4 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
         "intro": (
             "<p>DHA Phase 4 mein abad gharon ki renovation aur nayi construction dono chalti hain. "
@@ -1410,7 +1578,7 @@ AREAS = [
     {
         "slug": "building-material-dha-phase-5-lahore",
         "name": "DHA Phase 5",
-        "title": "Building Material in DHA Phase 5 Lahore — Cement, Sarya Rates | BuildMart",
+        "title": "Building Material in DHA Phase 5 Lahore | BuildMart",
         "desc": "DHA Phase 5 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
         "intro": (
             "<p>DHA Phase 5 M Block commercial ke gird tezi se abad ho raha hai — yahan naye ghar aur commercial "
@@ -1428,7 +1596,7 @@ AREAS = [
     {
         "slug": "building-material-dha-phase-6-lahore",
         "name": "DHA Phase 6",
-        "title": "Building Material in DHA Phase 6 Lahore — Cement, Sarya Rates | BuildMart",
+        "title": "Building Material in DHA Phase 6 Lahore | BuildMart",
         "desc": "DHA Phase 6 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
         "intro": (
             "<p>DHA Phase 6 Raya side par hai aur yahan nayi construction ka silsila jaari hai. "
@@ -1446,7 +1614,7 @@ AREAS = [
     {
         "slug": "building-material-dha-phase-8-lahore",
         "name": "DHA Phase 8",
-        "title": "Building Material in DHA Phase 8 Lahore — Cement, Sarya Rates | BuildMart",
+        "title": "Building Material in DHA Phase 8 Lahore | BuildMart",
         "desc": "DHA Phase 8 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
         "intro": (
             "<p>DHA Phase 8 mein ghar bana rahe hain — Park View, Air Avenue, Ivy Green ya Broadway side — "
@@ -1467,7 +1635,7 @@ AREAS = [
     {
         "slug": "building-material-dha-phase-7-lahore",
         "name": "DHA Phase 7",
-        "title": "Building Material in DHA Phase 7 Lahore — Cement, Sarya Rates | BuildMart",
+        "title": "Building Material in DHA Phase 7 Lahore | BuildMart",
         "desc": "DHA Phase 7 Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
         "intro": (
             "<p>DHA Phase 7 mein nayi construction zoron par hai — 5 marla se 2 kanal tak ghar ban rahe hain. "
@@ -1488,7 +1656,7 @@ AREAS = [
     {
         "slug": "building-material-dha-phase-9-prism-lahore",
         "name": "DHA Phase 9 Prism",
-        "title": "Building Material in DHA Phase 9 Prism Lahore — Cement, Sarya Rates | BuildMart",
+        "title": "Building Material in DHA Phase 9 Prism Lahore | BuildMart",
         "desc": "DHA Phase 9 Prism Lahore mein building material — cement, sarya, eent, bajri aur sand ke aaj ke rates. Call ya WhatsApp par order, delivery seedha site par.",
         "intro": (
             "<p>DHA Phase 9 Prism mein possession milne ke baad ghar banne ka silsila tez ho raha hai. "
@@ -1580,6 +1748,14 @@ def build_static_pages():
 <li><b>Email:</b> <a href="mailto:{EMAIL}">{EMAIL}</a></li>
 <li><b>Delivery:</b> Lahore aur nearby areas</li>
 </ul>
+<h2>Order Karne Ka Tareeqa</h2>
+<p>Order ke liye call karein ya WhatsApp par message bhejein. Message mein product ka naam, quantity aur delivery ka address likhein — maslan kitni bori cement, kitna ton sarya ya kitni trolley bajri chahiye. Hum rate aur transport confirm kar ke delivery ka waqt bata denge.</p>
+<h2>Rates Ke Baare Mein</h2>
+<p>Website par rates market rates hain aur rates updated {RATES_DATE} likha hota hai. Cement aur sarya ke rates haftay mein kai baar badal sakte hain, is liye har order se pehle final rate WhatsApp par reconfirm hota hai — taake aap ko wohi rate mile jo tay hua tha, koi surprise na ho.</p>
+<h2>Delivery Areas</h2>
+<p>Delivery DHA Phase 7, Phase 8, Phase 9 Prism sameet poore Lahore aur nearby areas mein hoti hai — Bahria Town, Gulberg, Johar Town, Model Town, Cantt aur aas paas ki societies. Transport load aur distance ke hisaab se order se pehle confirm hota hai.</p>
+<h2>Payment</h2>
+<p>Bulk orders par 50% advance, halki cheezon par cash on delivery (COD). Payment ka tareeqa order confirm karte waqt WhatsApp par tay ho jata hai.</p>
 """)
     pages["delivery.html"] = simple_page("delivery", "Delivery Info", "BuildMart delivery — Lahore aur nearby areas.", "Delivery Info", """
 <p>Delivery Lahore aur nearby areas mein hoti hai — DHA, Bahria Town, Gulberg, Johar Town, Model Town, Cantt aur aas paas ki societies.</p>
@@ -1603,8 +1779,8 @@ def build_static_pages():
 
 def main():
     files = []
-    files.append(write("style.css", CSS))
-    files.append(write("app.js", JS))
+    files.append(write("style.css", minify_css(CSS)))
+    files.append(write("app.js", minify_js(JS)))
     files.append(write("CNAME", "buildmartlahore.company\n"))
     files.append(write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://buildmartlahore.company/sitemap.xml\n"))
     files.append(write("index.html", build_homepage()))
