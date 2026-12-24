@@ -367,9 +367,10 @@ h1,h2,h3{line-height:1.25;color:var(--ink)}
 .page-head{padding:130px 0 26px;background:var(--blue-soft)}
 @keyframes h1In{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes h1Line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.page-head h1{font-size:32px;animation:h1In .7s ease both;position:relative;display:inline-block;padding-bottom:10px}
+h1{animation:h1In .7s ease both}
+.page-head h1{font-size:32px;position:relative;display:inline-block;padding-bottom:10px}
 .page-head h1::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:72px;border-radius:4px;background:linear-gradient(90deg,var(--blue),#d9a521);transform-origin:left;animation:h1Line .8s .25s ease both}
-@media (prefers-reduced-motion:reduce){.page-head h1,.page-head h1::after{animation:none}}
+@media (prefers-reduced-motion:reduce){h1,.page-head h1::after{animation:none}}
 .page-head p{color:var(--muted);margin-top:6px}
 .breadcrumb{font-size:13.5px;color:var(--muted);margin-bottom:8px}
 .breadcrumb a{color:var(--blue)}
