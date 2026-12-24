@@ -1320,10 +1320,12 @@ def build_category(cat):
     extra = cat_extra(cat)
     video_html = ""
     if cat["slug"] == "bricks":
-        video_html = ('<video controls preload="none" playsinline poster="/assets/bricks-video-poster.jpg" '
-                      'style="width:100%;max-width:760px;border-radius:14px;margin:14px 0 6px;display:block" '
+        video_html = ('<div style="display:flex;justify-content:center;margin:18px 0 10px">'
+                      '<video controls preload="none" playsinline poster="/assets/bricks-video-poster.jpg" '
+                      'style="width:100%;max-width:720px;border-radius:18px;display:block;'
+                      'box-shadow:0 10px 30px rgba(10,40,110,.22);border:3px solid #ffffff;outline:1px solid rgba(10,40,110,.15)" '
                       'aria-label="BuildMart A-Class eent video">'
-                      '<source src="/assets/bricks-video.mp4" type="video/mp4"></video>')
+                      '<source src="/assets/bricks-video.mp4" type="video/mp4"></video></div>')
     body = page_head(h1, f"{len(cat['products'])} products &middot; {esc(cat['unit_note'])} — rates updated {RATES_DATE}.",
                     f'<a href="/">Home</a> &rsaquo; <a href="/shop.html">Shop</a> &rsaquo; {esc(cat["name"])}',
                     after_h1=video_html) + f"""
