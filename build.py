@@ -803,9 +803,9 @@ def prod(cat_slug, prod_slug):
     return next(p for p in CAT_BY_SLUG[cat_slug]["products"] if p["slug"] == prod_slug)
 
 
-def page_head(title, sub, breadcrumb=None):
+def page_head(title, sub, breadcrumb=None, after_h1=""):
     crumb = f'<div class="breadcrumb">{breadcrumb}</div>' if breadcrumb else ""
-    return f'<div class="page-head"><div class="wrap">{crumb}<h1>{esc(title)}</h1><p>{sub}</p></div></div>'
+    return f'<div class="page-head"><div class="wrap">{crumb}<h1>{esc(title)}</h1>{after_h1}<p>{sub}</p></div></div>'
 
 
 def hero_section():
@@ -1318,8 +1318,15 @@ def build_category(cat):
     if len(seo_title) > 60:
         seo_title = seo_title.replace(" — Hollow Blocks, Marble Chips", " — Hollow Blocks")
     extra = cat_extra(cat)
+    video_html = ""
+    if cat["slug"] == "bricks":
+        video_html = ('<video controls preload="none" playsinline poster="/assets/bricks-video-poster.jpg" '
+                      'style="width:100%;max-width:760px;border-radius:14px;margin:14px 0 6px;display:block" '
+                      'aria-label="BuildMart A-Class eent video">'
+                      '<source src="/assets/bricks-video.mp4" type="video/mp4"></video>')
     body = page_head(h1, f"{len(cat['products'])} products &middot; {esc(cat['unit_note'])} — rates updated {RATES_DATE}.",
-                    f'<a href="/">Home</a> &rsaquo; <a href="/shop.html">Shop</a> &rsaquo; {esc(cat["name"])}') + f"""
+                    f'<a href="/">Home</a> &rsaquo; <a href="/shop.html">Shop</a> &rsaquo; {esc(cat["name"])}',
+                    after_h1=video_html) + f"""
 <section class="section"><div class="wrap">
   <div class="prod-grid">{cards}</div>
   {rate_note()}
