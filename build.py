@@ -822,7 +822,7 @@ def hero_section():
     return f"""<section class="hero">
   <div class="hero-slides">{slides}</div>
   <div class="hero-content">
-    <h1>Lahore mein building material — aaj ke rates, site par delivery</h1>
+    <h1>Building Material in Lahore</h1>
     <p>Cement, sarya, eent, bajri, sand, paint aur tiles — market rates ke saath order karein. Rate WhatsApp par reconfirm hota hai, delivery seedha aap ki site par.</p>
     <div class="hero-cta">
       <a class="btn btn-blue" href="/shop.html">Shop karein</a>
@@ -1147,7 +1147,7 @@ def build_homepage():
         "hasMap": MAPS_URL,
     })
     body += f'<script type="application/ld+json">{schema}</script>'
-    return page("BuildMart — Building Material Lahore | Cement, Sarya",
+    return page("Building Material in Lahore | BuildMart — Cement, Sarya",
                 "Lahore mein building material — cement, sarya, eent, bajri, sand, paint aur tiles. Aaj ke rates, site par delivery, WhatsApp par order.",
                 "/", "/", body)
 
