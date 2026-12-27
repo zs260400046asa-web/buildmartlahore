@@ -823,7 +823,7 @@ def hero_section():
   <div class="hero-slides">{slides}</div>
   <div class="hero-content">
     <h1>Building Material in Lahore</h1>
-    <p>Cement, sarya, eent, bajri, sand, paint aur tiles — market rates ke saath order karein. Rate WhatsApp par reconfirm hota hai, delivery seedha aap ki site par.</p>
+    <p>Building material near me dhoond rahe hain? Cement, sarya, eent, bajri, sand, paint aur tiles — market rates ke saath order karein. Rate WhatsApp par reconfirm hota hai, delivery seedha aap ki site par.</p>
     <div class="hero-cta">
       <a class="btn btn-blue" href="/shop.html">Shop karein</a>
       <a class="btn" href="/rates.html">Aaj ke Rates</a>
@@ -1148,7 +1148,7 @@ def build_homepage():
     })
     body += f'<script type="application/ld+json">{schema}</script>'
     return page("Building Material in Lahore | BuildMart — Cement, Sarya",
-                "Lahore mein building material — cement, sarya, eent, bajri, sand, paint aur tiles. Aaj ke rates, site par delivery, WhatsApp par order.",
+                "Building material in Lahore aur building material near me — cement, sarya, eent, bajri, sand, paint aur tiles. Aaj ke rates, site par delivery, WhatsApp par order.",
                 "/", "/", body)
 
 
