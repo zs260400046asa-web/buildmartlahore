@@ -1102,7 +1102,7 @@ BLOG_POSTS = [
         "desc": "DHA Phase 9 Prism Lahore mein cement, sarya, eent, bajri aur rait ke rates aur site delivery ki guide.",
         "img": "cat-gate",
         "body": f"""
-<p>DHA Phase 9 Prism Prism naya phase hai jahan plots par construction ab tez ho rahi hai. Naye phase mein site tak rasta aur plot ki location pehle share kar dein taake trolley ko dhundna na pare. Tamam rates aik jagah dekhne ke liye hamara <a href="/building-material-dha-phase-9-prism-lahore/">Building Material in DHA Phase 9 Prism</a> wala page dekhein.</p>
+<p>DHA Phase 9 Prism naya phase hai jahan plots par construction ab tez ho rahi hai. Naye phase mein site tak rasta aur plot ki location pehle share kar dein taake trolley ko dhundna na pare. Tamam rates aik jagah dekhne ke liye hamara <a href="/building-material-dha-phase-9-prism-lahore/">Building Material in DHA Phase 9 Prism</a> wala page dekhein.</p>
 <h2>DHA Phase 9 Prism ke rates, {RATES_DATE}</h2>
 <ul>
 <li><b>Cement:</b> Maple Leaf OPC {fmt(prod("cement", "maple-leaf-opc-50kg")["price"])} per 50 kg bag, DG Khan {fmt(prod("cement", "dg-khan-opc-50kg")["price"])} aur Bestway {fmt(prod("cement", "bestway-opc-53-50kg")["price"])}.</li>
