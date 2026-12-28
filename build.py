@@ -1062,7 +1062,7 @@ BLOG_POSTS = [
         "desc": "DHA Phase 7 Lahore mein cement, sarya, eent, bajri aur rait ke rates aur site delivery ki guide.",
         "img": "cat-paint",
         "body": f"""
-<p>DHA Phase 7 mein 5 marla se 2 kanal tak ghar ban rahe hain aur nayi construction zoron par hai. Hamari dukaan Chachowali Road se qareeb hai, is liye Phase 7 ki delivery aam tor par jaldi ho jati hai. Tamam rates aik jagah dekhne ke liye hamara <a href="/building-material-dha-phase-7-lahore/">Building Material in DHA Phase 7</a> wala page dekhein.</p>
+<p>DHA Phase 7 mein 5 marla se 2 kanal tak ghar ban rahe hain aur nayi construction zoron par hai. Hamari dukaan Chachowali Road se qareeb hai, is liye Phase 7 ki delivery aam tor par jaldi ho jati hai. Tamam rates aik jagah dekhne ke liye hamara <a href="/building-material-dha-phase-7-lahore/">Building Material in DHA Phase 7 Lahore</a> wala page dekhein.</p>
 <h2>DHA Phase 7 ke rates, {RATES_DATE}</h2>
 <ul>
 <li><b>Cement:</b> Maple Leaf OPC {fmt(prod("cement", "maple-leaf-opc-50kg")["price"])} per 50 kg bag, DG Khan {fmt(prod("cement", "dg-khan-opc-50kg")["price"])} aur Bestway {fmt(prod("cement", "bestway-opc-53-50kg")["price"])}.</li>
@@ -1071,7 +1071,7 @@ BLOG_POSTS = [
 <li><b>Bajri:</b> {fmt(prod("bajri-sand", "bajri-half-inch")["price"])} per trolley aur Ravi rait {fmt(prod("bajri-sand", "sand-ravi")["price"])} per trolley.</li>
 </ul>
 <h2>Order se pehle ye confirm karein</h2>
-<p>Rate, quantity aur transport teeno WhatsApp par likh kar confirm karein. Cement aur sarya ke rates haftay mein kai baar badal sakte hain, is liye purani list par order na karein. Taaza maloomat ke liye <a href="/building-material-dha-phase-7-lahore/">Building Material in DHA Phase 7</a> page par jayein.</p>
+<p>Rate, quantity aur transport teeno WhatsApp par likh kar confirm karein. Cement aur sarya ke rates haftay mein kai baar badal sakte hain, is liye purani list par order na karein. Taaza maloomat ke liye <a href="/building-material-dha-phase-7-lahore/">Building Material in DHA Phase 7 Lahore</a> page par jayein.</p>
 <p>BuildMart, Chachowali Road, Lahore se DHA Phase 7 mein cement, sarya, eent, bajri aur rait ki delivery hoti hai. Order ke liye call ya WhatsApp karein: <a href="tel:+923055166504">0305 5166504</a>.</p>
 <p><a class="btn btn-blue" href="/building-material-dha-phase-7-lahore/">DHA Phase 7 ke rates dekhein</a></p>
 """,
@@ -1082,7 +1082,7 @@ BLOG_POSTS = [
         "desc": "DHA Phase 8 Lahore mein cement, sarya, eent, bajri aur rait ke rates aur site delivery ki guide.",
         "img": "cat-blocks",
         "body": f"""
-<p>DHA Phase 8 hamaray sab se qareeb phases mein se hai, Ismailpura side se lagta hai. Qareeb honay ki wajah se chhota order bhi asaani se site par pahuncha diya jata hai, phir bhi rate pehle confirm karein. Tamam rates aik jagah dekhne ke liye hamara <a href="/building-material-dha-phase-8-lahore/">Building Material in DHA Phase 8</a> wala page dekhein.</p>
+<p>DHA Phase 8 hamaray sab se qareeb phases mein se hai, Ismailpura side se lagta hai. Qareeb honay ki wajah se chhota order bhi asaani se site par pahuncha diya jata hai, phir bhi rate pehle confirm karein. Tamam rates aik jagah dekhne ke liye hamara <a href="/building-material-dha-phase-8-lahore/">Building Material in DHA Phase 8 Lahore</a> wala page dekhein.</p>
 <h2>DHA Phase 8 ke rates, {RATES_DATE}</h2>
 <ul>
 <li><b>Cement:</b> Maple Leaf OPC {fmt(prod("cement", "maple-leaf-opc-50kg")["price"])} per 50 kg bag, DG Khan {fmt(prod("cement", "dg-khan-opc-50kg")["price"])} aur Bestway {fmt(prod("cement", "bestway-opc-53-50kg")["price"])}.</li>
@@ -1091,7 +1091,7 @@ BLOG_POSTS = [
 <li><b>Bajri:</b> {fmt(prod("bajri-sand", "bajri-half-inch")["price"])} per trolley aur Ravi rait {fmt(prod("bajri-sand", "sand-ravi")["price"])} per trolley.</li>
 </ul>
 <h2>Order se pehle ye confirm karein</h2>
-<p>Rate, quantity aur transport teeno WhatsApp par likh kar confirm karein. Cement aur sarya ke rates haftay mein kai baar badal sakte hain, is liye purani list par order na karein. Taaza maloomat ke liye <a href="/building-material-dha-phase-8-lahore/">Building Material in DHA Phase 8</a> page par jayein.</p>
+<p>Rate, quantity aur transport teeno WhatsApp par likh kar confirm karein. Cement aur sarya ke rates haftay mein kai baar badal sakte hain, is liye purani list par order na karein. Taaza maloomat ke liye <a href="/building-material-dha-phase-8-lahore/">Building Material in DHA Phase 8 Lahore</a> page par jayein.</p>
 <p>BuildMart, Chachowali Road, Lahore se DHA Phase 8 mein cement, sarya, eent, bajri aur rait ki delivery hoti hai. Order ke liye call ya WhatsApp karein: <a href="tel:+923055166504">0305 5166504</a>.</p>
 <p><a class="btn btn-blue" href="/building-material-dha-phase-8-lahore/">DHA Phase 8 ke rates dekhein</a></p>
 """,
@@ -1102,7 +1102,7 @@ BLOG_POSTS = [
         "desc": "DHA Phase 9 Prism Lahore mein cement, sarya, eent, bajri aur rait ke rates aur site delivery ki guide.",
         "img": "cat-gate",
         "body": f"""
-<p>DHA Phase 9 Prism naya phase hai jahan plots par construction ab tez ho rahi hai. Naye phase mein site tak rasta aur plot ki location pehle share kar dein taake trolley ko dhundna na pare. Tamam rates aik jagah dekhne ke liye hamara <a href="/building-material-dha-phase-9-prism-lahore/">Building Material in DHA Phase 9 Prism</a> wala page dekhein.</p>
+<p>DHA Phase 9 Prism naya phase hai jahan plots par construction ab tez ho rahi hai. Naye phase mein site tak rasta aur plot ki location pehle share kar dein taake trolley ko dhundna na pare. Tamam rates aik jagah dekhne ke liye hamara <a href="/building-material-dha-phase-9-prism-lahore/">Building Material in DHA Phase 9 Prism Lahore</a> wala page dekhein.</p>
 <h2>DHA Phase 9 Prism ke rates, {RATES_DATE}</h2>
 <ul>
 <li><b>Cement:</b> Maple Leaf OPC {fmt(prod("cement", "maple-leaf-opc-50kg")["price"])} per 50 kg bag, DG Khan {fmt(prod("cement", "dg-khan-opc-50kg")["price"])} aur Bestway {fmt(prod("cement", "bestway-opc-53-50kg")["price"])}.</li>
@@ -1111,7 +1111,7 @@ BLOG_POSTS = [
 <li><b>Bajri:</b> {fmt(prod("bajri-sand", "bajri-half-inch")["price"])} per trolley aur Ravi rait {fmt(prod("bajri-sand", "sand-ravi")["price"])} per trolley.</li>
 </ul>
 <h2>Order se pehle ye confirm karein</h2>
-<p>Rate, quantity aur transport teeno WhatsApp par likh kar confirm karein. Cement aur sarya ke rates haftay mein kai baar badal sakte hain, is liye purani list par order na karein. Taaza maloomat ke liye <a href="/building-material-dha-phase-9-prism-lahore/">Building Material in DHA Phase 9 Prism</a> page par jayein.</p>
+<p>Rate, quantity aur transport teeno WhatsApp par likh kar confirm karein. Cement aur sarya ke rates haftay mein kai baar badal sakte hain, is liye purani list par order na karein. Taaza maloomat ke liye <a href="/building-material-dha-phase-9-prism-lahore/">Building Material in DHA Phase 9 Prism Lahore</a> page par jayein.</p>
 <p>BuildMart, Chachowali Road, Lahore se DHA Phase 9 Prism mein cement, sarya, eent, bajri aur rait ki delivery hoti hai. Order ke liye call ya WhatsApp karein: <a href="tel:+923055166504">0305 5166504</a>.</p>
 <p><a class="btn btn-blue" href="/building-material-dha-phase-9-prism-lahore/">DHA Phase 9 Prism ke rates dekhein</a></p>
 """,
@@ -1759,7 +1759,7 @@ def build_area(area):
               "Mujhe building material ke rates chahiye, confirm karein please.")
     faq_html = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in area["faq"])
     other_links = " &middot; ".join(
-        f'<a href="/{a["slug"]}/">Building Material {esc(a["name"])}</a>'
+        f'<a href="/{a["slug"]}/">Building Material in {esc(a["name"])} Lahore</a>'
         for a in sorted(AREAS, key=lambda x: x["name"]) if a["slug"] != area["slug"]
     )
     schema = json.dumps({
@@ -1776,7 +1776,7 @@ def build_area(area):
     })
     body = page_head(f"Building Material in {area['name']} Lahore",
                      f"Cement, sarya, eent, bajri aur sand — aaj ke rates, site par delivery. Rates updated {RATES_DATE}.",
-                     f'<a href="/">Home</a> &rsaquo; Building Material {esc(area["name"])}') + f"""
+                     f'<a href="/">Home</a> &rsaquo; Building Material in {esc(area["name"])} Lahore') + f"""
 <section class="section"><div class="wrap"><div class="post">
   {area['intro']}
   <p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0">
