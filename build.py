@@ -1176,6 +1176,66 @@ BLOG_POSTS = [
 <p><a class="btn btn-blue" href="/building-material-dha-phase-3-lahore/">DHA Phase 3 ke rates dekhein</a></p>
 """,
     },
+    {
+        "slug": "building-material-dha-phase-4-guide",
+        "title": f"Building Material in DHA Phase 4 Lahore — Rates Guide, {RATES_DATE}",
+        "desc": "DHA Phase 4 Lahore mein cement, sarya, eent, bajri aur rait ke rates aur site delivery ki guide.",
+        "img": "cat-sarya",
+        "body": f"""
+<p>DHA Phase 4 mein bare ghar aur commercial plots par construction aur renovation ka kaam musalsal chalta hai. Grey structure ka bulk order ho ya finishing ka chhota saman, BuildMart Chachowali Road, Lahore se rate aur transport pehle confirm kar ke material site par deliver karta hai. Tamam rates aik jagah dekhne ke liye hamara <a href="/building-material-dha-phase-4-lahore/">Building Material in DHA Phase 4 Lahore</a> wala page dekhein.</p>
+<h2>DHA Phase 4 ke rates, {RATES_DATE}</h2>
+<ul>
+<li><b>Cement:</b> Maple Leaf OPC {fmt(prod("cement", "maple-leaf-opc-50kg")["price"])} per 50 kg bag, DG Khan {fmt(prod("cement", "dg-khan-opc-50kg")["price"])} aur Bestway {fmt(prod("cement", "bestway-opc-53-50kg")["price"])}.</li>
+<li><b>Sarya Grade 60:</b> {fmt(prod("sarya", "sarya-grade60-3-8-inch")["price"])} per ton se shuru, size ke hisaab se rate badalta hai.</li>
+<li><b>Eent A-Class:</b> {fmt(prod("bricks", "bricks-a-class")["price"])} per 1000, final rate call par confirm hota hai.</li>
+<li><b>Bajri:</b> {fmt(prod("bajri-sand", "bajri-half-inch")["price"])} per trolley aur Ravi rait {fmt(prod("bajri-sand", "sand-ravi")["price"])} per trolley.</li>
+</ul>
+<h2>Order se pehle ye confirm karein</h2>
+<p>Rate, quantity aur transport teeno WhatsApp par likh kar confirm karein. Cement aur sarya ke rates haftay mein kai baar badal sakte hain, is liye purani list par order na karein. Taaza maloomat ke liye <a href="/building-material-dha-phase-4-lahore/">Building Material in DHA Phase 4 Lahore</a> page par jayein.</p>
+<p>BuildMart, Chachowali Road, Lahore se DHA Phase 4 mein cement, sarya, eent, bajri aur rait ki delivery hoti hai. Order ke liye call ya WhatsApp karein: <a href="tel:+923055166504">0305 5166504</a>.</p>
+<p><a class="btn btn-blue" href="/building-material-dha-phase-4-lahore/">DHA Phase 4 ke rates dekhein</a></p>
+""",
+    },
+    {
+        "slug": "building-material-dha-phase-5-guide",
+        "title": f"Building Material in DHA Phase 5 Lahore — Rates Guide, {RATES_DATE}",
+        "desc": "DHA Phase 5 Lahore mein cement, sarya, eent, bajri aur rait ke rates aur site delivery ki guide.",
+        "img": "cat-sand",
+        "body": f"""
+<p>DHA Phase 5 abad phase hai jahan purane gharon ki renovation, upper portion aur nayi construction teeno ka kaam hota hai. Hamari dukaan Chachowali Road, Lahore par hai, is liye Phase 5 ke order rate confirm honay ke baad seedha site par bheje jate hain. Tamam rates aik jagah dekhne ke liye hamara <a href="/building-material-dha-phase-5-lahore/">Building Material in DHA Phase 5 Lahore</a> wala page dekhein.</p>
+<h2>DHA Phase 5 ke rates, {RATES_DATE}</h2>
+<ul>
+<li><b>Cement:</b> Maple Leaf OPC {fmt(prod("cement", "maple-leaf-opc-50kg")["price"])} per 50 kg bag, DG Khan {fmt(prod("cement", "dg-khan-opc-50kg")["price"])} aur Bestway {fmt(prod("cement", "bestway-opc-53-50kg")["price"])}.</li>
+<li><b>Sarya Grade 60:</b> {fmt(prod("sarya", "sarya-grade60-3-8-inch")["price"])} per ton se shuru, size ke hisaab se rate badalta hai.</li>
+<li><b>Eent A-Class:</b> {fmt(prod("bricks", "bricks-a-class")["price"])} per 1000, final rate call par confirm hota hai.</li>
+<li><b>Bajri:</b> {fmt(prod("bajri-sand", "bajri-half-inch")["price"])} per trolley aur Ravi rait {fmt(prod("bajri-sand", "sand-ravi")["price"])} per trolley.</li>
+</ul>
+<h2>Order se pehle ye confirm karein</h2>
+<p>Rate, quantity aur transport teeno WhatsApp par likh kar confirm karein. Cement aur sarya ke rates haftay mein kai baar badal sakte hain, is liye purani list par order na karein. Taaza maloomat ke liye <a href="/building-material-dha-phase-5-lahore/">Building Material in DHA Phase 5 Lahore</a> page par jayein.</p>
+<p>BuildMart, Chachowali Road, Lahore se DHA Phase 5 mein cement, sarya, eent, bajri aur rait ki delivery hoti hai. Order ke liye call ya WhatsApp karein: <a href="tel:+923055166504">0305 5166504</a>.</p>
+<p><a class="btn btn-blue" href="/building-material-dha-phase-5-lahore/">DHA Phase 5 ke rates dekhein</a></p>
+""",
+    },
+    {
+        "slug": "building-material-dha-phase-6-guide",
+        "title": f"Building Material in DHA Phase 6 Lahore — Rates Guide, {RATES_DATE}",
+        "desc": "DHA Phase 6 Lahore mein cement, sarya, eent, bajri aur rait ke rates aur site delivery ki guide.",
+        "img": "cat-tiles",
+        "body": f"""
+<p>DHA Phase 6 mein 1 kanal aur us se bare gharon ki construction ke saath renovation ka kaam bhi aam hai. Bulk quantity par rate pehle tay karna zaroori hai taake transport ke saath total kharcha wazeh ho, aur BuildMart Chachowali Road, Lahore se delivery site tak hoti hai. Tamam rates aik jagah dekhne ke liye hamara <a href="/building-material-dha-phase-6-lahore/">Building Material in DHA Phase 6 Lahore</a> wala page dekhein.</p>
+<h2>DHA Phase 6 ke rates, {RATES_DATE}</h2>
+<ul>
+<li><b>Cement:</b> Maple Leaf OPC {fmt(prod("cement", "maple-leaf-opc-50kg")["price"])} per 50 kg bag, DG Khan {fmt(prod("cement", "dg-khan-opc-50kg")["price"])} aur Bestway {fmt(prod("cement", "bestway-opc-53-50kg")["price"])}.</li>
+<li><b>Sarya Grade 60:</b> {fmt(prod("sarya", "sarya-grade60-3-8-inch")["price"])} per ton se shuru, size ke hisaab se rate badalta hai.</li>
+<li><b>Eent A-Class:</b> {fmt(prod("bricks", "bricks-a-class")["price"])} per 1000, final rate call par confirm hota hai.</li>
+<li><b>Bajri:</b> {fmt(prod("bajri-sand", "bajri-half-inch")["price"])} per trolley aur Ravi rait {fmt(prod("bajri-sand", "sand-ravi")["price"])} per trolley.</li>
+</ul>
+<h2>Order se pehle ye confirm karein</h2>
+<p>Rate, quantity aur transport teeno WhatsApp par likh kar confirm karein. Cement aur sarya ke rates haftay mein kai baar badal sakte hain, is liye purani list par order na karein. Taaza maloomat ke liye <a href="/building-material-dha-phase-6-lahore/">Building Material in DHA Phase 6 Lahore</a> page par jayein.</p>
+<p>BuildMart, Chachowali Road, Lahore se DHA Phase 6 mein cement, sarya, eent, bajri aur rait ki delivery hoti hai. Order ke liye call ya WhatsApp karein: <a href="tel:+923055166504">0305 5166504</a>.</p>
+<p><a class="btn btn-blue" href="/building-material-dha-phase-6-lahore/">DHA Phase 6 ke rates dekhein</a></p>
+""",
+    },
 ]
 
 
