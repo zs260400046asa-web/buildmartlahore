@@ -1378,6 +1378,26 @@ def cat_faq(cat):
         faq.append((f"Lahore mein {kw.split(' price')[0]} ka rate kya hai?",
                     f"Is ka rate design aur size par hota hai, is liye fixed rate nahi diya jata. "
                     f"Call ya WhatsApp {PHONE_DISPLAY} par apni requirement batayein, rate confirm kar diya jayega."))
+    if cat["slug"] == "cement":
+        fauji = prod("cement", "fauji-opc-50kg")
+        maple = prod("cement", "maple-leaf-opc-50kg")
+        src = prod("cement", "maple-leaf-src-50kg")
+        faq.append(("Lahore mein sab se kam rate wala cement kaun sa hai?",
+                    f"BuildMart ki rates list mein Fauji OPC 50 kg bag {fmt(fauji['price'])} par sab se kam rate par hai, "
+                    f"Maple Leaf OPC {fmt(maple['price'])} per bag hai. Rates updated {RATES_DATE}. "
+                    f"Final rate order se pehle Call ya WhatsApp {PHONE_DISPLAY} par reconfirm kar lein."))
+        faq.append(("Maple Leaf SRC cement ka rate kya hai?",
+                    f"Maple Leaf SRC (Sulphate Resistant) 50 kg bag ka rate {fmt(src['price'])} hai, rates updated {RATES_DATE}. "
+                    f"SRC wahan istemal hota hai jahan mitti ya pani mein sulphate zyada ho. Final rate Call ya WhatsApp {PHONE_DISPLAY} par confirm kar lein."))
+    if cat["slug"] == "paint":
+        defense = prod("paint", "diamond-weather-defense")
+        faq.append(("Diamond Weather Sheet 16 liter price kya hai?",
+                    f"Diamond Weather Sheet 16 liter ka rate BuildMart ki rates list mein listed nahi hai, is liye yahan koi andazay wala rate nahi diya gaya. "
+                    f"Is ka final rate Call ya WhatsApp {PHONE_DISPLAY} par confirm kar lein. "
+                    f"Agar aap ko Diamond Weather Defense (Exterior) chahiye to us ka drummy 16L rate {fmt(defense['price2'])} hai aur gallon 4L {fmt(defense['price'])} hai, rates updated {RATES_DATE}."))
+        faq.append(("Paint ka 16 liter drummy lena behtar hai ya gallon?",
+                    "Agar poora ghar ya bari deewaren paint karni hain to 16 liter drummy aam tor par gallon ke muqablay mein sasta parta hai. "
+                    "Chhota kaam ya touch-up ho to gallon 4L kaafi hota hai. Quantity aur shade Call ya WhatsApp par confirm kar ke order karein."))
     if cat["slug"] in CAT_SEO:
         faq.append((f"{cat['name']} lete waqt kya check karna chahiye?", CAT_SEO[cat["slug"]][1]))
     faq.append(("Kya DHA Phase 7, 8 aur 9 mein delivery hoti hai?",
@@ -1416,7 +1436,20 @@ def cat_extra(cat):
         })
     schema = json.dumps({"@context": "https://schema.org", "@graph": graph})
     intro = ""
-    if cat["slug"] in CAT_SEO:
+    if cat["slug"] == "cement":
+        fauji = prod("cement", "fauji-opc-50kg")
+        maple = prod("cement", "maple-leaf-opc-50kg")
+        src = prod("cement", "maple-leaf-src-50kg")
+        intro = (f"<p><strong>Direct jawab:</strong> Lahore mein cement price in Lahore is waqt 50 kg bag {fmt(fauji['price'])} se {fmt(src['price'])} tak hai. "
+                 f"Fauji OPC {fmt(fauji['price'])} per bag sab se kam rate par hai, Maple Leaf OPC {fmt(maple['price'])} aur Maple Leaf SRC {fmt(src['price'])} per bag hai. "
+                 f"Rates updated {RATES_DATE}. Final rate aur delivery ke liye Call ya WhatsApp {PHONE_DISPLAY} par rabta karein.</p>"
+                 f"<p>{esc(CAT_SEO[cat['slug']][0])}</p>")
+    elif cat["slug"] == "paint":
+        defense = prod("paint", "diamond-weather-defense")
+        intro = (f"<p><strong>Direct jawab:</strong> Diamond Weather Sheet 16 liter ka rate BuildMart ki rates list mein listed nahi hai, is liye is ka final rate Call ya WhatsApp {PHONE_DISPLAY} par confirm hoga, yahan andazay wala rate nahi diya gaya. "
+                 f"Diamond Weather Defense (Exterior) ka drummy 16L rate {fmt(defense['price2'])} hai aur gallon 4L {fmt(defense['price'])} hai, rates updated {RATES_DATE}.</p>"
+                 f"<p>{esc(CAT_SEO[cat['slug']][0])}</p>")
+    elif cat["slug"] in CAT_SEO:
         intro = f"<p>{esc(CAT_SEO[cat['slug']][0])}</p>"
     elif cat["slug"] == "bajri-sand":
         half = prod("bajri-sand", "bajri-half-inch")
@@ -1519,9 +1552,21 @@ def build_product(cat, p):
             {"@type": "Question", "name": q,
              "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]}
+    direct_html = ""
+    if p["slug"] == "diamond-weather-defense":
+        faq.insert(1, ("Diamond Weather Sheet 16 liter price kya hai?",
+                       f"Diamond Weather Sheet 16 liter ka rate BuildMart ki rates list mein listed nahi hai, is liye yahan koi andazay wala rate nahi diya gaya. "
+                       f"Is ka final rate Call ya WhatsApp {PHONE_DISPLAY} par confirm kar lein. "
+                       f"Diamond Weather Defense (Exterior) ka drummy 16L rate {fmt(p['price2'])} hai aur gallon 4L {fmt(p['price'])} hai, rates updated {RATES_DATE}."))
+        # Rebuild schema FAQ after inserting the GEO question.
+        prod_schema["@graph"][1]["mainEntity"] = [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]
+        direct_html = (f"<p><strong>Direct jawab:</strong> Diamond Weather Sheet 16 liter ka rate rates list mein listed nahi hai, final rate Call ya WhatsApp {PHONE_DISPLAY} par confirm hoga. "
+                       f"Diamond Weather Defense (Exterior) drummy 16L {fmt(p['price2'])} hai, rates updated {RATES_DATE}.</p>")
     faq_html = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in faq)
     content_html = f"""<section class="section" style="padding-top:0"><div class="wrap">
-  <h2>{esc(p['name'])} — Lahore Mein Rate aur Delivery</h2>
+  <h2>{esc(p['name'])} — Lahore Mein Rate aur Delivery</h2>{direct_html}
   <p>{esc(p['name'])} ({esc(p['pack'])}) BuildMart, Chachowali Road Lahore se milta hai. Tamam brands aur taaza rates ke liye
   <a href="/{cat_url(cat)}/">{esc(kw)}</a> wala main page dekhein — wahan har product ka rate aik jagah hai.
   Order ke liye Call ya WhatsApp {PHONE_DISPLAY} par rabta karein, final rate aur transport wahi confirm hoga.</p>
