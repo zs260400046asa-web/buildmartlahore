@@ -1412,6 +1412,40 @@ def cat_faq(cat):
     return faq
 
 
+def product_rate_text(p):
+    if p["price"] is None:
+        return "fixed rate listed nahi hai, rate design aur size par confirm hoga"
+    if p.get("price2") is not None:
+        return f"{fmt(p['price'])} / {p['unit']} aur {fmt(p['price2'])} / {p['unit2']}"
+    if p.get("price_max") is not None:
+        return f"{fmt(p['price'])} se {fmt(p['price_max'])} / {p['unit']}"
+    extra = f" ({fmt(p['per_kg'])} / kg)" if p.get("per_kg") is not None else ""
+    return f"{fmt(p['price'])} / {p['unit']}{extra}"
+
+
+def cat_direct(cat):
+    kw = CAT_KEYWORD[cat["slug"]]
+    priced = [q for q in cat["products"] if q["price"] is not None]
+    if not priced:
+        return (f"<p><strong>Direct jawab:</strong> {esc(kw.capitalize())} ka fixed rate listed nahi hai kyunke rate design, size aur requirement par hota hai. "
+                f"Apni requirement Call ya WhatsApp {PHONE_DISPLAY} par batayein, final rate aur delivery wahi confirm hoga. "
+                f"Delivery DHA Phase 7, 8 aur 9 Prism sameet Lahore mein hoti hai.</p>")
+    if cat["slug"] == "bajri-sand":
+        rates = ", ".join(f"{esc(q['name'])} {product_rate_text(q)}" for q in priced)
+        return (f"<p><strong>Direct jawab:</strong> {esc(kw.capitalize())} is waqt ye hai: {rates}. "
+                f"Rates updated {RATES_DATE}. Final rate, trolley quantity aur transport Call ya WhatsApp {PHONE_DISPLAY} par confirm karein.</p>")
+    if cat["slug"] == "blocks":
+        rates = ", ".join(f"{esc(q['name'])} {product_rate_text(q)}" for q in priced)
+        return (f"<p><strong>Direct jawab:</strong> {esc(kw.capitalize())} is waqt ye hai: {rates}. "
+                f"Rates updated {RATES_DATE}. Final rate aur delivery Call ya WhatsApp {PHONE_DISPLAY} par confirm karein.</p>")
+    lo = min(q["price"] for q in priced)
+    hi = max(q.get("price_max") or q["price"] for q in priced)
+    unit = priced[0]["unit"]
+    rng = fmt(lo) if lo == hi else f"{fmt(lo)} se {fmt(hi)}"
+    return (f"<p><strong>Direct jawab:</strong> {esc(kw.capitalize())} is waqt {rng} / {esc(unit)} hai ({esc(cat['unit_note'])}). "
+            f"Rates updated {RATES_DATE}. Har product ka alag rate is page par diya hai, final rate aur delivery Call ya WhatsApp {PHONE_DISPLAY} par confirm karein.</p>")
+
+
 def cat_extra(cat):
     """Roman Urdu content + FAQ + schema on the main keyword (category) page."""
     kw = CAT_KEYWORD[cat["slug"]]
@@ -1450,10 +1484,10 @@ def cat_extra(cat):
                  f"Diamond Weather Defense (Exterior) ka drummy 16L rate {fmt(defense['price2'])} hai aur gallon 4L {fmt(defense['price'])} hai, rates updated {RATES_DATE}.</p>"
                  f"<p>{esc(CAT_SEO[cat['slug']][0])}</p>")
     elif cat["slug"] in CAT_SEO:
-        intro = f"<p>{esc(CAT_SEO[cat['slug']][0])}</p>"
+        intro = cat_direct(cat) + f"<p>{esc(CAT_SEO[cat['slug']][0])}</p>"
     elif cat["slug"] == "bajri-sand":
         half = prod("bajri-sand", "bajri-half-inch")
-        intro = (f"<p>Lahore mein ghar banane ke liye bajri price in Lahore sab se pehle poochha jata hai. "
+        intro = (cat_direct(cat) + f"<p>Lahore mein ghar banane ke liye bajri price in Lahore sab se pehle poochha jata hai. "
                  f"BuildMart par 1/2 inch bajri {fmt(half['price'])} per trolley hai, rates updated {RATES_DATE}. "
                  f"Bajri Sargodha / Margalla crush hai aur DHA Phase 7, 8, 9 sameet poore Lahore mein site par deliver hoti hai. "
                  f"Ravi aur Chenab sand (rait) bhi isi page par hai. Order ke liye Call ya WhatsApp {PHONE_DISPLAY} par rabta karein, "
@@ -1519,7 +1553,7 @@ def build_product(cat, p):
         actions = call_btn()
     kw = CAT_KEYWORD[cat["slug"]]
     if p["price"] is not None:
-        rate_txt = f"{fmt(p['price'])} / {p['unit']}"
+        rate_txt = product_rate_text(p)
         faq = [
             (f"{p['name']} ka rate kya hai?",
              f"{p['name']} ({p['pack']}) ka rate {rate_txt} hai, rates updated {RATES_DATE}. "
@@ -1530,6 +1564,9 @@ def build_product(cat, p):
             ("Order kaise karun?",
              f"Call karein ya WhatsApp {PHONE_DISPLAY} par product ka naam, quantity aur delivery address bhejein. "
              "Rate confirm honay ke baad delivery bhej di jayegi."),
+            ("Kya rate badal sakta hai?",
+             f"Ji, market ke hisaab se rate badal sakta hai. Is page par rate {RATES_DATE} ka hai, "
+             f"is liye order se pehle taaza rate Call ya WhatsApp {PHONE_DISPLAY} par reconfirm kar lein."),
         ]
         offers = {"@type": "Offer", "url": DOMAIN + url, "priceCurrency": "PKR",
                   "price": p["price"], "availability": "https://schema.org/InStock"}
@@ -1541,6 +1578,9 @@ def build_product(cat, p):
             ("Delivery kahan hoti hai?",
              "Delivery DHA Phase 7, 8, 9 Prism sameet poore Lahore mein site par hoti hai. "
              "Transport ka kharcha order se pehle WhatsApp par confirm hota hai."),
+            ("Order kaise karun?",
+             f"Call karein ya WhatsApp {PHONE_DISPLAY} par product ka naam, size ya design aur delivery address bhejein. "
+             "Rate confirm honay ke baad order aage barhega."),
         ]
         offers = None
     prod_schema = {"@context": "https://schema.org", "@graph": [
@@ -1552,7 +1592,12 @@ def build_product(cat, p):
             {"@type": "Question", "name": q,
              "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]}
-    direct_html = ""
+    if p["price"] is not None:
+        direct_html = (f"<p><strong>Direct jawab:</strong> {esc(p['name'])} ({esc(p['pack'])}) ka Lahore rate {esc(product_rate_text(p))} hai, "
+                       f"rates updated {RATES_DATE}. Final rate aur delivery Call ya WhatsApp {PHONE_DISPLAY} par confirm karein.</p>")
+    else:
+        direct_html = (f"<p><strong>Direct jawab:</strong> {esc(p['name'])} ka fixed rate listed nahi hai kyunke rate design aur size par hota hai. "
+                       f"Apni requirement Call ya WhatsApp {PHONE_DISPLAY} par batayein, final rate aur delivery wahi confirm hoga.</p>")
     if p["slug"] == "diamond-weather-defense":
         faq.insert(1, ("Diamond Weather Sheet 16 liter price kya hai?",
                        f"Diamond Weather Sheet 16 liter ka rate BuildMart ki rates list mein listed nahi hai, is liye yahan koi andazay wala rate nahi diya gaya. "
