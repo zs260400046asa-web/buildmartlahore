@@ -634,7 +634,7 @@ def head(title, desc, canonical, og_image=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="business-profile-verification" content="OiYBcj9B4QvAROzXf5eJ1FTTmI_PG0v2hkOI61Wo8h4">
+<meta name="business-profile-verification" content="17spLruzWC8m0PM1O53osRRHlIV2-y4Xi0c6p3W4PYw">
 <link rel="canonical" href="{DOMAIN}{canonical}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
